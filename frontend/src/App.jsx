@@ -30,12 +30,14 @@ import {
   Zap,
 } from "lucide-react";
 import "./App.css";
+import "./design-system.css";
 
 const api = axios.create({ baseURL: "/" });
 
 const NAVIGATION = [
   { id: "overview", label: "Overview", icon: LayoutDashboard, group: "MONITOR" },
   { id: "transactions", label: "Transactions", icon: ArrowLeftRight, group: "MONITOR" },
+  { id: "workbench", label: "Investigation Workbench", icon: ShieldAlert, group: "MONITOR" },
   { id: "explainability", label: "Explainability", icon: Brain, group: "INTELLIGENCE" },
   { id: "graph", label: "Graph intelligence", icon: Network, group: "INTELLIGENCE" },
   { id: "model", label: "Model & evaluation", icon: Cpu, group: "SYSTEM" },
@@ -49,6 +51,10 @@ const PAGE_META = {
   transactions: {
     title: "Transaction monitoring",
     subtitle: "Inspect model predictions from the held-out test dataset.",
+  },
+  workbench: {
+    title: "Investigation Workbench",
+    subtitle: "Review and prioritize risk-ranked retrospective transaction records.",
   },
   explainability: {
     title: "Model explainability",
@@ -83,6 +89,17 @@ function probability(value) {
   const parsed = Number(value);
   if (!Number.isFinite(parsed)) return "—";
   return `${(parsed * 100).toFixed(3)}%`;
+}
+function identifier(value) {
+  if (value === null || value === undefined || value === "") return "—";
+  return String(value);
+}
+
+
+function scoreWidth(value) {
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed)) return "0%";
+  return `${Math.min(100, Math.max(0, parsed * 100))}%`;
 }
 
 function riskClass(value) {
@@ -670,6 +687,134 @@ function ExplainabilityPage({ shap, localShap }) {
 }
 
 
+
+function buildComponentGridPositions(nodes, edges, width, height) {
+  const adjacency = new Map();
+  const directedEdgeByPair = new Map();
+
+  for (const node of nodes) {
+    adjacency.set(String(node.data.id), []);
+  }
+
+  for (const edge of edges) {
+    const source = String(edge.data.source);
+    const target = String(edge.data.target);
+
+    if (adjacency.has(source) && adjacency.has(target)) {
+      adjacency.get(source).push(target);
+      adjacency.get(target).push(source);
+
+      const pairKey = [source, target].sort(
+        (a, b) => a.localeCompare(b, undefined, { numeric: true })
+      ).join("::");
+
+      directedEdgeByPair.set(pairKey, { source, target });
+    }
+  }
+
+  const visited = new Set();
+  const components = [];
+
+  for (const start of adjacency.keys()) {
+    if (visited.has(start)) continue;
+
+    const stack = [start];
+    const component = [];
+    visited.add(start);
+
+    while (stack.length) {
+      const current = stack.pop();
+      component.push(current);
+
+      for (const neighbor of adjacency.get(current) || []) {
+        if (!visited.has(neighbor)) {
+          visited.add(neighbor);
+          stack.push(neighbor);
+        }
+      }
+    }
+
+    component.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    components.push(component);
+  }
+
+  components.sort(
+    (a, b) =>
+      b.length - a.length ||
+      a[0].localeCompare(b[0], undefined, { numeric: true })
+  );
+
+  const largestComponent = Math.max(
+    0,
+    ...components.map((component) => component.length)
+  );
+
+  // Use the component grid only when it meaningfully improves readability.
+  // A large, connected network continues to use the COSE force-directed layout.
+  if (components.length < 20 || largestComponent > 3) {
+    return null;
+  }
+
+  const canvasWidth = Math.max(Number(width) || 0, 480);
+  const canvasHeight = Math.max(Number(height) || 0, 460);
+
+  // Match the grid's aspect ratio to the actual graph canvas.
+  const columns = Math.max(
+    1,
+    Math.ceil(Math.sqrt(components.length * (canvasWidth / canvasHeight)) * 0.70)
+  );
+  const rows = Math.ceil(components.length / columns);
+  const cellWidth = canvasWidth / columns;
+  const cellHeight = canvasHeight / rows;
+
+  const positions = new Map();
+
+  components.forEach((component, index) => {
+    const column = index % columns;
+    const row = Math.floor(index / columns);
+    const centerX = (column + 0.5) * cellWidth;
+    const centerY = (row + 0.5) * cellHeight;
+
+    if (component.length === 1) {
+      positions.set(component[0], { x: centerX, y: centerY });
+      return;
+    }
+
+    if (component.length === 2) {
+      // Display transaction direction: source on the left, target on the right.
+      const offset = Math.min(cellWidth * 0.30, cellHeight * 0.55, 18);
+
+      const pairKey = [...component].sort(
+        (a, b) => a.localeCompare(b, undefined, { numeric: true })
+      ).join("::");
+
+      const direction = directedEdgeByPair.get(pairKey);
+      const leftId = direction?.source ?? component[0];
+      const rightId = direction?.target ?? component[1];
+
+      positions.set(leftId, { x: centerX - offset, y: centerY });
+      positions.set(rightId, { x: centerX + offset, y: centerY });
+
+      return;
+    }
+
+    // Small three-node components are arranged as compact triangles.
+    const radius = Math.min(cellWidth, cellHeight) * 0.27;
+
+    component.forEach((id, nodeIndex) => {
+      const angle =
+        -Math.PI / 2 + (2 * Math.PI * nodeIndex) / component.length;
+
+      positions.set(id, {
+        x: centerX + Math.cos(angle) * radius,
+        y: centerY + Math.sin(angle) * radius,
+      });
+    });
+  });
+
+  return positions;
+}
+
 function GraphPage() {
   const [draft, setDraft] = useState({
     model: "xgboost",
@@ -770,6 +915,33 @@ function GraphPage() {
       classes: edge.data.flagged ? "flagged-edge" : "normal-edge",
     }));
 
+    const componentPositions = buildComponentGridPositions(
+      nodes,
+      edges,
+      containerRef.current.clientWidth,
+      containerRef.current.clientHeight
+    );
+
+    const graphLayout = componentPositions
+      ? {
+          name: "preset",
+          positions: (node) => componentPositions.get(node.id()),
+          fit: true,
+          padding: 34,
+        }
+      : {
+          name: "cose",
+          animate: false,
+          fit: true,
+          padding: 38,
+          nodeRepulsion: 6500,
+          idealEdgeLength: 78,
+          componentSpacing: 115,
+          gravity: 0.25,
+          numIter: 650,
+          randomize: true,
+        };
+
     const cy = cytoscape({
       container: containerRef.current,
 
@@ -784,7 +956,7 @@ function GraphPage() {
             "border-color": "#61cbe0",
             "width": "mapData(degree, 1, 12, 19, 43)",
             "height": "mapData(degree, 1, 12, 19, 43)",
-            label: "data(label)",
+            label: "",
             color: "#c9deeb",
             "font-size": 8,
             "font-weight": 600,
@@ -815,15 +987,30 @@ function GraphPage() {
           },
         },
         {
+          selector: "node.hovered, node.inspected",
+          style: {
+            label: "data(label)",
+            width: 25,
+            height: 25,
+            "font-size": 9,
+            "font-weight": 700,
+            "border-color": "#e9fbff",
+            "border-width": 3,
+            "text-outline-color": "#07131e",
+            "text-outline-width": 3,
+            "z-index": 999,
+          },
+        },
+        {
           selector: "edge",
           style: {
-            width: "mapData(selected_model_score, 0, 1, 1, 3.5)",
-            "curve-style": "bezier",
-            "line-color": "#347488",
-            "target-arrow-color": "#347488",
+            width: 2,
+            "curve-style": "straight",
+            "line-color": "#6194a8",
+            "target-arrow-color": "#6194a8",
             "target-arrow-shape": "triangle",
-            "arrow-scale": 0.75,
-            opacity: 0.64,
+            "arrow-scale": 0.9,
+            opacity: 0.88,
           },
         },
         {
@@ -831,8 +1018,8 @@ function GraphPage() {
           style: {
             "line-color": "#e96c88",
             "target-arrow-color": "#e96c88",
-            width: 2.5,
-            opacity: 0.9,
+            width: 3,
+            opacity: 1,
           },
         },
         {
@@ -847,18 +1034,7 @@ function GraphPage() {
         },
       ],
 
-      layout: {
-        name: "cose",
-        animate: false,
-        fit: true,
-        padding: 38,
-        nodeRepulsion: 6500,
-        idealEdgeLength: 78,
-        componentSpacing: 115,
-        gravity: 0.25,
-        numIter: 650,
-        randomize: true,
-      },
+      layout: graphLayout,
 
       minZoom: 0.1,
       maxZoom: 3,
@@ -867,6 +1043,9 @@ function GraphPage() {
     });
 
     cy.on("tap", "node", (event) => {
+      cy.nodes().removeClass("inspected");
+      event.target.addClass("inspected");
+
       setSelected({
         kind: "node",
         data: { ...event.target.data() },
@@ -874,14 +1053,25 @@ function GraphPage() {
     });
 
     cy.on("tap", "edge", (event) => {
+      cy.nodes().removeClass("inspected");
+
       setSelected({
         kind: "edge",
         data: { ...event.target.data() },
       });
     });
 
+    cy.on("mouseover", "node", (event) => {
+      event.target.addClass("hovered");
+    });
+
+    cy.on("mouseout", "node", (event) => {
+      event.target.removeClass("hovered");
+    });
+
     cy.on("tap", (event) => {
       if (event.target === cy) {
+        cy.nodes().removeClass("inspected");
         setSelected(null);
       }
     });
@@ -937,6 +1127,13 @@ function GraphPage() {
 
   const selectedModelInfo = summary?.models?.[applied.model];
   const count = network?.count || {};
+
+  const selectedModelThreshold = Number(network?.selected_model_threshold);
+  const selectedEdgeScore = selected?.kind === "edge"
+    ? Number(selected.data.selected_model_score)
+    : NaN;
+  const selectedEdgeScoreWidth = scoreWidth(selectedEdgeScore);
+  const selectedThresholdWidth = scoreWidth(selectedModelThreshold);
 
   return (
     <div className="page-content">
@@ -1180,8 +1377,9 @@ function GraphPage() {
         >
           <div className="graph-legend">
             <span><i className="graph-legend-node" /> Account node</span>
-            <span><i className="graph-legend-edge" /> Transaction</span>
-            <span><i className="graph-legend-risk" /> Model flagged</span>
+            <span><i className="graph-legend-edge" /> Transaction direction</span>
+            <span><i className="graph-legend-risk" /> Flagged endpoint</span>
+            <span><i className="graph-legend-flagged-edge" /> Flagged transaction</span>
           </div>
 
           <div className="cytoscape-wrap">
@@ -1266,77 +1464,165 @@ function GraphPage() {
           )}
 
           {selected?.kind === "edge" && (
-            <div className="graph-selection-content">
-              <span className="eyebrow">TRANSACTION EDGE</span>
-              <h3 className="selected-node-title">
-                Transaction #{selected.data.id}
-              </h3>
+            <div className="graph-selection-content graph-edge-detail">
 
-              <div className="edge-direction">
-                <span>Node {selected.data.source}</span>
-                <ArrowLeftRight size={16} />
-                <span>Node {selected.data.target}</span>
-              </div>
+              <div className="edge-identity-block">
+                <span className="eyebrow">TRANSACTION EDGE</span>
+                <h3 className="selected-node-title">
+                  Transaction #{identifier(selected.data.id)}
+                </h3>
 
-              <div className="selection-stat-grid">
-                <div>
-                  <span>Simulation step</span>
-                  <strong>{number(selected.data.step)}</strong>
-                </div>
-                <div>
-                  <span>Edge time</span>
-                  <strong>{number(selected.data.edge_time)}</strong>
-                </div>
-                <div>
-                  <span>Transaction type code</span>
-                  <strong>{number(selected.data.type_code)}</strong>
-                </div>
-                <div>
-                  <span>Log-transformed amount</span>
-                  <strong>{Number(selected.data.amount_log1p).toFixed(4)}</strong>
+                <div className="edge-direction">
+                  <div>
+                    <small>SOURCE ACCOUNT</small>
+                    <strong>Node {identifier(selected.data.source)}</strong>
+                  </div>
+                  <ArrowLeftRight size={18} />
+                  <div>
+                    <small>TARGET ACCOUNT</small>
+                    <strong>Node {identifier(selected.data.target)}</strong>
+                  </div>
                 </div>
               </div>
 
-              <div className="score-breakdown">
-                <h4>Model prediction scores</h4>
-                <div>
-                  <span>Raw XGBoost</span>
-                  <strong>{probability(selected.data.xgb_raw_probability)}</strong>
+              <section className={`edge-risk-card ${selected.data.flagged ? "is-flagged" : "is-clear"}`}>
+                <div className="edge-risk-top">
+                  <div>
+                    <span className="edge-section-label">SELECTED-MODEL SCORE</span>
+                    <strong className="edge-risk-value">
+                      {probability(selected.data.selected_model_score)}
+                    </strong>
+                  </div>
+                  <span className={`decision-pill ${selected.data.flagged ? "decision-flagged" : "decision-clear"}`}>
+                    {selected.data.flagged ? "Flagged" : "Not flagged"}
+                  </span>
                 </div>
-                <div>
-                  <span>Calibrated XGBoost</span>
-                  <strong>{probability(selected.data.xgb_calibrated_probability)}</strong>
-                </div>
-                <div>
-                  <span>GraphSAGE research score</span>
-                  <strong>{probability(selected.data.graphsage_probability)}</strong>
-                </div>
-                <div>
-                  <span>Selected model score</span>
-                  <strong className="selected-score">
-                    {probability(selected.data.selected_model_score)}
-                  </strong>
-                </div>
-              </div>
 
-              <div className="edge-label-row">
-                <span>Actual validation label</span>
-                <span className={`label-pill ${selected.data.actual_label === 1 ? "label-fraud" : "label-legit"}`}>
-                  {selected.data.actual_label === 1 ? "Fraud" : "Legitimate"}
+                <div className="edge-threshold-track">
+                  <div
+                    className="edge-threshold-fill"
+                    style={{ width: selectedEdgeScoreWidth }}
+                  />
+                  {Number.isFinite(selectedModelThreshold) && (
+                    <span
+                      className="edge-threshold-marker"
+                      style={{ left: selectedThresholdWidth }}
+                      title={`Decision threshold: ${probability(selectedModelThreshold)}`}
+                    />
+                  )}
+                </div>
+
+                <div className="edge-threshold-labels">
+                  <span>0%</span>
+                  <span>
+                    Decision threshold: {probability(selectedModelThreshold)}
+                  </span>
+                  <span>100%</span>
+                </div>
+
+                <p>
+                  {applied.model === "graphsage"
+                    ? "GraphSAGE research score. This score is not separately calibrated."
+                    : "Platt-calibrated XGBoost probability. The operating threshold was frozen before final evaluation."}
+                </p>
+              </section>
+
+              <section className="edge-facts-section">
+                <div className="edge-section-heading">
+                  <span className="edge-section-label">TRANSACTION CONTEXT</span>
+                </div>
+
+                <div className="selection-stat-grid">
+                  <div>
+                    <span>Simulation step</span>
+                    <strong>{number(selected.data.step)}</strong>
+                  </div>
+                  <div>
+                    <span>Edge time</span>
+                    <strong>{number(selected.data.edge_time)}</strong>
+                  </div>
+                  <div>
+                    <span>Transaction type code</span>
+                    <strong>{number(selected.data.type_code)}</strong>
+                  </div>
+                  <div>
+                    <span>Log-transformed amount</span>
+                    <strong>{Number.isFinite(Number(selected.data.amount_log1p))
+                      ? Number(selected.data.amount_log1p).toFixed(4)
+                      : "—"}</strong>
+                  </div>
+                </div>
+
+                <p className="graph-detail-note">
+                  The amount shown is a log-transformed model feature, not a raw
+                  monetary amount or currency value.
+                </p>
+              </section>
+
+              <section className="score-breakdown edge-model-section">
+                <div className="score-breakdown-head">
+                  <h4>Model score comparison</h4>
+                  <span>Separate model outputs</span>
+                </div>
+
+                <div className="score-bar-row">
+                  <div className="score-bar-label">
+                    <span>Raw XGBoost</span>
+                    <strong>{probability(selected.data.xgb_raw_probability)}</strong>
+                  </div>
+                  <div className="score-bar-track">
+                    <i className="score-bar-raw" style={{ width: scoreWidth(selected.data.xgb_raw_probability) }} />
+                  </div>
+                </div>
+
+                <div className="score-bar-row">
+                  <div className="score-bar-label">
+                    <span>Calibrated XGBoost</span>
+                    <strong>{probability(selected.data.xgb_calibrated_probability)}</strong>
+                  </div>
+                  <div className="score-bar-track">
+                    <i className="score-bar-calibrated" style={{ width: scoreWidth(selected.data.xgb_calibrated_probability) }} />
+                  </div>
+                </div>
+
+                <div className="score-bar-row">
+                  <div className="score-bar-label">
+                    <span>GraphSAGE research score</span>
+                    <strong>{probability(selected.data.graphsage_probability)}</strong>
+                  </div>
+                  <div className="score-bar-track">
+                    <i className="score-bar-graphsage" style={{ width: scoreWidth(selected.data.graphsage_probability) }} />
+                  </div>
+                </div>
+
+                <p className="graph-detail-note">
+                  GraphSAGE is a complementary research model. Its scores are
+                  not separately calibrated and should not be treated as directly
+                  equivalent to calibrated XGBoost probabilities.
+                </p>
+              </section>
+
+              <section className="edge-evidence-card">
+                <span className="edge-section-label">
+                  RETROSPECTIVE VALIDATION EVIDENCE
                 </span>
-              </div>
 
-              <div className="edge-label-row">
-                <span>Selected-model decision</span>
-                <span className={`decision-pill ${selected.data.flagged ? "decision-flagged" : "decision-clear"}`}>
-                  {selected.data.flagged ? "Flagged" : "Not flagged"}
-                </span>
-              </div>
+                <div className="edge-evidence-row">
+                  <div>
+                    <strong>Actual dataset label</strong>
+                    <span>Known validation ground truth</span>
+                  </div>
+                  <span className={`label-pill ${selected.data.actual_label === 1 ? "label-fraud" : "label-legit"}`}>
+                    {selected.data.actual_label === 1 ? "Fraud" : "Legitimate"}
+                  </span>
+                </div>
 
-              <p className="graph-detail-note">
-                The actual fraud label is retrospective validation ground
-                truth. It is not available for a new transaction.
-              </p>
+                <p>
+                  This label is available because the selected transaction
+                  belongs to the retrospective validation dataset. It would not
+                  be available when scoring a new transaction.
+                </p>
+              </section>
             </div>
           )}
         </Panel>
@@ -1448,6 +1734,517 @@ function ModelPage({ model, overview }) {
           ))}
         </div>
       </Panel>
+    </div>
+  );
+}
+
+
+function InvestigationWorkbenchPage({ threshold }) {
+  const [draft, setDraft] = useState({
+    flagged_only: true,
+    min_probability: "",
+    step: "",
+  });
+
+  const [applied, setApplied] = useState({
+    flagged_only: true,
+    min_probability: "",
+    step: "",
+  });
+
+  const [rows, setRows] = useState([]);
+  const [selectedId, setSelectedId] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [statuses, setStatuses] = useState({});
+  const [notes, setNotes] = useState({});
+
+  const thresholdValue =
+    threshold === null || threshold === undefined ? NaN : Number(threshold);
+
+  const thresholdLabel = Number.isFinite(thresholdValue)
+    ? probability(thresholdValue)
+    : "Not available";
+
+  const loadQueue = useCallback(async () => {
+    setLoading(true);
+    setError("");
+
+    try {
+      const params = {
+        limit: 100,
+        flagged_only: applied.flagged_only,
+      };
+
+      if (applied.min_probability !== "") {
+        params.min_probability = Number(applied.min_probability);
+      }
+
+      if (applied.step !== "") {
+        params.step = Number(applied.step);
+      }
+
+      const response = await api.get("/api/v1/transactions", { params });
+      setRows(response.data.records || []);
+    } catch (err) {
+      setRows([]);
+      setError(
+        err.response?.data?.detail ||
+        "Unable to retrieve investigation records. Check the API connection."
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, [applied]);
+
+  useEffect(() => {
+    loadQueue();
+  }, [loadQueue]);
+
+  useEffect(() => {
+    setSelectedId((current) => {
+      const stillExists = rows.some(
+        (row) => String(row.test_row_index) === String(current)
+      );
+
+      if (stillExists) return current;
+      return rows.length ? String(rows[0].test_row_index) : null;
+    });
+  }, [rows]);
+
+  const selected = rows.find(
+    (row) => String(row.test_row_index) === String(selectedId)
+  );
+
+  const flaggedCount = rows.filter((row) => row.flagged).length;
+
+  const handleApply = (event) => {
+    event.preventDefault();
+
+    if (
+      draft.min_probability !== "" &&
+      (
+        !Number.isFinite(Number(draft.min_probability)) ||
+        Number(draft.min_probability) < 0 ||
+        Number(draft.min_probability) > 1
+      )
+    ) {
+      setError("Minimum probability must be between 0 and 1.");
+      return;
+    }
+
+    if (draft.step !== "" && (!/^\d+$/.test(draft.step) || Number(draft.step) < 1)) {
+      setError("Enter a valid positive simulation step.");
+      return;
+    }
+
+    setApplied({ ...draft });
+  };
+
+  const selectedKey = selected ? String(selected.test_row_index) : "";
+  const selectedStatus = selected
+    ? statuses[selectedKey] || "New"
+    : "New";
+
+  const selectedNote = selected
+    ? notes[selectedKey] || ""
+    : "";
+
+  const setSelectedStatus = (value) => {
+    if (!selected) return;
+
+    setStatuses((current) => ({
+      ...current,
+      [selectedKey]: value,
+    }));
+  };
+
+  const setSelectedNote = (value) => {
+    if (!selected) return;
+
+    setNotes((current) => ({
+      ...current,
+      [selectedKey]: value,
+    }));
+  };
+
+  let retrospectiveOutcome = "Unavailable";
+
+  if (selected && selected.actual_label !== null && selected.actual_label !== undefined) {
+    const actualFraud = Number(selected.actual_label) === 1;
+
+    if (selected.flagged && actualFraud) {
+      retrospectiveOutcome = "True positive";
+    } else if (selected.flagged && !actualFraud) {
+      retrospectiveOutcome = "False positive";
+    } else if (!selected.flagged && actualFraud) {
+      retrospectiveOutcome = "False negative";
+    } else {
+      retrospectiveOutcome = "True negative";
+    }
+  }
+
+  return (
+    <div className="page-content workbench-page">
+
+      <div className="workbench-intro">
+        <div>
+          <div className="eyebrow">
+            <span className="eyebrow-dot" />
+            FINANCIAL CRIME OPERATIONS
+          </div>
+          <h2>Investigation Workbench</h2>
+          <p>
+            Prioritize high-risk records, inspect model evidence and maintain
+            a working review status.
+          </p>
+        </div>
+
+        <div className="workbench-source-tag">
+          <Database size={14} />
+          FINAL TEST DATASET
+        </div>
+      </div>
+
+      <div className="notice-bar notice-neutral workbench-data-notice">
+        <AlertTriangle size={17} />
+        <div>
+          <strong>Retrospective research environment</strong>
+          <span>
+            These are synthetic held-out test records, not live banking
+            transactions. Ground-truth labels are available for evaluation
+            only and would not be available for a new transaction.
+          </span>
+        </div>
+      </div>
+
+      {error && (
+        <div className="api-error">
+          <AlertTriangle size={16} />
+          <span>{error}</span>
+          <button onClick={loadQueue}>
+            <RefreshCw size={14} /> Retry
+          </button>
+        </div>
+      )}
+
+      <div className="metric-grid workbench-metrics">
+        <MetricCard
+          icon={Database}
+          label="Records loaded"
+          value={number(rows.length)}
+          detail="Returned by the transaction API"
+          accent="cyan"
+        />
+        <MetricCard
+          icon={ShieldAlert}
+          label="Model flagged"
+          value={number(flaggedCount)}
+          detail="Within the currently loaded queue"
+          accent="rose"
+        />
+        <MetricCard
+          icon={Gauge}
+          label="Highest calibrated score"
+          value={rows.length ? probability(rows[0].calibrated_probability) : "—"}
+          detail="First record in API risk ordering"
+          accent="violet"
+        />
+        <MetricCard
+          icon={Target}
+          label="Frozen threshold"
+          value={thresholdLabel}
+          detail="Selected model operating policy"
+          accent="amber"
+        />
+      </div>
+
+      <Panel
+        title="Queue filters"
+        subtitle="The API returns up to 100 records, ordered by calibrated probability descending."
+        action={<span className="panel-tag">RISK-RANKED</span>}
+      >
+        <form className="workbench-filter-form" onSubmit={handleApply}>
+          <label className="filter-field">
+            <span>Minimum calibrated probability</span>
+            <input
+              type="number"
+              min="0"
+              max="1"
+              step="0.01"
+              placeholder="No minimum"
+              value={draft.min_probability}
+              onChange={(event) =>
+                setDraft({ ...draft, min_probability: event.target.value })
+              }
+            />
+          </label>
+
+          <label className="filter-field">
+            <span>Simulation step</span>
+            <input
+              type="number"
+              min="1"
+              placeholder="Any step"
+              value={draft.step}
+              onChange={(event) =>
+                setDraft({ ...draft, step: event.target.value })
+              }
+            />
+          </label>
+
+          <label className="check-field workbench-flag-filter">
+            <input
+              type="checkbox"
+              checked={draft.flagged_only}
+              onChange={(event) =>
+                setDraft({ ...draft, flagged_only: event.target.checked })
+              }
+            />
+            Flagged only
+          </label>
+
+          <div className="workbench-filter-actions">
+            <button className="button-primary" type="submit" disabled={loading}>
+              <SlidersHorizontal size={15} />
+              Apply filters
+            </button>
+
+            <button
+              className="button-secondary"
+              type="button"
+              onClick={() => {
+                const reset = {
+                  flagged_only: true,
+                  min_probability: "",
+                  step: "",
+                };
+                setDraft(reset);
+                setApplied(reset);
+              }}
+            >
+              Reset
+            </button>
+
+            <button
+              className="button-secondary"
+              type="button"
+              onClick={loadQueue}
+              disabled={loading}
+            >
+              <RefreshCw size={14} className={loading ? "spin" : ""} />
+              Refresh
+            </button>
+          </div>
+        </form>
+      </Panel>
+
+      <div className="workbench-layout">
+
+        <Panel
+          title="Priority queue"
+          subtitle="Select a record to inspect its model prediction and validation evidence."
+          className="workbench-queue-panel"
+          action={
+            <span className="panel-tag">
+              {number(rows.length)} LOADED
+            </span>
+          }
+        >
+          {loading && (
+            <div className="loading-line">
+              <span className="spinner" /> Loading risk-ranked records…
+            </div>
+          )}
+
+          {!loading && rows.length === 0 && (
+            <EmptyState
+              title="No matching records"
+              detail="Adjust the filters or disable flagged-only filtering."
+            />
+          )}
+
+          {!loading && rows.length > 0 && (
+            <div className="workbench-queue-list">
+              {rows.map((row, index) => {
+                const key = String(row.test_row_index);
+                const active = key === selectedId;
+                const status = statuses[key] || "New";
+
+                return (
+                  <button
+                    type="button"
+                    key={key}
+                    className={`workbench-queue-item ${active ? "active" : ""}`}
+                    onClick={() => setSelectedId(key)}
+                  >
+                    <div className="workbench-queue-top">
+                      <div className="workbench-queue-id">
+                        <span className="workbench-rank">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <strong>Record #{identifier(row.test_row_index)}</strong>
+                      </div>
+
+                      <span className={`risk-pill ${riskClass(row.calibrated_probability)}`}>
+                        {probability(row.calibrated_probability)}
+                      </span>
+                    </div>
+
+                    <div className="workbench-queue-bottom">
+                      <span>Step {number(row.step)}</span>
+                      <span className={row.flagged ? "workbench-flagged" : "workbench-clear"}>
+                        {row.flagged ? "Model flagged" : "Not flagged"}
+                      </span>
+                      <span className="workbench-local-status">{status}</span>
+                    </div>
+
+                    <div className="workbench-queue-track">
+                      <i style={{ width: scoreWidth(row.calibrated_probability) }} />
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          <div className="workbench-queue-footnote">
+            Showing the API response only. This is a bounded queue, not
+            a count of all pending investigations.
+          </div>
+        </Panel>
+
+        <Panel
+          title="Investigation detail"
+          subtitle="Model output, transaction metadata and review annotations."
+          className="workbench-detail-panel"
+          action={<span className="panel-tag">SELECTED RECORD</span>}
+        >
+          {!selected && (
+            <div className="workbench-empty-detail">
+              <div className="selection-icon"><Search size={22} /></div>
+              <strong>Select a queue record</strong>
+              <span>Choose a transaction from the priority queue to inspect its evidence.</span>
+            </div>
+          )}
+
+          {selected && (
+            <div className="workbench-detail-content">
+
+              <div className="workbench-detail-heading">
+                <div>
+                  <span className="eyebrow">RETROSPECTIVE TEST RECORD</span>
+                  <h3>#{identifier(selected.test_row_index)}</h3>
+                  <span>Simulation step {number(selected.step)}</span>
+                </div>
+
+                <span className={`decision-pill ${selected.flagged ? "decision-flagged" : "decision-clear"}`}>
+                  {selected.flagged ? "Flagged" : "Not flagged"}
+                </span>
+              </div>
+
+              <section className={`workbench-risk-box ${selected.flagged ? "is-flagged" : ""}`}>
+                <span className="edge-section-label">CALIBRATED XGBOOST PROBABILITY</span>
+                <strong>{probability(selected.calibrated_probability)}</strong>
+
+                <div className="edge-threshold-track">
+                  <div
+                    className="edge-threshold-fill"
+                    style={{ width: scoreWidth(selected.calibrated_probability) }}
+                  />
+                  {Number.isFinite(thresholdValue) && (
+                    <i
+                      className="edge-threshold-marker"
+                      style={{ left: scoreWidth(thresholdValue) }}
+                    />
+                  )}
+                </div>
+
+                <div className="edge-threshold-labels">
+                  <span>0%</span>
+                  <span>Frozen threshold: {thresholdLabel}</span>
+                  <span>100%</span>
+                </div>
+              </section>
+
+              <section className="workbench-facts">
+                <div>
+                  <span>Raw XGBoost</span>
+                  <strong>{probability(selected.raw_probability)}</strong>
+                </div>
+                <div>
+                  <span>Calibrated XGBoost</span>
+                  <strong>{probability(selected.calibrated_probability)}</strong>
+                </div>
+                <div>
+                  <span>Simulation step</span>
+                  <strong>{number(selected.step)}</strong>
+                </div>
+                <div>
+                  <span>Dataset</span>
+                  <strong>Final test</strong>
+                </div>
+              </section>
+
+              <section className="workbench-review-section">
+                <div className="edge-section-label">ANALYST REVIEW · SESSION ONLY</div>
+
+                <label className="filter-field">
+                  <span>Review status</span>
+                  <select
+                    value={selectedStatus}
+                    onChange={(event) => setSelectedStatus(event.target.value)}
+                  >
+                    <option value="New">New</option>
+                    <option value="Reviewing">In review</option>
+                    <option value="Escalated">Escalated</option>
+                    <option value="Closed">Closed</option>
+                  </select>
+                </label>
+
+                <label className="filter-field">
+                  <span>Analyst notes</span>
+                  <textarea
+                    rows="4"
+                    placeholder="Add a working note for this record…"
+                    value={selectedNote}
+                    onChange={(event) => setSelectedNote(event.target.value)}
+                  />
+                </label>
+
+                <p className="graph-detail-note">
+                  Review status and notes are held in React session state only.
+                  They are not saved to the backend or persisted after leaving
+                  this page or reloading the application.
+                </p>
+              </section>
+
+              <section className="workbench-evidence">
+                <span className="edge-section-label">RETROSPECTIVE VALIDATION EVIDENCE</span>
+
+                <div className="workbench-evidence-row">
+                  <span>Actual dataset label</span>
+                  <span className={`label-pill ${Number(selected.actual_label) === 1 ? "label-fraud" : "label-legit"}`}>
+                    {Number(selected.actual_label) === 1 ? "Fraud" : "Legitimate"}
+                  </span>
+                </div>
+
+                <div className="workbench-evidence-row">
+                  <span>Retrospective classification</span>
+                  <strong>{retrospectiveOutcome}</strong>
+                </div>
+
+                <p>
+                  Ground-truth labels are shown for evaluation. They are not
+                  inputs to the model decision and are unavailable for a new
+                  transaction.
+                </p>
+              </section>
+            </div>
+          )}
+        </Panel>
+
+      </div>
     </div>
   );
 }
@@ -1638,6 +2435,14 @@ export default function App() {
           )}
           {page === "explainability" && (
             <ExplainabilityPage shap={globalShap} localShap={localShap} />
+          )}
+          {page === "workbench" && (
+            <InvestigationWorkbenchPage
+              threshold={
+                overview?.test_metrics?.primary_frozen_operating_point?.threshold ??
+                model?.threshold_policy?.threshold
+              }
+            />
           )}
           {page === "graph" && <GraphPage />}
           {page === "model" && <ModelPage model={model} overview={overview} />}

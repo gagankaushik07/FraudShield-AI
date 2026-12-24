@@ -1,0 +1,58 @@
+{
+  "project": "FraudShield AI",
+  "experiment": "Temporal GraphSAGE full validation",
+  "model": "EdgeAwareTemporalGraphSAGE",
+  "checkpoint": "artifacts/checkpoints/temporal_graphsage_streaming_v1/latest.pt",
+  "validation_context": [
+    "train_edges.parquet",
+    "validation_edges.parquet"
+  ],
+  "test_data_used": false,
+  "training_configuration": {
+    "epochs": 2,
+    "batch_size": 64,
+    "num_neighbors": [
+      10,
+      5
+    ],
+    "hidden_channels": 32,
+    "edge_channels": 24
+  },
+  "prediction_rows_saved": 943289,
+  "metrics": {
+    "validation_rows": 943289,
+    "fraud_cases": 560,
+    "legitimate_cases": 942729,
+    "fraud_prevalence": 0.00059366747624535,
+    "average_precision_pr_auc": 0.21762835514165965,
+    "roc_auc": 0.964832524397634,
+    "brier_score": 0.012898396700620651,
+    "threshold_0_5": {
+      "threshold": 0.5,
+      "true_positives": 416,
+      "false_positives": 13544,
+      "true_negatives": 929185,
+      "false_negatives": 144,
+      "precision": 0.02979942693409742,
+      "recall": 0.7428571428571429,
+      "f1": 0.05730027548209366
+    },
+    "best_validation_f1_threshold": {
+      "threshold": 0.9752629399299622,
+      "true_positives": 138,
+      "false_positives": 213,
+      "true_negatives": 942516,
+      "false_negatives": 422,
+      "precision": 0.39316239316239315,
+      "recall": 0.24642857142857144,
+      "f1": 0.3029637760702525
+    }
+  },
+  "threshold_policy": "Best F1 threshold selected on validation. Freeze this threshold before final test evaluation.",
+  "notes": [
+    "Validation probabilities are not automatically calibrated.",
+    "Training targets were sampled at a 1:50 fraud-to-legitimate ratio.",
+    "Validation evaluation uses the natural validation class distribution.",
+    "Validation labels were used only for evaluation and threshold selection."
+  ]
+}

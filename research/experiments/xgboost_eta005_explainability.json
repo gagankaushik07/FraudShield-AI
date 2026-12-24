@@ -1,0 +1,74 @@
+{
+  "project": "FraudShield AI",
+  "experiment": "XGBoost global and local explainability",
+  "model_checkpoint": "artifacts/checkpoints/xgboost_eta_005.json",
+  "method": "Native XGBoost TreeSHAP",
+  "rows_explained": 943289,
+  "top_10_features": [
+    {
+      "feature": "type_PAYMENT",
+      "mean_absolute_shap": 1.8119591593872348,
+      "mean_signed_shap": -1.5569831398360034,
+      "shap_standard_deviation": 2.4650155419687416
+    },
+    {
+      "feature": "type_CASH_IN",
+      "mean_absolute_shap": 0.8485716655202891,
+      "mean_signed_shap": -0.7070581629658683,
+      "shap_standard_deviation": 1.4955187961245249
+    },
+    {
+      "feature": "type_CASH_OUT",
+      "mean_absolute_shap": 0.7539466630211755,
+      "mean_signed_shap": -0.36465729020614845,
+      "shap_standard_deviation": 0.7173109411036822
+    },
+    {
+      "feature": "amount_log1p",
+      "mean_absolute_shap": 0.5007467328873951,
+      "mean_signed_shap": -0.37133224483986454,
+      "shap_standard_deviation": 0.4168256739818286
+    },
+    {
+      "feature": "receiver_prev_in_amount",
+      "mean_absolute_shap": 0.33782330867925575,
+      "mean_signed_shap": -0.09743587885974432,
+      "shap_standard_deviation": 0.3902487087886185
+    },
+    {
+      "feature": "simulation_day",
+      "mean_absolute_shap": 0.29581499660176647,
+      "mean_signed_shap": -0.2956265951830562,
+      "shap_standard_deviation": 0.11206821356471405
+    },
+    {
+      "feature": "receiver_prev_in_count",
+      "mean_absolute_shap": 0.2777482386414638,
+      "mean_signed_shap": -0.1734550585078385,
+      "shap_standard_deviation": 0.39862759685040194
+    },
+    {
+      "feature": "type_TRANSFER",
+      "mean_absolute_shap": 0.2585251032376084,
+      "mean_signed_shap": -0.15054012593906246,
+      "shap_standard_deviation": 0.32848819886235653
+    },
+    {
+      "feature": "hour_of_day",
+      "mean_absolute_shap": 0.2209818625335197,
+      "mean_signed_shap": -0.1838236567004076,
+      "shap_standard_deviation": 0.1795192738882525
+    },
+    {
+      "feature": "receiver_prev_avg_in_amount",
+      "mean_absolute_shap": 0.10795333687538809,
+      "mean_signed_shap": -0.029746857241234975,
+      "shap_standard_deviation": 0.13231393503668243
+    }
+  ],
+  "global_shap_file": "artifacts/explainability/xgboost_eta005_global_shap.json",
+  "local_shap_file": "artifacts/explainability/xgboost_eta005_top20_local_shap.json",
+  "prediction_reproduction_max_difference": 0.0,
+  "shap_additivity_max_error": 6.67572021484375e-06,
+  "test_data_used": false
+}

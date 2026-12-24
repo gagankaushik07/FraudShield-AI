@@ -1,0 +1,80 @@
+{
+    "total_transactions": 6362620,
+    "total_fraud": 8213,
+    "time_based": {
+        "boundaries": {
+            "train_end": 520,
+            "validation_end": 631
+        },
+        "results": {
+            "train": {
+                "step_start": 1,
+                "step_end": 520,
+                "duration_steps": 520,
+                "transactions": 6082007,
+                "dataset_percentage": 95.58966274899335,
+                "fraud": 5781,
+                "legitimate": 6076226,
+                "fraud_rate_percent": 0.09505086067806236
+            },
+            "validation": {
+                "step_start": 521,
+                "step_end": 631,
+                "duration_steps": 111,
+                "transactions": 191147,
+                "dataset_percentage": 3.004218388022544,
+                "fraud": 1180,
+                "legitimate": 189967,
+                "fraud_rate_percent": 0.6173259323975788
+            },
+            "test": {
+                "step_start": 632,
+                "step_end": 743,
+                "duration_steps": 112,
+                "transactions": 89466,
+                "dataset_percentage": 1.4061188629841166,
+                "fraud": 1252,
+                "legitimate": 88214,
+                "fraud_rate_percent": 1.3994143026401091
+            }
+        }
+    },
+    "volume_based": {
+        "boundaries": {
+            "train_end": 323,
+            "validation_end": 377
+        },
+        "results": {
+            "train": {
+                "step_start": 1,
+                "step_end": 323,
+                "duration_steps": 323,
+                "transactions": 4463587,
+                "dataset_percentage": 70.15328591052113,
+                "fraud": 3643,
+                "legitimate": 4459944,
+                "fraud_rate_percent": 0.08161597387930379
+            },
+            "validation": {
+                "step_start": 324,
+                "step_end": 377,
+                "duration_steps": 54,
+                "transactions": 943289,
+                "dataset_percentage": 14.825480698202941,
+                "fraud": 560,
+                "legitimate": 942729,
+                "fraud_rate_percent": 0.059366747624535
+            },
+            "test": {
+                "step_start": 378,
+                "step_end": 743,
+                "duration_steps": 366,
+                "transactions": 955744,
+                "dataset_percentage": 15.02123339127592,
+                "fraud": 4010,
+                "legitimate": 951734,
+                "fraud_rate_percent": 0.4195684199953125
+            }
+        }
+    }
+}

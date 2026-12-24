@@ -1,0 +1,197 @@
+{
+    "experiment": "Logistic Regression Score Diagnostics",
+    "data_used": "validation_only",
+    "test_dataset_used": false,
+    "validation_rows": 943289,
+    "fraud_count": 560,
+    "legitimate_count": 942729,
+    "selected_threshold": 1.0,
+    "score_distribution": {
+        "all": {
+            "p0": 0.0,
+            "p50": 6.258250168089674e-11,
+            "p90": 0.8953054070472719,
+            "p99": 1.0,
+            "p99.9": 1.0,
+            "p99.99": 1.0,
+            "p100": 1.0
+        },
+        "fraud": {
+            "p0": 1.9493132917878043e-29,
+            "p50": 0.9999465942382812,
+            "p90": 1.0,
+            "p99": 1.0,
+            "p99.9": 1.0,
+            "p99.99": 1.0,
+            "p100": 1.0
+        },
+        "legitimate": {
+            "p0": 0.0,
+            "p50": 6.165667976176792e-11,
+            "p90": 0.8930152416229254,
+            "p99": 1.0,
+            "p99.9": 1.0,
+            "p99.99": 1.0,
+            "p100": 1.0
+        }
+    },
+    "score_saturation": {
+        "exactly_zero": 2374,
+        "exactly_one": 9705,
+        "at_least_0_999999": 14553
+    },
+    "decision_margins": {
+        "fraud": {
+            "p0": -66.10749053955078,
+            "p50": 9.836908340454102,
+            "p90": 32.62330055236817,
+            "p99": 43.82522949218748,
+            "p99.9": 325.11503869630843,
+            "p99.99": 640.5377505126545,
+            "p100": 675.584716796875
+        },
+        "legitimate": {
+            "p0": -18988.201171875,
+            "p50": -23.50943946838379,
+            "p90": 2.1219175338745186,
+            "p99": 16.716237106323234,
+            "p99.9": 1562.0237480469357,
+            "p99.99": 2637.109292187466,
+            "p100": 2832.833251953125
+        }
+    },
+    "threshold_comparison": [
+        {
+            "threshold": 0.5,
+            "true_positives": 445,
+            "false_positives": 124506,
+            "false_negatives": 115,
+            "true_negatives": 818223,
+            "precision": 0.003561396067258365,
+            "recall": 0.7946428571428571,
+            "f1": 0.007091011943176295
+        },
+        {
+            "threshold": 0.9,
+            "true_positives": 418,
+            "false_positives": 93197,
+            "false_negatives": 142,
+            "true_negatives": 849532,
+            "precision": 0.004465096405490573,
+            "recall": 0.7464285714285714,
+            "f1": 0.008877090522962571
+        },
+        {
+            "threshold": 0.99,
+            "true_positives": 378,
+            "false_positives": 63703,
+            "false_negatives": 182,
+            "true_negatives": 879026,
+            "precision": 0.005898784351055695,
+            "recall": 0.675,
+            "f1": 0.011695363623706314
+        },
+        {
+            "threshold": 0.999,
+            "true_positives": 334,
+            "false_positives": 43377,
+            "false_negatives": 226,
+            "true_negatives": 899352,
+            "precision": 0.007641097206652787,
+            "recall": 0.5964285714285714,
+            "f1": 0.015088884371258838
+        },
+        {
+            "threshold": 0.9999,
+            "true_positives": 291,
+            "false_positives": 29632,
+            "false_negatives": 269,
+            "true_negatives": 913097,
+            "precision": 0.00972496073254687,
+            "recall": 0.5196428571428572,
+            "f1": 0.01909260899517764
+        },
+        {
+            "threshold": 0.99999,
+            "true_positives": 261,
+            "false_positives": 20573,
+            "false_negatives": 299,
+            "true_negatives": 922156,
+            "precision": 0.012527599116828261,
+            "recall": 0.4660714285714286,
+            "f1": 0.024399364307749836
+        },
+        {
+            "threshold": 1.0,
+            "true_positives": 183,
+            "false_positives": 9522,
+            "false_negatives": 377,
+            "true_negatives": 933207,
+            "precision": 0.018856259659969087,
+            "recall": 0.3267857142857143,
+            "f1": 0.03565513882123721
+        }
+    ],
+    "largest_coefficients": [
+        {
+            "feature": "sender_steps_since_last_activity",
+            "coefficient": 27.078027725219727,
+            "absolute_coefficient": 27.078027725219727
+        },
+        {
+            "feature": "type_PAYMENT",
+            "coefficient": -23.7253475189209,
+            "absolute_coefficient": 23.7253475189209
+        },
+        {
+            "feature": "type_CASH_IN",
+            "coefficient": -22.29252052307129,
+            "absolute_coefficient": 22.29252052307129
+        },
+        {
+            "feature": "receiver_prev_out_count",
+            "coefficient": 20.124013900756836,
+            "absolute_coefficient": 20.124013900756836
+        },
+        {
+            "feature": "receiver_prev_out_amount",
+            "coefficient": -13.35171127319336,
+            "absolute_coefficient": 13.35171127319336
+        },
+        {
+            "feature": "receiver_prev_avg_out_amount",
+            "coefficient": -13.31712532043457,
+            "absolute_coefficient": 13.31712532043457
+        },
+        {
+            "feature": "sender_prev_out_count",
+            "coefficient": 11.836438179016113,
+            "absolute_coefficient": 11.836438179016113
+        },
+        {
+            "feature": "sender_has_prior_activity",
+            "coefficient": 7.896327972412109,
+            "absolute_coefficient": 7.896327972412109
+        },
+        {
+            "feature": "sender_prev_avg_in_amount",
+            "coefficient": -6.399312973022461,
+            "absolute_coefficient": 6.399312973022461
+        },
+        {
+            "feature": "hour_cos",
+            "coefficient": 5.849508762359619,
+            "absolute_coefficient": 5.849508762359619
+        },
+        {
+            "feature": "type_TRANSFER",
+            "coefficient": 5.78541898727417,
+            "absolute_coefficient": 5.78541898727417
+        },
+        {
+            "feature": "amount_log1p",
+            "coefficient": 5.0971808433532715,
+            "absolute_coefficient": 5.0971808433532715
+        }
+    ]
+}

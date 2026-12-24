@@ -1,0 +1,350 @@
+{
+  "project": "FraudShield AI",
+  "experiment": "XGBoost eta 0.05 Platt calibration",
+  "method": "Platt scaling",
+  "base_model": "xgboost_eta_005.json",
+  "validation_rows": 943289,
+  "validation_fraud_cases": 560,
+  "calibration_fit_period": {
+    "steps": [
+      324,
+      350
+    ],
+    "rows": 480328,
+    "fraud_cases": 258
+  },
+  "threshold_selection_period": {
+    "steps": [
+      351,
+      377
+    ],
+    "rows": 462961,
+    "fraud_cases": 302
+  },
+  "calibrator": {
+    "coefficient": 1.213619111665793,
+    "intercept": -2.551708098155127,
+    "method": "Logistic regression on the base-score logit"
+  },
+  "calibration_fit_metrics_before": {
+    "rows": 480328,
+    "fraud_cases": 258,
+    "fraud_prevalence": 0.0005371329591445846,
+    "average_precision_pr_auc": 0.44611701044290947,
+    "roc_auc": 0.9683520797919813,
+    "brier_score": 0.0010915182176785814,
+    "log_loss": 0.007270251083284507,
+    "expected_calibration_error_15_bins": 0.0055500474373304,
+    "reliability_bins": [
+      {
+        "count": 32022,
+        "mean_predicted_probability": 2.485261725498289e-05,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 32022,
+        "mean_predicted_probability": 2.6830117984577267e-05,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 32022,
+        "mean_predicted_probability": 2.7465563988206836e-05,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 32022,
+        "mean_predicted_probability": 2.8647010388155494e-05,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 32022,
+        "mean_predicted_probability": 3.156881728111597e-05,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 32022,
+        "mean_predicted_probability": 3.591495590501865e-05,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 32022,
+        "mean_predicted_probability": 4.497500418172945e-05,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 32022,
+        "mean_predicted_probability": 6.489100081982237e-05,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 32022,
+        "mean_predicted_probability": 0.0002605170903687484,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 32022,
+        "mean_predicted_probability": 0.0017442651166628227,
+        "observed_fraud_rate": 6.245706077072014e-05
+      },
+      {
+        "count": 32022,
+        "mean_predicted_probability": 0.003652801909023863,
+        "observed_fraud_rate": 0.0002810567734682406
+      },
+      {
+        "count": 32022,
+        "mean_predicted_probability": 0.004994845429268897,
+        "observed_fraud_rate": 0.00015614265192680031
+      },
+      {
+        "count": 32022,
+        "mean_predicted_probability": 0.006884530400681081,
+        "observed_fraud_rate": 0.00031228530385360063
+      },
+      {
+        "count": 32021,
+        "mean_predicted_probability": 0.010010339596418213,
+        "observed_fraud_rate": 0.0002498360450954061
+      },
+      {
+        "count": 32021,
+        "mean_predicted_probability": 0.06347717603661648,
+        "observed_fraud_rate": 0.006995409262671372
+      }
+    ]
+  },
+  "calibration_fit_metrics_after": {
+    "rows": 480328,
+    "fraud_cases": 258,
+    "fraud_prevalence": 0.0005371329591445846,
+    "average_precision_pr_auc": 0.44611701044290947,
+    "roc_auc": 0.9683520797919813,
+    "brier_score": 0.0003597112527628387,
+    "log_loss": 0.0021942564306422266,
+    "expected_calibration_error_15_bins": 4.2786584268232096e-05,
+    "reliability_bins": [
+      {
+        "count": 32022,
+        "mean_predicted_probability": 2.0133783221724981e-07,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 32022,
+        "mean_predicted_probability": 2.2075661240942538e-07,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 32022,
+        "mean_predicted_probability": 2.2711838384631874e-07,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 32022,
+        "mean_predicted_probability": 2.3903941401579096e-07,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 32022,
+        "mean_predicted_probability": 2.6897557259878225e-07,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 32022,
+        "mean_predicted_probability": 3.14576451561696e-07,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 32022,
+        "mean_predicted_probability": 4.1361430930896297e-07,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 32022,
+        "mean_predicted_probability": 6.461122612734659e-07,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 32022,
+        "mean_predicted_probability": 3.621956680401034e-06,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 32022,
+        "mean_predicted_probability": 3.6202080273091746e-05,
+        "observed_fraud_rate": 6.245706077072014e-05
+      },
+      {
+        "count": 32022,
+        "mean_predicted_probability": 8.635713020300128e-05,
+        "observed_fraud_rate": 0.0002810567734682406
+      },
+      {
+        "count": 32022,
+        "mean_predicted_probability": 0.00012638695936505897,
+        "observed_fraud_rate": 0.00015614265192680031
+      },
+      {
+        "count": 32022,
+        "mean_predicted_probability": 0.0001870155925827103,
+        "observed_fraud_rate": 0.00031228530385360063
+      },
+      {
+        "count": 32021,
+        "mean_predicted_probability": 0.0002959339737625233,
+        "observed_fraud_rate": 0.0002498360450954061
+      },
+      {
+        "count": 32021,
+        "mean_predicted_probability": 0.007208982019724209,
+        "observed_fraud_rate": 0.006995409262671372
+      }
+    ]
+  },
+  "full_validation_descriptive_metrics_after": {
+    "rows": 943289,
+    "fraud_cases": 560,
+    "fraud_prevalence": 0.00059366747624535,
+    "average_precision_pr_auc": 0.4757672974746696,
+    "roc_auc": 0.9708763069768724,
+    "brier_score": 0.00038018163308421753,
+    "log_loss": 0.002290966366789527,
+    "expected_calibration_error_15_bins": 3.9305469438405395e-05,
+    "reliability_bins": [
+      {
+        "count": 62886,
+        "mean_predicted_probability": 2.0071275333592724e-07,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 62886,
+        "mean_predicted_probability": 2.1931153645662438e-07,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 62886,
+        "mean_predicted_probability": 2.2676947177953456e-07,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 62886,
+        "mean_predicted_probability": 2.403132760537222e-07,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 62886,
+        "mean_predicted_probability": 2.6862985618200144e-07,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 62886,
+        "mean_predicted_probability": 3.1555587015966264e-07,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 62886,
+        "mean_predicted_probability": 4.1504517297408864e-07,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 62886,
+        "mean_predicted_probability": 6.465634507814969e-07,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 62886,
+        "mean_predicted_probability": 3.7148245714805077e-06,
+        "observed_fraud_rate": 0.0
+      },
+      {
+        "count": 62886,
+        "mean_predicted_probability": 3.661131724854271e-05,
+        "observed_fraud_rate": 6.360716216645994e-05
+      },
+      {
+        "count": 62886,
+        "mean_predicted_probability": 8.577708526138754e-05,
+        "observed_fraud_rate": 0.00022262506758260981
+      },
+      {
+        "count": 62886,
+        "mean_predicted_probability": 0.00012597927832414018,
+        "observed_fraud_rate": 0.00022262506758260981
+      },
+      {
+        "count": 62886,
+        "mean_predicted_probability": 0.0001866071080541882,
+        "observed_fraud_rate": 0.00028623222974906974
+      },
+      {
+        "count": 62886,
+        "mean_predicted_probability": 0.0002960696936795121,
+        "observed_fraud_rate": 0.00038164297299875965
+      },
+      {
+        "count": 62885,
+        "mean_predicted_probability": 0.007866040960438424,
+        "observed_fraud_rate": 0.007728393098513159
+      }
+    ]
+  },
+  "operating_threshold": {
+    "threshold_selection_steps": [
+      351,
+      377
+    ],
+    "selection_rows": 462961,
+    "selection_fraud_cases": 302,
+    "best_f1_operating_point": {
+      "threshold": 0.3937314150659141,
+      "true_positives": 125,
+      "false_positives": 10,
+      "true_negatives": 462649,
+      "false_negatives": 177,
+      "precision": 0.9259259259259259,
+      "recall": 0.4139072847682119,
+      "f1": 0.5720823798627003
+    },
+    "precision_constrained_options": {
+      "0.5": {
+        "threshold": 0.11856819324844778,
+        "true_positives": 143,
+        "false_positives": 142,
+        "true_negatives": 462517,
+        "false_negatives": 159,
+        "precision": 0.5017543859649123,
+        "recall": 0.4735099337748344,
+        "f1": 0.48722316865417375
+      },
+      "0.7": {
+        "threshold": 0.1653066534335364,
+        "true_positives": 138,
+        "false_positives": 59,
+        "true_negatives": 462600,
+        "false_negatives": 164,
+        "precision": 0.700507614213198,
+        "recall": 0.45695364238410596,
+        "f1": 0.5531062124248497
+      },
+      "0.8": {
+        "threshold": 0.3367088930490355,
+        "true_positives": 127,
+        "false_positives": 28,
+        "true_negatives": 462631,
+        "false_negatives": 175,
+        "precision": 0.8193548387096774,
+        "recall": 0.4205298013245033,
+        "f1": 0.5557986870897155
+      }
+    }
+  },
+  "prediction_rows_saved": 943289,
+  "test_data_used": false,
+  "limitations": [
+    "The calibration fitting and threshold selection use different chronological validation periods.",
+    "The base XGBoost model was previously selected using validation data.",
+    "Validation contains only 560 fraud cases.",
+    "The later test period has a different fraud prevalence.",
+    "Calibration quality may change under temporal prevalence or concept drift.",
+    "The frozen threshold must be assessed without adjustment on the final test set."
+  ]
+}

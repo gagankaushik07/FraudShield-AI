@@ -1,0 +1,172 @@
+{
+    "project": "FraudShield AI",
+    "experiment": "Logistic Regression Weight 25:1",
+    "model_type": "SGDClassifier with log_loss",
+    "training": {
+        "rows": 4463587,
+        "fraud_count": 3643,
+        "legitimate_count": 4459944,
+        "class_weights": {
+            "0": 1.0,
+            "1": 25.0
+        },
+        "epochs": 3,
+        "batch_size": 100000,
+        "random_seed": 42
+    },
+    "transformations": {
+        "historical_counts": "log1p",
+        "historical_amounts": "log1p",
+        "activity_gaps": "NULL to 0, then log1p",
+        "prior_activity_flags": "Retained"
+    },
+    "features": [
+        "amount_log1p",
+        "hour_of_day",
+        "simulation_day",
+        "hour_sin",
+        "hour_cos",
+        "sender_prev_out_count",
+        "sender_prev_in_count",
+        "sender_prev_out_amount",
+        "sender_prev_in_amount",
+        "sender_prev_avg_out_amount",
+        "sender_prev_avg_in_amount",
+        "sender_has_prior_activity",
+        "sender_steps_since_last_activity",
+        "receiver_prev_in_count",
+        "receiver_prev_out_count",
+        "receiver_prev_in_amount",
+        "receiver_prev_out_amount",
+        "receiver_prev_avg_in_amount",
+        "receiver_prev_avg_out_amount",
+        "receiver_has_prior_activity",
+        "receiver_steps_since_last_activity",
+        "type_CASH_IN",
+        "type_CASH_OUT",
+        "type_DEBIT",
+        "type_PAYMENT",
+        "type_TRANSFER"
+    ],
+    "validation_metrics": {
+        "validation_rows": 943289,
+        "fraud_count": 560,
+        "legitimate_count": 942729,
+        "fraud_rate": 0.00059366747624535,
+        "average_precision_margin": 0.17456483544832338,
+        "roc_auc_margin": 0.9267800591610708,
+        "best_f1_operating_point": {
+            "margin_threshold": 0.03342866897583008,
+            "precision": 0.33147632311977715,
+            "recall": 0.2125,
+            "f1": 0.2589771490750816,
+            "true_negatives": 942489,
+            "false_positives": 240,
+            "false_negatives": 441,
+            "true_positives": 119,
+            "confusion_matrix": [
+                [
+                    942489,
+                    240
+                ],
+                [
+                    441,
+                    119
+                ]
+            ]
+        },
+        "precision_constrained_operating_points": {
+            "0.01": {
+                "required_precision": 0.01,
+                "margin_threshold": -3.506251335144043,
+                "precision": 0.010000263859204729,
+                "recall": 0.6767857142857143,
+                "f1": 0.019709300813853713,
+                "true_negatives": 905209,
+                "false_positives": 37520,
+                "false_negatives": 181,
+                "true_positives": 379,
+                "confusion_matrix": [
+                    [
+                        905209,
+                        37520
+                    ],
+                    [
+                        181,
+                        379
+                    ]
+                ]
+            },
+            "0.02": {
+                "required_precision": 0.02,
+                "margin_threshold": -2.721433162689209,
+                "precision": 0.020001282133470095,
+                "recall": 0.5571428571428572,
+                "f1": 0.038616251005631534,
+                "true_negatives": 927442,
+                "false_positives": 15287,
+                "false_negatives": 248,
+                "true_positives": 312,
+                "confusion_matrix": [
+                    [
+                        927442,
+                        15287
+                    ],
+                    [
+                        248,
+                        312
+                    ]
+                ]
+            },
+            "0.05": {
+                "required_precision": 0.05,
+                "margin_threshold": -1.6495542526245117,
+                "precision": 0.05,
+                "recall": 0.4089285714285714,
+                "f1": 0.08910505836575876,
+                "true_negatives": 938378,
+                "false_positives": 4351,
+                "false_negatives": 331,
+                "true_positives": 229,
+                "confusion_matrix": [
+                    [
+                        938378,
+                        4351
+                    ],
+                    [
+                        331,
+                        229
+                    ]
+                ]
+            },
+            "0.1": {
+                "required_precision": 0.1,
+                "margin_threshold": -0.9179885387420654,
+                "precision": 0.1,
+                "recall": 0.3125,
+                "f1": 0.15151515151515152,
+                "true_negatives": 941154,
+                "false_positives": 1575,
+                "false_negatives": 385,
+                "true_positives": 175,
+                "confusion_matrix": [
+                    [
+                        941154,
+                        1575
+                    ],
+                    [
+                        385,
+                        175
+                    ]
+                ]
+            }
+        }
+    },
+    "baseline_reference": {
+        "experiment_01_margin_average_precision": 0.01042715,
+        "experiment_01_margin_roc_auc": 0.91866918,
+        "experiment_01_best_f1": 0.04188482
+    },
+    "test_dataset_used": false,
+    "model_file": "/home/usergagan_07/projects/FraudShield-AI/artifacts/checkpoints/logistic_weight_025.joblib"
+}

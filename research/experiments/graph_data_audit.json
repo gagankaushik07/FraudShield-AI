@@ -1,0 +1,3791 @@
+{
+    "project": "FraudShield AI",
+    "experiment": "Graph Data Audit",
+    "graph_type": "Directed temporal transaction multigraph",
+    "node_definition": "Financial account",
+    "edge_definition": "Financial transaction",
+    "global_nodes": 9073900,
+    "global_edges": 6362620,
+    "splits": {
+        "train": {
+            "edges": 4463587,
+            "unique_senders": 4458949,
+            "unique_receivers": 1905776,
+            "self_loops": 0,
+            "null_senders": 0,
+            "null_receivers": 0,
+            "fraud_edges": 3643,
+            "legitimate_edges": 4459944,
+            "fraud_rate": 0.0008161597387930379,
+            "min_step": 1,
+            "max_step": 323
+        },
+        "validation": {
+            "edges": 943289,
+            "unique_senders": 943092,
+            "unique_receivers": 665461,
+            "self_loops": 0,
+            "null_senders": 0,
+            "null_receivers": 0,
+            "fraud_edges": 560,
+            "legitimate_edges": 942729,
+            "fraud_rate": 0.00059366747624535,
+            "min_step": 324,
+            "max_step": 377
+        },
+        "test": {
+            "edges": 955744,
+            "unique_senders": 955533,
+            "unique_receivers": 710739,
+            "self_loops": 0,
+            "null_senders": 0,
+            "null_receivers": 0,
+            "fraud_edges": 4010,
+            "legitimate_edges": 951734,
+            "fraud_rate": 0.004195684199953125,
+            "min_step": 378,
+            "max_step": 743
+        }
+    },
+    "transaction_types": {
+        "CASH_OUT": {
+            "total": 2237500,
+            "fraud": 4116,
+            "fraud_rate": 0.0018395530726256983
+        },
+        "PAYMENT": {
+            "total": 2151495,
+            "fraud": 0,
+            "fraud_rate": 0.0
+        },
+        "CASH_IN": {
+            "total": 1399284,
+            "fraud": 0,
+            "fraud_rate": 0.0
+        },
+        "TRANSFER": {
+            "total": 532909,
+            "fraud": 4097,
+            "fraud_rate": 0.007687991758442811
+        },
+        "DEBIT": {
+            "total": 41432,
+            "fraud": 0,
+            "fraud_rate": 0.0
+        }
+    },
+    "temporal_summary": {
+        "simulation_steps": 743,
+        "steps_with_fraud": 741,
+        "first_fraud_step": 1,
+        "last_fraud_step": 743
+    },
+    "fraud_step_details": [
+        {
+            "step": 1,
+            "edges": 2708,
+            "fraud": 16
+        },
+        {
+            "step": 2,
+            "edges": 1014,
+            "fraud": 8
+        },
+        {
+            "step": 3,
+            "edges": 552,
+            "fraud": 4
+        },
+        {
+            "step": 4,
+            "edges": 565,
+            "fraud": 10
+        },
+        {
+            "step": 5,
+            "edges": 665,
+            "fraud": 6
+        },
+        {
+            "step": 6,
+            "edges": 1660,
+            "fraud": 22
+        },
+        {
+            "step": 7,
+            "edges": 6837,
+            "fraud": 12
+        },
+        {
+            "step": 8,
+            "edges": 21097,
+            "fraud": 12
+        },
+        {
+            "step": 9,
+            "edges": 37628,
+            "fraud": 19
+        },
+        {
+            "step": 10,
+            "edges": 35991,
+            "fraud": 11
+        },
+        {
+            "step": 11,
+            "edges": 37241,
+            "fraud": 7
+        },
+        {
+            "step": 12,
+            "edges": 36153,
+            "fraud": 14
+        },
+        {
+            "step": 13,
+            "edges": 37515,
+            "fraud": 14
+        },
+        {
+            "step": 14,
+            "edges": 41485,
+            "fraud": 12
+        },
+        {
+            "step": 15,
+            "edges": 44609,
+            "fraud": 20
+        },
+        {
+            "step": 16,
+            "edges": 42471,
+            "fraud": 10
+        },
+        {
+            "step": 17,
+            "edges": 43361,
+            "fraud": 7
+        },
+        {
+            "step": 18,
+            "edges": 49579,
+            "fraud": 16
+        },
+        {
+            "step": 19,
+            "edges": 51352,
+            "fraud": 11
+        },
+        {
+            "step": 20,
+            "edges": 40625,
+            "fraud": 4
+        },
+        {
+            "step": 21,
+            "edges": 19152,
+            "fraud": 5
+        },
+        {
+            "step": 22,
+            "edges": 12635,
+            "fraud": 23
+        },
+        {
+            "step": 23,
+            "edges": 6144,
+            "fraud": 2
+        },
+        {
+            "step": 24,
+            "edges": 3216,
+            "fraud": 6
+        },
+        {
+            "step": 25,
+            "edges": 1598,
+            "fraud": 18
+        },
+        {
+            "step": 26,
+            "edges": 440,
+            "fraud": 12
+        },
+        {
+            "step": 27,
+            "edges": 41,
+            "fraud": 8
+        },
+        {
+            "step": 28,
+            "edges": 4,
+            "fraud": 4
+        },
+        {
+            "step": 29,
+            "edges": 4,
+            "fraud": 4
+        },
+        {
+            "step": 30,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 31,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 32,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 33,
+            "edges": 23616,
+            "fraud": 12
+        },
+        {
+            "step": 34,
+            "edges": 30904,
+            "fraud": 22
+        },
+        {
+            "step": 35,
+            "edges": 29157,
+            "fraud": 15
+        },
+        {
+            "step": 36,
+            "edges": 39774,
+            "fraud": 19
+        },
+        {
+            "step": 37,
+            "edges": 34000,
+            "fraud": 13
+        },
+        {
+            "step": 38,
+            "edges": 31453,
+            "fraud": 16
+        },
+        {
+            "step": 39,
+            "edges": 23391,
+            "fraud": 12
+        },
+        {
+            "step": 40,
+            "edges": 34270,
+            "fraud": 14
+        },
+        {
+            "step": 41,
+            "edges": 36348,
+            "fraud": 12
+        },
+        {
+            "step": 42,
+            "edges": 41304,
+            "fraud": 14
+        },
+        {
+            "step": 43,
+            "edges": 45060,
+            "fraud": 13
+        },
+        {
+            "step": 44,
+            "edges": 38523,
+            "fraud": 8
+        },
+        {
+            "step": 45,
+            "edges": 18500,
+            "fraud": 16
+        },
+        {
+            "step": 46,
+            "edges": 12445,
+            "fraud": 14
+        },
+        {
+            "step": 47,
+            "edges": 8681,
+            "fraud": 21
+        },
+        {
+            "step": 48,
+            "edges": 5693,
+            "fraud": 10
+        },
+        {
+            "step": 49,
+            "edges": 764,
+            "fraud": 4
+        },
+        {
+            "step": 50,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 51,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 52,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 53,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 54,
+            "edges": 4,
+            "fraud": 4
+        },
+        {
+            "step": 55,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 56,
+            "edges": 18,
+            "fraud": 18
+        },
+        {
+            "step": 57,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 58,
+            "edges": 20,
+            "fraud": 20
+        },
+        {
+            "step": 59,
+            "edges": 20,
+            "fraud": 20
+        },
+        {
+            "step": 60,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 61,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 62,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 63,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 64,
+            "edges": 18,
+            "fraud": 18
+        },
+        {
+            "step": 65,
+            "edges": 20,
+            "fraud": 20
+        },
+        {
+            "step": 66,
+            "edges": 24,
+            "fraud": 24
+        },
+        {
+            "step": 67,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 68,
+            "edges": 18,
+            "fraud": 18
+        },
+        {
+            "step": 69,
+            "edges": 20,
+            "fraud": 20
+        },
+        {
+            "step": 70,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 71,
+            "edges": 20,
+            "fraud": 20
+        },
+        {
+            "step": 72,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 73,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 74,
+            "edges": 22,
+            "fraud": 22
+        },
+        {
+            "step": 75,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 76,
+            "edges": 4,
+            "fraud": 4
+        },
+        {
+            "step": 77,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 78,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 79,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 80,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 81,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 82,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 83,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 84,
+            "edges": 16,
+            "fraud": 16
+        },
+        {
+            "step": 85,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 86,
+            "edges": 18,
+            "fraud": 18
+        },
+        {
+            "step": 87,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 88,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 89,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 90,
+            "edges": 16,
+            "fraud": 16
+        },
+        {
+            "step": 91,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 92,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 93,
+            "edges": 4444,
+            "fraud": 16
+        },
+        {
+            "step": 94,
+            "edges": 10372,
+            "fraud": 12
+        },
+        {
+            "step": 95,
+            "edges": 6858,
+            "fraud": 14
+        },
+        {
+            "step": 96,
+            "edges": 6350,
+            "fraud": 4
+        },
+        {
+            "step": 97,
+            "edges": 685,
+            "fraud": 10
+        },
+        {
+            "step": 98,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 99,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 100,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 101,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 102,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 103,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 104,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 105,
+            "edges": 18,
+            "fraud": 18
+        },
+        {
+            "step": 106,
+            "edges": 18,
+            "fraud": 18
+        },
+        {
+            "step": 107,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 108,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 109,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 110,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 111,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 112,
+            "edges": 2,
+            "fraud": 2
+        },
+        {
+            "step": 113,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 114,
+            "edges": 4,
+            "fraud": 4
+        },
+        {
+            "step": 115,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 116,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 117,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 118,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 119,
+            "edges": 5740,
+            "fraud": 10
+        },
+        {
+            "step": 120,
+            "edges": 3144,
+            "fraud": 12
+        },
+        {
+            "step": 121,
+            "edges": 1074,
+            "fraud": 14
+        },
+        {
+            "step": 122,
+            "edges": 414,
+            "fraud": 14
+        },
+        {
+            "step": 123,
+            "edges": 52,
+            "fraud": 6
+        },
+        {
+            "step": 124,
+            "edges": 4,
+            "fraud": 4
+        },
+        {
+            "step": 125,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 126,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 127,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 128,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 129,
+            "edges": 21986,
+            "fraud": 6
+        },
+        {
+            "step": 130,
+            "edges": 32890,
+            "fraud": 6
+        },
+        {
+            "step": 131,
+            "edges": 36375,
+            "fraud": 16
+        },
+        {
+            "step": 132,
+            "edges": 35936,
+            "fraud": 10
+        },
+        {
+            "step": 133,
+            "edges": 35147,
+            "fraud": 10
+        },
+        {
+            "step": 134,
+            "edges": 32391,
+            "fraud": 10
+        },
+        {
+            "step": 135,
+            "edges": 27556,
+            "fraud": 8
+        },
+        {
+            "step": 136,
+            "edges": 30340,
+            "fraud": 10
+        },
+        {
+            "step": 137,
+            "edges": 32559,
+            "fraud": 12
+        },
+        {
+            "step": 138,
+            "edges": 31422,
+            "fraud": 4
+        },
+        {
+            "step": 139,
+            "edges": 46054,
+            "fraud": 4
+        },
+        {
+            "step": 140,
+            "edges": 37012,
+            "fraud": 14
+        },
+        {
+            "step": 141,
+            "edges": 16434,
+            "fraud": 8
+        },
+        {
+            "step": 142,
+            "edges": 12189,
+            "fraud": 8
+        },
+        {
+            "step": 143,
+            "edges": 7609,
+            "fraud": 16
+        },
+        {
+            "step": 144,
+            "edges": 3523,
+            "fraud": 10
+        },
+        {
+            "step": 145,
+            "edges": 1117,
+            "fraud": 14
+        },
+        {
+            "step": 146,
+            "edges": 522,
+            "fraud": 10
+        },
+        {
+            "step": 147,
+            "edges": 84,
+            "fraud": 6
+        },
+        {
+            "step": 148,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 149,
+            "edges": 22,
+            "fraud": 22
+        },
+        {
+            "step": 150,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 151,
+            "edges": 18,
+            "fraud": 18
+        },
+        {
+            "step": 152,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 153,
+            "edges": 19475,
+            "fraud": 10
+        },
+        {
+            "step": 154,
+            "edges": 29241,
+            "fraud": 10
+        },
+        {
+            "step": 155,
+            "edges": 29927,
+            "fraud": 8
+        },
+        {
+            "step": 156,
+            "edges": 27603,
+            "fraud": 18
+        },
+        {
+            "step": 157,
+            "edges": 29764,
+            "fraud": 16
+        },
+        {
+            "step": 158,
+            "edges": 27839,
+            "fraud": 8
+        },
+        {
+            "step": 159,
+            "edges": 27561,
+            "fraud": 10
+        },
+        {
+            "step": 160,
+            "edges": 27765,
+            "fraud": 26
+        },
+        {
+            "step": 161,
+            "edges": 33049,
+            "fraud": 14
+        },
+        {
+            "step": 162,
+            "edges": 40622,
+            "fraud": 10
+        },
+        {
+            "step": 163,
+            "edges": 46352,
+            "fraud": 8
+        },
+        {
+            "step": 164,
+            "edges": 39102,
+            "fraud": 14
+        },
+        {
+            "step": 165,
+            "edges": 16542,
+            "fraud": 4
+        },
+        {
+            "step": 166,
+            "edges": 12176,
+            "fraud": 6
+        },
+        {
+            "step": 167,
+            "edges": 7946,
+            "fraud": 6
+        },
+        {
+            "step": 168,
+            "edges": 3824,
+            "fraud": 2
+        },
+        {
+            "step": 169,
+            "edges": 1464,
+            "fraud": 10
+        },
+        {
+            "step": 170,
+            "edges": 529,
+            "fraud": 16
+        },
+        {
+            "step": 171,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 172,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 173,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 174,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 175,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 176,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 177,
+            "edges": 17336,
+            "fraud": 18
+        },
+        {
+            "step": 178,
+            "edges": 28204,
+            "fraud": 14
+        },
+        {
+            "step": 179,
+            "edges": 30534,
+            "fraud": 8
+        },
+        {
+            "step": 180,
+            "edges": 31481,
+            "fraud": 10
+        },
+        {
+            "step": 181,
+            "edges": 31749,
+            "fraud": 11
+        },
+        {
+            "step": 182,
+            "edges": 31900,
+            "fraud": 8
+        },
+        {
+            "step": 183,
+            "edges": 31199,
+            "fraud": 16
+        },
+        {
+            "step": 184,
+            "edges": 32175,
+            "fraud": 8
+        },
+        {
+            "step": 185,
+            "edges": 37323,
+            "fraud": 16
+        },
+        {
+            "step": 186,
+            "edges": 43747,
+            "fraud": 17
+        },
+        {
+            "step": 187,
+            "edges": 49083,
+            "fraud": 10
+        },
+        {
+            "step": 188,
+            "edges": 39079,
+            "fraud": 10
+        },
+        {
+            "step": 189,
+            "edges": 17674,
+            "fraud": 10
+        },
+        {
+            "step": 190,
+            "edges": 12669,
+            "fraud": 8
+        },
+        {
+            "step": 191,
+            "edges": 9111,
+            "fraud": 12
+        },
+        {
+            "step": 192,
+            "edges": 4314,
+            "fraud": 10
+        },
+        {
+            "step": 193,
+            "edges": 1511,
+            "fraud": 8
+        },
+        {
+            "step": 194,
+            "edges": 671,
+            "fraud": 12
+        },
+        {
+            "step": 195,
+            "edges": 141,
+            "fraud": 10
+        },
+        {
+            "step": 196,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 197,
+            "edges": 4,
+            "fraud": 4
+        },
+        {
+            "step": 198,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 199,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 200,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 201,
+            "edges": 17963,
+            "fraud": 8
+        },
+        {
+            "step": 202,
+            "edges": 31949,
+            "fraud": 2
+        },
+        {
+            "step": 203,
+            "edges": 36176,
+            "fraud": 8
+        },
+        {
+            "step": 204,
+            "edges": 36856,
+            "fraud": 6
+        },
+        {
+            "step": 205,
+            "edges": 33549,
+            "fraud": 16
+        },
+        {
+            "step": 206,
+            "edges": 29777,
+            "fraud": 12
+        },
+        {
+            "step": 207,
+            "edges": 28288,
+            "fraud": 6
+        },
+        {
+            "step": 208,
+            "edges": 29058,
+            "fraud": 21
+        },
+        {
+            "step": 209,
+            "edges": 30372,
+            "fraud": 6
+        },
+        {
+            "step": 210,
+            "edges": 33004,
+            "fraud": 8
+        },
+        {
+            "step": 211,
+            "edges": 36889,
+            "fraud": 14
+        },
+        {
+            "step": 212,
+            "edges": 34047,
+            "fraud": 40
+        },
+        {
+            "step": 213,
+            "edges": 14775,
+            "fraud": 8
+        },
+        {
+            "step": 214,
+            "edges": 10746,
+            "fraud": 12
+        },
+        {
+            "step": 215,
+            "edges": 7975,
+            "fraud": 10
+        },
+        {
+            "step": 216,
+            "edges": 4130,
+            "fraud": 6
+        },
+        {
+            "step": 217,
+            "edges": 3347,
+            "fraud": 16
+        },
+        {
+            "step": 218,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 219,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 220,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 221,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 222,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 223,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 224,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 225,
+            "edges": 18366,
+            "fraud": 12
+        },
+        {
+            "step": 226,
+            "edges": 27522,
+            "fraud": 12
+        },
+        {
+            "step": 227,
+            "edges": 30871,
+            "fraud": 14
+        },
+        {
+            "step": 228,
+            "edges": 30965,
+            "fraud": 16
+        },
+        {
+            "step": 229,
+            "edges": 28304,
+            "fraud": 8
+        },
+        {
+            "step": 230,
+            "edges": 26034,
+            "fraud": 17
+        },
+        {
+            "step": 231,
+            "edges": 26968,
+            "fraud": 17
+        },
+        {
+            "step": 232,
+            "edges": 27482,
+            "fraud": 10
+        },
+        {
+            "step": 233,
+            "edges": 14703,
+            "fraud": 12
+        },
+        {
+            "step": 234,
+            "edges": 34053,
+            "fraud": 14
+        },
+        {
+            "step": 235,
+            "edges": 47491,
+            "fraud": 10
+        },
+        {
+            "step": 236,
+            "edges": 37109,
+            "fraud": 10
+        },
+        {
+            "step": 237,
+            "edges": 16003,
+            "fraud": 12
+        },
+        {
+            "step": 238,
+            "edges": 10920,
+            "fraud": 14
+        },
+        {
+            "step": 239,
+            "edges": 8554,
+            "fraud": 10
+        },
+        {
+            "step": 240,
+            "edges": 4189,
+            "fraud": 14
+        },
+        {
+            "step": 241,
+            "edges": 1865,
+            "fraud": 18
+        },
+        {
+            "step": 242,
+            "edges": 637,
+            "fraud": 8
+        },
+        {
+            "step": 243,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 244,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 245,
+            "edges": 4,
+            "fraud": 4
+        },
+        {
+            "step": 246,
+            "edges": 4,
+            "fraud": 4
+        },
+        {
+            "step": 247,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 248,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 249,
+            "edges": 23209,
+            "fraud": 28
+        },
+        {
+            "step": 250,
+            "edges": 31854,
+            "fraud": 22
+        },
+        {
+            "step": 251,
+            "edges": 35269,
+            "fraud": 10
+        },
+        {
+            "step": 252,
+            "edges": 35590,
+            "fraud": 2
+        },
+        {
+            "step": 253,
+            "edges": 33311,
+            "fraud": 10
+        },
+        {
+            "step": 254,
+            "edges": 29553,
+            "fraud": 10
+        },
+        {
+            "step": 255,
+            "edges": 28840,
+            "fraud": 8
+        },
+        {
+            "step": 256,
+            "edges": 28570,
+            "fraud": 8
+        },
+        {
+            "step": 257,
+            "edges": 26843,
+            "fraud": 6
+        },
+        {
+            "step": 258,
+            "edges": 27662,
+            "fraud": 8
+        },
+        {
+            "step": 259,
+            "edges": 43328,
+            "fraud": 10
+        },
+        {
+            "step": 260,
+            "edges": 33674,
+            "fraud": 12
+        },
+        {
+            "step": 261,
+            "edges": 14420,
+            "fraud": 20
+        },
+        {
+            "step": 262,
+            "edges": 11125,
+            "fraud": 22
+        },
+        {
+            "step": 263,
+            "edges": 8021,
+            "fraud": 6
+        },
+        {
+            "step": 264,
+            "edges": 4042,
+            "fraud": 8
+        },
+        {
+            "step": 265,
+            "edges": 1581,
+            "fraud": 12
+        },
+        {
+            "step": 266,
+            "edges": 767,
+            "fraud": 10
+        },
+        {
+            "step": 267,
+            "edges": 77,
+            "fraud": 8
+        },
+        {
+            "step": 268,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 269,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 270,
+            "edges": 16,
+            "fraud": 16
+        },
+        {
+            "step": 271,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 272,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 273,
+            "edges": 7871,
+            "fraud": 20
+        },
+        {
+            "step": 274,
+            "edges": 19202,
+            "fraud": 20
+        },
+        {
+            "step": 275,
+            "edges": 24797,
+            "fraud": 10
+        },
+        {
+            "step": 276,
+            "edges": 26383,
+            "fraud": 10
+        },
+        {
+            "step": 277,
+            "edges": 25925,
+            "fraud": 14
+        },
+        {
+            "step": 278,
+            "edges": 25737,
+            "fraud": 4
+        },
+        {
+            "step": 279,
+            "edges": 25925,
+            "fraud": 22
+        },
+        {
+            "step": 280,
+            "edges": 25956,
+            "fraud": 4
+        },
+        {
+            "step": 281,
+            "edges": 27778,
+            "fraud": 18
+        },
+        {
+            "step": 282,
+            "edges": 31118,
+            "fraud": 18
+        },
+        {
+            "step": 283,
+            "edges": 36644,
+            "fraud": 8
+        },
+        {
+            "step": 284,
+            "edges": 33449,
+            "fraud": 16
+        },
+        {
+            "step": 285,
+            "edges": 14266,
+            "fraud": 16
+        },
+        {
+            "step": 286,
+            "edges": 11333,
+            "fraud": 8
+        },
+        {
+            "step": 287,
+            "edges": 6889,
+            "fraud": 10
+        },
+        {
+            "step": 288,
+            "edges": 4018,
+            "fraud": 10
+        },
+        {
+            "step": 289,
+            "edges": 1437,
+            "fraud": 12
+        },
+        {
+            "step": 290,
+            "edges": 487,
+            "fraud": 8
+        },
+        {
+            "step": 291,
+            "edges": 44,
+            "fraud": 10
+        },
+        {
+            "step": 292,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 293,
+            "edges": 4,
+            "fraud": 4
+        },
+        {
+            "step": 294,
+            "edges": 18,
+            "fraud": 18
+        },
+        {
+            "step": 295,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 296,
+            "edges": 22,
+            "fraud": 22
+        },
+        {
+            "step": 297,
+            "edges": 20609,
+            "fraud": 8
+        },
+        {
+            "step": 298,
+            "edges": 29579,
+            "fraud": 4
+        },
+        {
+            "step": 299,
+            "edges": 31940,
+            "fraud": 10
+        },
+        {
+            "step": 300,
+            "edges": 31176,
+            "fraud": 8
+        },
+        {
+            "step": 301,
+            "edges": 30881,
+            "fraud": 4
+        },
+        {
+            "step": 302,
+            "edges": 29127,
+            "fraud": 8
+        },
+        {
+            "step": 303,
+            "edges": 24714,
+            "fraud": 14
+        },
+        {
+            "step": 304,
+            "edges": 26697,
+            "fraud": 2
+        },
+        {
+            "step": 305,
+            "edges": 34595,
+            "fraud": 14
+        },
+        {
+            "step": 306,
+            "edges": 43615,
+            "fraud": 12
+        },
+        {
+            "step": 307,
+            "edges": 46968,
+            "fraud": 16
+        },
+        {
+            "step": 308,
+            "edges": 36983,
+            "fraud": 6
+        },
+        {
+            "step": 309,
+            "edges": 15147,
+            "fraud": 8
+        },
+        {
+            "step": 310,
+            "edges": 11393,
+            "fraud": 10
+        },
+        {
+            "step": 311,
+            "edges": 9863,
+            "fraud": 16
+        },
+        {
+            "step": 312,
+            "edges": 3266,
+            "fraud": 10
+        },
+        {
+            "step": 313,
+            "edges": 1305,
+            "fraud": 10
+        },
+        {
+            "step": 314,
+            "edges": 512,
+            "fraud": 6
+        },
+        {
+            "step": 315,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 316,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 317,
+            "edges": 20,
+            "fraud": 20
+        },
+        {
+            "step": 318,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 319,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 320,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 321,
+            "edges": 17768,
+            "fraud": 8
+        },
+        {
+            "step": 322,
+            "edges": 27147,
+            "fraud": 16
+        },
+        {
+            "step": 323,
+            "edges": 29884,
+            "fraud": 10
+        },
+        {
+            "step": 324,
+            "edges": 29430,
+            "fraud": 10
+        },
+        {
+            "step": 325,
+            "edges": 27901,
+            "fraud": 10
+        },
+        {
+            "step": 326,
+            "edges": 26655,
+            "fraud": 14
+        },
+        {
+            "step": 327,
+            "edges": 25183,
+            "fraud": 10
+        },
+        {
+            "step": 328,
+            "edges": 26877,
+            "fraud": 18
+        },
+        {
+            "step": 329,
+            "edges": 32161,
+            "fraud": 6
+        },
+        {
+            "step": 330,
+            "edges": 36682,
+            "fraud": 10
+        },
+        {
+            "step": 331,
+            "edges": 40186,
+            "fraud": 6
+        },
+        {
+            "step": 332,
+            "edges": 36156,
+            "fraud": 6
+        },
+        {
+            "step": 333,
+            "edges": 14553,
+            "fraud": 8
+        },
+        {
+            "step": 334,
+            "edges": 12016,
+            "fraud": 4
+        },
+        {
+            "step": 335,
+            "edges": 10456,
+            "fraud": 4
+        },
+        {
+            "step": 336,
+            "edges": 2932,
+            "fraud": 18
+        },
+        {
+            "step": 337,
+            "edges": 320,
+            "fraud": 10
+        },
+        {
+            "step": 338,
+            "edges": 529,
+            "fraud": 4
+        },
+        {
+            "step": 339,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 340,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 341,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 342,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 343,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 344,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 345,
+            "edges": 14670,
+            "fraud": 12
+        },
+        {
+            "step": 346,
+            "edges": 26073,
+            "fraud": 6
+        },
+        {
+            "step": 348,
+            "edges": 29467,
+            "fraud": 8
+        },
+        {
+            "step": 349,
+            "edges": 29552,
+            "fraud": 18
+        },
+        {
+            "step": 350,
+            "edges": 28245,
+            "fraud": 14
+        },
+        {
+            "step": 351,
+            "edges": 26927,
+            "fraud": 18
+        },
+        {
+            "step": 352,
+            "edges": 27139,
+            "fraud": 16
+        },
+        {
+            "step": 353,
+            "edges": 30420,
+            "fraud": 8
+        },
+        {
+            "step": 354,
+            "edges": 40696,
+            "fraud": 12
+        },
+        {
+            "step": 355,
+            "edges": 44787,
+            "fraud": 8
+        },
+        {
+            "step": 356,
+            "edges": 33528,
+            "fraud": 6
+        },
+        {
+            "step": 357,
+            "edges": 15096,
+            "fraud": 18
+        },
+        {
+            "step": 358,
+            "edges": 12050,
+            "fraud": 10
+        },
+        {
+            "step": 359,
+            "edges": 7991,
+            "fraud": 12
+        },
+        {
+            "step": 360,
+            "edges": 3508,
+            "fraud": 8
+        },
+        {
+            "step": 361,
+            "edges": 1441,
+            "fraud": 14
+        },
+        {
+            "step": 362,
+            "edges": 504,
+            "fraud": 20
+        },
+        {
+            "step": 363,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 364,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 365,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 366,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 367,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 368,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 369,
+            "edges": 14490,
+            "fraud": 6
+        },
+        {
+            "step": 370,
+            "edges": 25429,
+            "fraud": 18
+        },
+        {
+            "step": 371,
+            "edges": 28388,
+            "fraud": 6
+        },
+        {
+            "step": 372,
+            "edges": 29515,
+            "fraud": 8
+        },
+        {
+            "step": 373,
+            "edges": 28853,
+            "fraud": 12
+        },
+        {
+            "step": 374,
+            "edges": 27727,
+            "fraud": 14
+        },
+        {
+            "step": 375,
+            "edges": 26103,
+            "fraud": 10
+        },
+        {
+            "step": 376,
+            "edges": 20122,
+            "fraud": 4
+        },
+        {
+            "step": 377,
+            "edges": 18183,
+            "fraud": 10
+        },
+        {
+            "step": 378,
+            "edges": 37127,
+            "fraud": 4
+        },
+        {
+            "step": 379,
+            "edges": 41759,
+            "fraud": 16
+        },
+        {
+            "step": 380,
+            "edges": 37693,
+            "fraud": 14
+        },
+        {
+            "step": 381,
+            "edges": 14961,
+            "fraud": 4
+        },
+        {
+            "step": 382,
+            "edges": 11829,
+            "fraud": 8
+        },
+        {
+            "step": 383,
+            "edges": 7818,
+            "fraud": 14
+        },
+        {
+            "step": 384,
+            "edges": 3588,
+            "fraud": 6
+        },
+        {
+            "step": 385,
+            "edges": 1419,
+            "fraud": 8
+        },
+        {
+            "step": 386,
+            "edges": 633,
+            "fraud": 16
+        },
+        {
+            "step": 387,
+            "edges": 28,
+            "fraud": 28
+        },
+        {
+            "step": 388,
+            "edges": 18,
+            "fraud": 18
+        },
+        {
+            "step": 389,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 390,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 391,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 392,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 393,
+            "edges": 19269,
+            "fraud": 4
+        },
+        {
+            "step": 394,
+            "edges": 28959,
+            "fraud": 10
+        },
+        {
+            "step": 395,
+            "edges": 22797,
+            "fraud": 8
+        },
+        {
+            "step": 396,
+            "edges": 34075,
+            "fraud": 8
+        },
+        {
+            "step": 397,
+            "edges": 30348,
+            "fraud": 10
+        },
+        {
+            "step": 398,
+            "edges": 26656,
+            "fraud": 26
+        },
+        {
+            "step": 399,
+            "edges": 30223,
+            "fraud": 12
+        },
+        {
+            "step": 400,
+            "edges": 30910,
+            "fraud": 16
+        },
+        {
+            "step": 401,
+            "edges": 33468,
+            "fraud": 16
+        },
+        {
+            "step": 402,
+            "edges": 40218,
+            "fraud": 12
+        },
+        {
+            "step": 403,
+            "edges": 45155,
+            "fraud": 16
+        },
+        {
+            "step": 404,
+            "edges": 36726,
+            "fraud": 18
+        },
+        {
+            "step": 405,
+            "edges": 16604,
+            "fraud": 10
+        },
+        {
+            "step": 406,
+            "edges": 12023,
+            "fraud": 24
+        },
+        {
+            "step": 407,
+            "edges": 7937,
+            "fraud": 6
+        },
+        {
+            "step": 408,
+            "edges": 8256,
+            "fraud": 10
+        },
+        {
+            "step": 409,
+            "edges": 483,
+            "fraud": 20
+        },
+        {
+            "step": 410,
+            "edges": 20,
+            "fraud": 20
+        },
+        {
+            "step": 411,
+            "edges": 16,
+            "fraud": 16
+        },
+        {
+            "step": 412,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 413,
+            "edges": 289,
+            "fraud": 14
+        },
+        {
+            "step": 414,
+            "edges": 16,
+            "fraud": 16
+        },
+        {
+            "step": 415,
+            "edges": 16,
+            "fraud": 16
+        },
+        {
+            "step": 416,
+            "edges": 2182,
+            "fraud": 8
+        },
+        {
+            "step": 417,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 418,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 419,
+            "edges": 1257,
+            "fraud": 10
+        },
+        {
+            "step": 420,
+            "edges": 2620,
+            "fraud": 12
+        },
+        {
+            "step": 421,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 422,
+            "edges": 1259,
+            "fraud": 10
+        },
+        {
+            "step": 423,
+            "edges": 766,
+            "fraud": 6
+        },
+        {
+            "step": 424,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 425,
+            "edges": 28,
+            "fraud": 28
+        },
+        {
+            "step": 426,
+            "edges": 5139,
+            "fraud": 2
+        },
+        {
+            "step": 427,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 428,
+            "edges": 2792,
+            "fraud": 6
+        },
+        {
+            "step": 429,
+            "edges": 2357,
+            "fraud": 4
+        },
+        {
+            "step": 430,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 431,
+            "edges": 1685,
+            "fraud": 6
+        },
+        {
+            "step": 432,
+            "edges": 4,
+            "fraud": 4
+        },
+        {
+            "step": 433,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 434,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 435,
+            "edges": 4,
+            "fraud": 4
+        },
+        {
+            "step": 436,
+            "edges": 248,
+            "fraud": 16
+        },
+        {
+            "step": 437,
+            "edges": 16,
+            "fraud": 16
+        },
+        {
+            "step": 438,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 439,
+            "edges": 883,
+            "fraud": 12
+        },
+        {
+            "step": 440,
+            "edges": 18,
+            "fraud": 18
+        },
+        {
+            "step": 441,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 442,
+            "edges": 1222,
+            "fraud": 12
+        },
+        {
+            "step": 443,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 444,
+            "edges": 20,
+            "fraud": 20
+        },
+        {
+            "step": 445,
+            "edges": 64,
+            "fraud": 6
+        },
+        {
+            "step": 446,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 447,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 448,
+            "edges": 2548,
+            "fraud": 6
+        },
+        {
+            "step": 449,
+            "edges": 1194,
+            "fraud": 6
+        },
+        {
+            "step": 450,
+            "edges": 16,
+            "fraud": 16
+        },
+        {
+            "step": 451,
+            "edges": 3751,
+            "fraud": 4
+        },
+        {
+            "step": 452,
+            "edges": 308,
+            "fraud": 10
+        },
+        {
+            "step": 453,
+            "edges": 59,
+            "fraud": 8
+        },
+        {
+            "step": 454,
+            "edges": 39,
+            "fraud": 6
+        },
+        {
+            "step": 455,
+            "edges": 824,
+            "fraud": 10
+        },
+        {
+            "step": 456,
+            "edges": 18,
+            "fraud": 18
+        },
+        {
+            "step": 457,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 458,
+            "edges": 438,
+            "fraud": 6
+        },
+        {
+            "step": 459,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 460,
+            "edges": 59,
+            "fraud": 16
+        },
+        {
+            "step": 461,
+            "edges": 83,
+            "fraud": 16
+        },
+        {
+            "step": 462,
+            "edges": 16,
+            "fraud": 16
+        },
+        {
+            "step": 463,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 464,
+            "edges": 16,
+            "fraud": 16
+        },
+        {
+            "step": 465,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 466,
+            "edges": 984,
+            "fraud": 6
+        },
+        {
+            "step": 467,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 468,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 469,
+            "edges": 6016,
+            "fraud": 8
+        },
+        {
+            "step": 470,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 471,
+            "edges": 2620,
+            "fraud": 2
+        },
+        {
+            "step": 472,
+            "edges": 84,
+            "fraud": 8
+        },
+        {
+            "step": 473,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 474,
+            "edges": 2728,
+            "fraud": 8
+        },
+        {
+            "step": 475,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 476,
+            "edges": 3755,
+            "fraud": 8
+        },
+        {
+            "step": 477,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 478,
+            "edges": 1908,
+            "fraud": 6
+        },
+        {
+            "step": 479,
+            "edges": 904,
+            "fraud": 4
+        },
+        {
+            "step": 480,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 481,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 482,
+            "edges": 16,
+            "fraud": 16
+        },
+        {
+            "step": 483,
+            "edges": 317,
+            "fraud": 8
+        },
+        {
+            "step": 484,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 485,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 486,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 487,
+            "edges": 912,
+            "fraud": 14
+        },
+        {
+            "step": 488,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 489,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 490,
+            "edges": 3820,
+            "fraud": 10
+        },
+        {
+            "step": 491,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 492,
+            "edges": 5119,
+            "fraud": 6
+        },
+        {
+            "step": 493,
+            "edges": 1819,
+            "fraud": 8
+        },
+        {
+            "step": 494,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 495,
+            "edges": 3256,
+            "fraud": 16
+        },
+        {
+            "step": 496,
+            "edges": 873,
+            "fraud": 6
+        },
+        {
+            "step": 497,
+            "edges": 20,
+            "fraud": 20
+        },
+        {
+            "step": 498,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 499,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 500,
+            "edges": 6108,
+            "fraud": 4
+        },
+        {
+            "step": 501,
+            "edges": 28,
+            "fraud": 28
+        },
+        {
+            "step": 502,
+            "edges": 313,
+            "fraud": 12
+        },
+        {
+            "step": 503,
+            "edges": 1878,
+            "fraud": 10
+        },
+        {
+            "step": 504,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 505,
+            "edges": 936,
+            "fraud": 8
+        },
+        {
+            "step": 506,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 507,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 508,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 509,
+            "edges": 288,
+            "fraud": 14
+        },
+        {
+            "step": 510,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 511,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 512,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 513,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 514,
+            "edges": 8733,
+            "fraud": 14
+        },
+        {
+            "step": 515,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 516,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 517,
+            "edges": 1391,
+            "fraud": 6
+        },
+        {
+            "step": 518,
+            "edges": 3488,
+            "fraud": 8
+        },
+        {
+            "step": 519,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 520,
+            "edges": 3037,
+            "fraud": 12
+        },
+        {
+            "step": 521,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 522,
+            "edges": 18631,
+            "fraud": 14
+        },
+        {
+            "step": 523,
+            "edges": 30,
+            "fraud": 30
+        },
+        {
+            "step": 524,
+            "edges": 2664,
+            "fraud": 4
+        },
+        {
+            "step": 525,
+            "edges": 8023,
+            "fraud": 2
+        },
+        {
+            "step": 526,
+            "edges": 2470,
+            "fraud": 12
+        },
+        {
+            "step": 527,
+            "edges": 2697,
+            "fraud": 6
+        },
+        {
+            "step": 528,
+            "edges": 937,
+            "fraud": 14
+        },
+        {
+            "step": 529,
+            "edges": 33,
+            "fraud": 6
+        },
+        {
+            "step": 530,
+            "edges": 409,
+            "fraud": 8
+        },
+        {
+            "step": 531,
+            "edges": 250,
+            "fraud": 14
+        },
+        {
+            "step": 532,
+            "edges": 95,
+            "fraud": 6
+        },
+        {
+            "step": 533,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 534,
+            "edges": 531,
+            "fraud": 12
+        },
+        {
+            "step": 535,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 536,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 537,
+            "edges": 18,
+            "fraud": 18
+        },
+        {
+            "step": 538,
+            "edges": 3120,
+            "fraud": 10
+        },
+        {
+            "step": 539,
+            "edges": 4,
+            "fraud": 4
+        },
+        {
+            "step": 540,
+            "edges": 5476,
+            "fraud": 6
+        },
+        {
+            "step": 541,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 542,
+            "edges": 4475,
+            "fraud": 10
+        },
+        {
+            "step": 543,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 544,
+            "edges": 9358,
+            "fraud": 6
+        },
+        {
+            "step": 546,
+            "edges": 7771,
+            "fraud": 10
+        },
+        {
+            "step": 547,
+            "edges": 2261,
+            "fraud": 8
+        },
+        {
+            "step": 548,
+            "edges": 5689,
+            "fraud": 2
+        },
+        {
+            "step": 549,
+            "edges": 642,
+            "fraud": 12
+        },
+        {
+            "step": 550,
+            "edges": 4804,
+            "fraud": 8
+        },
+        {
+            "step": 551,
+            "edges": 949,
+            "fraud": 18
+        },
+        {
+            "step": 552,
+            "edges": 1517,
+            "fraud": 10
+        },
+        {
+            "step": 553,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 554,
+            "edges": 18,
+            "fraud": 18
+        },
+        {
+            "step": 555,
+            "edges": 144,
+            "fraud": 6
+        },
+        {
+            "step": 556,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 557,
+            "edges": 20,
+            "fraud": 20
+        },
+        {
+            "step": 558,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 559,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 560,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 561,
+            "edges": 16,
+            "fraud": 16
+        },
+        {
+            "step": 562,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 563,
+            "edges": 3284,
+            "fraud": 18
+        },
+        {
+            "step": 564,
+            "edges": 3546,
+            "fraud": 16
+        },
+        {
+            "step": 565,
+            "edges": 5425,
+            "fraud": 12
+        },
+        {
+            "step": 566,
+            "edges": 1421,
+            "fraud": 6
+        },
+        {
+            "step": 567,
+            "edges": 4356,
+            "fraud": 10
+        },
+        {
+            "step": 568,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 569,
+            "edges": 1182,
+            "fraud": 14
+        },
+        {
+            "step": 570,
+            "edges": 1965,
+            "fraud": 10
+        },
+        {
+            "step": 571,
+            "edges": 4256,
+            "fraud": 10
+        },
+        {
+            "step": 572,
+            "edges": 18,
+            "fraud": 18
+        },
+        {
+            "step": 573,
+            "edges": 3487,
+            "fraud": 8
+        },
+        {
+            "step": 574,
+            "edges": 2614,
+            "fraud": 4
+        },
+        {
+            "step": 575,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 576,
+            "edges": 877,
+            "fraud": 14
+        },
+        {
+            "step": 577,
+            "edges": 364,
+            "fraud": 12
+        },
+        {
+            "step": 578,
+            "edges": 269,
+            "fraud": 20
+        },
+        {
+            "step": 579,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 580,
+            "edges": 58,
+            "fraud": 10
+        },
+        {
+            "step": 581,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 582,
+            "edges": 775,
+            "fraud": 16
+        },
+        {
+            "step": 583,
+            "edges": 16,
+            "fraud": 16
+        },
+        {
+            "step": 584,
+            "edges": 281,
+            "fraud": 8
+        },
+        {
+            "step": 585,
+            "edges": 2047,
+            "fraud": 6
+        },
+        {
+            "step": 586,
+            "edges": 1581,
+            "fraud": 12
+        },
+        {
+            "step": 587,
+            "edges": 2740,
+            "fraud": 6
+        },
+        {
+            "step": 588,
+            "edges": 4894,
+            "fraud": 12
+        },
+        {
+            "step": 589,
+            "edges": 6245,
+            "fraud": 2
+        },
+        {
+            "step": 590,
+            "edges": 6584,
+            "fraud": 8
+        },
+        {
+            "step": 591,
+            "edges": 57,
+            "fraud": 12
+        },
+        {
+            "step": 592,
+            "edges": 5373,
+            "fraud": 10
+        },
+        {
+            "step": 593,
+            "edges": 4,
+            "fraud": 4
+        },
+        {
+            "step": 594,
+            "edges": 6536,
+            "fraud": 10
+        },
+        {
+            "step": 595,
+            "edges": 5434,
+            "fraud": 12
+        },
+        {
+            "step": 596,
+            "edges": 9319,
+            "fraud": 8
+        },
+        {
+            "step": 597,
+            "edges": 2486,
+            "fraud": 6
+        },
+        {
+            "step": 598,
+            "edges": 934,
+            "fraud": 4
+        },
+        {
+            "step": 599,
+            "edges": 1816,
+            "fraud": 6
+        },
+        {
+            "step": 600,
+            "edges": 18,
+            "fraud": 18
+        },
+        {
+            "step": 601,
+            "edges": 865,
+            "fraud": 10
+        },
+        {
+            "step": 602,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 603,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 604,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 605,
+            "edges": 16,
+            "fraud": 16
+        },
+        {
+            "step": 606,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 607,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 608,
+            "edges": 1082,
+            "fraud": 16
+        },
+        {
+            "step": 609,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 610,
+            "edges": 1199,
+            "fraud": 12
+        },
+        {
+            "step": 611,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 612,
+            "edges": 2677,
+            "fraud": 12
+        },
+        {
+            "step": 613,
+            "edges": 45,
+            "fraud": 20
+        },
+        {
+            "step": 614,
+            "edges": 1278,
+            "fraud": 16
+        },
+        {
+            "step": 615,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 616,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 617,
+            "edges": 2680,
+            "fraud": 16
+        },
+        {
+            "step": 618,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 619,
+            "edges": 2800,
+            "fraud": 14
+        },
+        {
+            "step": 620,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 621,
+            "edges": 1121,
+            "fraud": 18
+        },
+        {
+            "step": 622,
+            "edges": 4,
+            "fraud": 4
+        },
+        {
+            "step": 623,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 624,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 625,
+            "edges": 24,
+            "fraud": 24
+        },
+        {
+            "step": 626,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 627,
+            "edges": 4,
+            "fraud": 4
+        },
+        {
+            "step": 628,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 629,
+            "edges": 20,
+            "fraud": 20
+        },
+        {
+            "step": 630,
+            "edges": 150,
+            "fraud": 4
+        },
+        {
+            "step": 631,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 632,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 633,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 634,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 635,
+            "edges": 16,
+            "fraud": 16
+        },
+        {
+            "step": 636,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 637,
+            "edges": 3390,
+            "fraud": 12
+        },
+        {
+            "step": 638,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 639,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 640,
+            "edges": 1398,
+            "fraud": 14
+        },
+        {
+            "step": 641,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 642,
+            "edges": 1141,
+            "fraud": 8
+        },
+        {
+            "step": 643,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 644,
+            "edges": 2267,
+            "fraud": 10
+        },
+        {
+            "step": 645,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 646,
+            "edges": 20,
+            "fraud": 20
+        },
+        {
+            "step": 647,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 648,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 649,
+            "edges": 263,
+            "fraud": 10
+        },
+        {
+            "step": 650,
+            "edges": 16,
+            "fraud": 16
+        },
+        {
+            "step": 651,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 652,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 653,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 654,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 655,
+            "edges": 4,
+            "fraud": 4
+        },
+        {
+            "step": 656,
+            "edges": 1965,
+            "fraud": 16
+        },
+        {
+            "step": 657,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 658,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 659,
+            "edges": 2500,
+            "fraud": 10
+        },
+        {
+            "step": 660,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 661,
+            "edges": 4877,
+            "fraud": 8
+        },
+        {
+            "step": 662,
+            "edges": 2,
+            "fraud": 2
+        },
+        {
+            "step": 663,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 664,
+            "edges": 1125,
+            "fraud": 20
+        },
+        {
+            "step": 665,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 666,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 667,
+            "edges": 1400,
+            "fraud": 6
+        },
+        {
+            "step": 668,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 669,
+            "edges": 322,
+            "fraud": 8
+        },
+        {
+            "step": 670,
+            "edges": 1906,
+            "fraud": 12
+        },
+        {
+            "step": 671,
+            "edges": 18,
+            "fraud": 18
+        },
+        {
+            "step": 672,
+            "edges": 153,
+            "fraud": 8
+        },
+        {
+            "step": 673,
+            "edges": 445,
+            "fraud": 12
+        },
+        {
+            "step": 674,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 675,
+            "edges": 30,
+            "fraud": 10
+        },
+        {
+            "step": 676,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 677,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 678,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 679,
+            "edges": 72,
+            "fraud": 6
+        },
+        {
+            "step": 680,
+            "edges": 22,
+            "fraud": 22
+        },
+        {
+            "step": 681,
+            "edges": 4703,
+            "fraud": 4
+        },
+        {
+            "step": 682,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 683,
+            "edges": 2192,
+            "fraud": 8
+        },
+        {
+            "step": 684,
+            "edges": 4562,
+            "fraud": 8
+        },
+        {
+            "step": 685,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 686,
+            "edges": 4689,
+            "fraud": 16
+        },
+        {
+            "step": 687,
+            "edges": 8040,
+            "fraud": 8
+        },
+        {
+            "step": 688,
+            "edges": 7885,
+            "fraud": 8
+        },
+        {
+            "step": 689,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 690,
+            "edges": 4972,
+            "fraud": 12
+        },
+        {
+            "step": 691,
+            "edges": 4809,
+            "fraud": 12
+        },
+        {
+            "step": 692,
+            "edges": 6898,
+            "fraud": 20
+        },
+        {
+            "step": 693,
+            "edges": 4,
+            "fraud": 4
+        },
+        {
+            "step": 694,
+            "edges": 2664,
+            "fraud": 24
+        },
+        {
+            "step": 695,
+            "edges": 2827,
+            "fraud": 10
+        },
+        {
+            "step": 696,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 697,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 698,
+            "edges": 65,
+            "fraud": 16
+        },
+        {
+            "step": 699,
+            "edges": 55,
+            "fraud": 16
+        },
+        {
+            "step": 700,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 701,
+            "edges": 18,
+            "fraud": 18
+        },
+        {
+            "step": 702,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 703,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 704,
+            "edges": 16,
+            "fraud": 16
+        },
+        {
+            "step": 705,
+            "edges": 2362,
+            "fraud": 10
+        },
+        {
+            "step": 706,
+            "edges": 4,
+            "fraud": 4
+        },
+        {
+            "step": 707,
+            "edges": 309,
+            "fraud": 10
+        },
+        {
+            "step": 708,
+            "edges": 4,
+            "fraud": 4
+        },
+        {
+            "step": 709,
+            "edges": 2313,
+            "fraud": 8
+        },
+        {
+            "step": 710,
+            "edges": 1788,
+            "fraud": 14
+        },
+        {
+            "step": 711,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 712,
+            "edges": 23,
+            "fraud": 12
+        },
+        {
+            "step": 713,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 714,
+            "edges": 681,
+            "fraud": 14
+        },
+        {
+            "step": 715,
+            "edges": 1879,
+            "fraud": 10
+        },
+        {
+            "step": 716,
+            "edges": 140,
+            "fraud": 8
+        },
+        {
+            "step": 717,
+            "edges": 632,
+            "fraud": 12
+        },
+        {
+            "step": 718,
+            "edges": 918,
+            "fraud": 16
+        },
+        {
+            "step": 719,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 720,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 721,
+            "edges": 4,
+            "fraud": 4
+        },
+        {
+            "step": 722,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 723,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 724,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 725,
+            "edges": 4,
+            "fraud": 4
+        },
+        {
+            "step": 726,
+            "edges": 22,
+            "fraud": 22
+        },
+        {
+            "step": 727,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 728,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 729,
+            "edges": 4,
+            "fraud": 4
+        },
+        {
+            "step": 730,
+            "edges": 28,
+            "fraud": 28
+        },
+        {
+            "step": 731,
+            "edges": 16,
+            "fraud": 16
+        },
+        {
+            "step": 732,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 733,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 734,
+            "edges": 8,
+            "fraud": 8
+        },
+        {
+            "step": 735,
+            "edges": 12,
+            "fraud": 12
+        },
+        {
+            "step": 736,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 737,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 738,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 739,
+            "edges": 10,
+            "fraud": 10
+        },
+        {
+            "step": 740,
+            "edges": 6,
+            "fraud": 6
+        },
+        {
+            "step": 741,
+            "edges": 22,
+            "fraud": 22
+        },
+        {
+            "step": 742,
+            "edges": 14,
+            "fraud": 14
+        },
+        {
+            "step": 743,
+            "edges": 8,
+            "fraud": 8
+        }
+    ],
+    "test_data_used_for_model_selection": false
+}

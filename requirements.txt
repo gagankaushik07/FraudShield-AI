@@ -1,0 +1,10 @@
+# Shared backend and machine-learning requirements
+-r backend/requirements.txt
+
+# Data engineering
+pandas>=2.2,<4
+pyarrow>=18,<25
+
+# Scientific computing
+scipy>=1.13,<2
+matplotlib>=3.8,<4

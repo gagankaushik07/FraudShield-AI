@@ -1,0 +1,55 @@
+# Python environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+
+# Python testing and caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Generated datasets
+dataset/raw/*
+dataset/processed/*
+dataset/external/*
+!dataset/raw/.gitkeep
+!dataset/processed/.gitkeep
+!dataset/external/.gitkeep
+
+# Generated model artifacts and predictions
+artifacts/*
+!artifacts/.gitkeep
+
+# Runtime logs
+logs/*
+!logs/.gitkeep
+
+# React / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+
+# Temporary files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.tmp
+
+# Backup and temporary source files
+*.bak
+*.orig
+*.swp

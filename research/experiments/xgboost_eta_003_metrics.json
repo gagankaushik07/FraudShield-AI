@@ -1,0 +1,267 @@
+{
+    "project": "FraudShield AI",
+    "experiment": "XGBoost Learning Rate Experiment - Eta 0.03",
+    "xgboost_version": "3.5.0",
+    "model_type": "XGBoost binary classification",
+    "training": {
+        "rows": 4463587,
+        "batch_size": 100000,
+        "max_boosting_rounds": 500,
+        "best_iteration": 260,
+        "best_xgboost_validation_aucpr": 0.4764200125510925,
+        "early_stopping_rounds": 40,
+        "scale_pos_weight": 25.0,
+        "random_seed": 42
+    },
+    "parameters": {
+        "objective": "binary:logistic",
+        "eval_metric": "aucpr",
+        "tree_method": "hist",
+        "device": "cpu",
+        "max_depth": 5,
+        "eta": 0.03,
+        "max_bin": 128,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 5,
+        "lambda": 1.0,
+        "alpha": 0.0,
+        "scale_pos_weight": 25.0,
+        "nthread": 2,
+        "seed": 42,
+        "verbosity": 1
+    },
+    "features": [
+        "amount_log1p",
+        "hour_of_day",
+        "simulation_day",
+        "hour_sin",
+        "hour_cos",
+        "sender_prev_out_count",
+        "sender_prev_in_count",
+        "sender_prev_out_amount",
+        "sender_prev_in_amount",
+        "sender_prev_avg_out_amount",
+        "sender_prev_avg_in_amount",
+        "sender_has_prior_activity",
+        "sender_steps_since_last_activity",
+        "receiver_prev_in_count",
+        "receiver_prev_out_count",
+        "receiver_prev_in_amount",
+        "receiver_prev_out_amount",
+        "receiver_prev_avg_in_amount",
+        "receiver_prev_avg_out_amount",
+        "receiver_has_prior_activity",
+        "receiver_steps_since_last_activity",
+        "type_CASH_IN",
+        "type_CASH_OUT",
+        "type_DEBIT",
+        "type_PAYMENT",
+        "type_TRANSFER"
+    ],
+    "feature_transformations": {
+        "historical_counts": "log1p",
+        "historical_amounts": "log1p",
+        "activity_gaps": "NULL to 0, then log1p",
+        "prior_activity_flags": "Retained",
+        "transaction_type": "One-hot encoded",
+        "standard_scaling": "Not applied; tree-based model"
+    },
+    "validation_metrics": {
+        "validation_rows": 943289,
+        "fraud_count": 560,
+        "legitimate_count": 942729,
+        "fraud_rate": 0.00059366747624535,
+        "average_precision": 0.47575305931102224,
+        "roc_auc": 0.9708408286701996,
+        "best_f1_operating_point": {
+            "threshold": 0.755060613155365,
+            "precision": 0.7596153846153846,
+            "recall": 0.4232142857142857,
+            "f1": 0.5435779816513762,
+            "true_negatives": 942654,
+            "false_positives": 75,
+            "false_negatives": 323,
+            "true_positives": 237,
+            "confusion_matrix": [
+                [
+                    942654,
+                    75
+                ],
+                [
+                    323,
+                    237
+                ]
+            ]
+        },
+        "precision_constrained_operating_points": {
+            "0.01": {
+                "required_precision": 0.01,
+                "threshold": 0.013932821340858936,
+                "precision": 0.01005633215105362,
+                "recall": 0.8607142857142858,
+                "f1": 0.01988038770880594,
+                "true_negatives": 895281,
+                "false_positives": 47448,
+                "false_negatives": 78,
+                "true_positives": 482,
+                "confusion_matrix": [
+                    [
+                        895281,
+                        47448
+                    ],
+                    [
+                        78,
+                        482
+                    ]
+                ]
+            },
+            "0.02": {
+                "required_precision": 0.02,
+                "threshold": 0.024808812886476517,
+                "precision": 0.02000086396820597,
+                "recall": 0.8267857142857142,
+                "f1": 0.039056898224303006,
+                "true_negatives": 920043,
+                "false_positives": 22686,
+                "false_negatives": 97,
+                "true_positives": 463,
+                "confusion_matrix": [
+                    [
+                        920043,
+                        22686
+                    ],
+                    [
+                        97,
+                        463
+                    ]
+                ]
+            },
+            "0.05": {
+                "required_precision": 0.05,
+                "threshold": 0.19820819795131683,
+                "precision": 0.05004943153732081,
+                "recall": 0.7232142857142857,
+                "f1": 0.09361997226074896,
+                "true_negatives": 935042,
+                "false_positives": 7687,
+                "false_negatives": 155,
+                "true_positives": 405,
+                "confusion_matrix": [
+                    [
+                        935042,
+                        7687
+                    ],
+                    [
+                        155,
+                        405
+                    ]
+                ]
+            },
+            "0.1": {
+                "required_precision": 0.1,
+                "threshold": 0.2789866626262665,
+                "precision": 0.10005817335660268,
+                "recall": 0.6142857142857143,
+                "f1": 0.17208604302151076,
+                "true_negatives": 939635,
+                "false_positives": 3094,
+                "false_negatives": 216,
+                "true_positives": 344,
+                "confusion_matrix": [
+                    [
+                        939635,
+                        3094
+                    ],
+                    [
+                        216,
+                        344
+                    ]
+                ]
+            }
+        },
+        "default_0_5_threshold": {
+            "precision": 0.2936763129689175,
+            "recall": 0.48928571428571427,
+            "f1": 0.36704621567314133,
+            "true_negatives": 942070,
+            "false_positives": 659,
+            "false_negatives": 286,
+            "true_positives": 274,
+            "confusion_matrix": [
+                [
+                    942070,
+                    659
+                ],
+                [
+                    286,
+                    274
+                ]
+            ]
+        }
+    },
+    "top_feature_importance_gain": [
+        {
+            "feature": "type_TRANSFER",
+            "gain": 7079.29541015625
+        },
+        {
+            "feature": "receiver_prev_in_count",
+            "gain": 5845.8349609375
+        },
+        {
+            "feature": "receiver_has_prior_activity",
+            "gain": 5589.39111328125
+        },
+        {
+            "feature": "type_CASH_OUT",
+            "gain": 3486.32861328125
+        },
+        {
+            "feature": "type_PAYMENT",
+            "gain": 3055.417724609375
+        },
+        {
+            "feature": "type_CASH_IN",
+            "gain": 2322.23974609375
+        },
+        {
+            "feature": "amount_log1p",
+            "gain": 2230.429931640625
+        },
+        {
+            "feature": "hour_of_day",
+            "gain": 2146.055908203125
+        },
+        {
+            "feature": "simulation_day",
+            "gain": 973.5304565429688
+        },
+        {
+            "feature": "hour_cos",
+            "gain": 853.6986694335938
+        },
+        {
+            "feature": "hour_sin",
+            "gain": 796.8511352539062
+        },
+        {
+            "feature": "receiver_prev_in_amount",
+            "gain": 629.2447509765625
+        },
+        {
+            "feature": "receiver_prev_avg_in_amount",
+            "gain": 575.9248046875
+        },
+        {
+            "feature": "receiver_steps_since_last_activity",
+            "gain": 323.9249267578125
+        },
+        {
+            "feature": "type_DEBIT",
+            "gain": 257.4841613769531
+        }
+    ],
+    "test_dataset_used": false,
+    "model_file": "/home/usergagan_07/projects/FraudShield-AI/artifacts/checkpoints/xgboost_eta_003.json"
+}

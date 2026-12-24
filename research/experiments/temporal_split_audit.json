@@ -1,0 +1,113 @@
+{
+    "method": "Chronological 70/15/15 time split",
+    "time_boundaries": {
+        "total_steps": 743,
+        "train_start": 1,
+        "train_end": 520,
+        "validation_start": 521,
+        "validation_end": 631,
+        "test_start": 632,
+        "test_end": 743
+    },
+    "splits": {
+        "train": {
+            "transactions": 6082007,
+            "legitimate": 6076226,
+            "fraud": 5781,
+            "fraud_rate_percent": 0.09505086067806236,
+            "by_type": {
+                "CASH_IN": {
+                    "transactions": 1335450,
+                    "fraud": 0,
+                    "fraud_rate_percent": 0.0
+                },
+                "CASH_OUT": {
+                    "transactions": 2147137,
+                    "fraud": 2900,
+                    "fraud_rate_percent": 0.13506357535639318
+                },
+                "DEBIT": {
+                    "transactions": 39138,
+                    "fraud": 0,
+                    "fraud_rate_percent": 0.0
+                },
+                "PAYMENT": {
+                    "transactions": 2053690,
+                    "fraud": 0,
+                    "fraud_rate_percent": 0.0
+                },
+                "TRANSFER": {
+                    "transactions": 506592,
+                    "fraud": 2881,
+                    "fraud_rate_percent": 0.5687022298022867
+                }
+            }
+        },
+        "validation": {
+            "transactions": 191147,
+            "legitimate": 189967,
+            "fraud": 1180,
+            "fraud_rate_percent": 0.6173259323975788,
+            "by_type": {
+                "CASH_IN": {
+                    "transactions": 43121,
+                    "fraud": 0,
+                    "fraud_rate_percent": 0.0
+                },
+                "CASH_OUT": {
+                    "transactions": 61211,
+                    "fraud": 590,
+                    "fraud_rate_percent": 0.9638790413487771
+                },
+                "DEBIT": {
+                    "transactions": 1582,
+                    "fraud": 0,
+                    "fraud_rate_percent": 0.0
+                },
+                "PAYMENT": {
+                    "transactions": 67743,
+                    "fraud": 0,
+                    "fraud_rate_percent": 0.0
+                },
+                "TRANSFER": {
+                    "transactions": 17490,
+                    "fraud": 590,
+                    "fraud_rate_percent": 3.3733562035448825
+                }
+            }
+        },
+        "test": {
+            "transactions": 89466,
+            "legitimate": 88214,
+            "fraud": 1252,
+            "fraud_rate_percent": 1.3994143026401091,
+            "by_type": {
+                "CASH_IN": {
+                    "transactions": 20713,
+                    "fraud": 0,
+                    "fraud_rate_percent": 0.0
+                },
+                "CASH_OUT": {
+                    "transactions": 29152,
+                    "fraud": 626,
+                    "fraud_rate_percent": 2.147365532381998
+                },
+                "DEBIT": {
+                    "transactions": 712,
+                    "fraud": 0,
+                    "fraud_rate_percent": 0.0
+                },
+                "PAYMENT": {
+                    "transactions": 30062,
+                    "fraud": 0,
+                    "fraud_rate_percent": 0.0
+                },
+                "TRANSFER": {
+                    "transactions": 8827,
+                    "fraud": 626,
+                    "fraud_rate_percent": 7.091877194969978
+                }
+            }
+        }
+    }
+}

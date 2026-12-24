@@ -1,0 +1,257 @@
+{
+    "project": "FraudShield AI",
+    "experiment": "Random Forest Baseline - Experiment 08",
+    "model_type": "RandomForestClassifier",
+    "sklearn_version": "1.10.0",
+    "training": {
+        "rows": 181674,
+        "fraud_count": 3643,
+        "legitimate_count": 178031,
+        "fraud_prevalence": 0.020052401554432664,
+        "negative_positive_ratio": 48.8693384573154,
+        "sampling_method": "Deterministic hash sampling",
+        "additional_class_weighting": false
+    },
+    "parameters": {
+        "n_estimators": 200,
+        "max_depth": 18,
+        "min_samples_split": 10,
+        "min_samples_leaf": 5,
+        "max_features": "sqrt",
+        "bootstrap": true,
+        "class_weight": null,
+        "n_jobs": 2,
+        "random_state": 42
+    },
+    "features": [
+        "amount_log1p",
+        "hour_of_day",
+        "simulation_day",
+        "hour_sin",
+        "hour_cos",
+        "sender_prev_out_count",
+        "sender_prev_in_count",
+        "sender_prev_out_amount",
+        "sender_prev_in_amount",
+        "sender_prev_avg_out_amount",
+        "sender_prev_avg_in_amount",
+        "sender_has_prior_activity",
+        "sender_steps_since_last_activity",
+        "receiver_prev_in_count",
+        "receiver_prev_out_count",
+        "receiver_prev_in_amount",
+        "receiver_prev_out_amount",
+        "receiver_prev_avg_in_amount",
+        "receiver_prev_avg_out_amount",
+        "receiver_has_prior_activity",
+        "receiver_steps_since_last_activity",
+        "type_CASH_IN",
+        "type_CASH_OUT",
+        "type_DEBIT",
+        "type_PAYMENT",
+        "type_TRANSFER"
+    ],
+    "transformations": {
+        "historical_counts": "log1p",
+        "historical_amounts": "log1p",
+        "activity_gaps": "NULL to 0, then log1p",
+        "prior_activity_flags": "Retained",
+        "transaction_type": "One-hot encoded",
+        "standard_scaling": "Not applied"
+    },
+    "validation_metrics": {
+        "validation_rows": 943289,
+        "fraud_count": 560,
+        "legitimate_count": 942729,
+        "fraud_prevalence": 0.00059366747624535,
+        "average_precision": 0.45699889013265527,
+        "roc_auc": 0.9641683896281056,
+        "best_f1_operating_point": {
+            "threshold": 0.7281683421343927,
+            "precision": 0.7773851590106007,
+            "recall": 0.39285714285714285,
+            "f1": 0.5219454329774614,
+            "true_negatives": 942666,
+            "false_positives": 63,
+            "false_negatives": 340,
+            "true_positives": 220,
+            "confusion_matrix": [
+                [
+                    942666,
+                    63
+                ],
+                [
+                    340,
+                    220
+                ]
+            ]
+        },
+        "precision_constrained_operating_points": {
+            "0.01": {
+                "required_precision": 0.01,
+                "threshold": 0.022090979700741347,
+                "precision": 0.01,
+                "recall": 0.8517857142857143,
+                "f1": 0.01976792374637381,
+                "false_positives": 47223,
+                "true_positives": 477,
+                "false_negatives": 83
+            },
+            "0.02": {
+                "required_precision": 0.02,
+                "threshold": 0.04604412717995134,
+                "precision": 0.02000175070028011,
+                "recall": 0.8160714285714286,
+                "f1": 0.03904647983595352,
+                "false_positives": 22391,
+                "true_positives": 457,
+                "false_negatives": 103
+            },
+            "0.05": {
+                "required_precision": 0.05,
+                "threshold": 0.3144928747033076,
+                "precision": 0.050030138637733576,
+                "recall": 0.7410714285714286,
+                "f1": 0.09373235460191982,
+                "false_positives": 7880,
+                "true_positives": 415,
+                "false_negatives": 145
+            },
+            "0.1": {
+                "required_precision": 0.1,
+                "threshold": 0.3767310215846584,
+                "precision": 0.1,
+                "recall": 0.5803571428571429,
+                "f1": 0.17060367454068243,
+                "false_positives": 2925,
+                "true_positives": 325,
+                "false_negatives": 235
+            }
+        },
+        "default_0_5_threshold": {
+            "threshold": 0.5,
+            "precision": 0.3448275862068966,
+            "recall": 0.48214285714285715,
+            "f1": 0.40208488458674607,
+            "confusion_matrix": [
+                [
+                    942216,
+                    513
+                ],
+                [
+                    290,
+                    270
+                ]
+            ]
+        }
+    },
+    "feature_importance": [
+        {
+            "feature": "amount_log1p",
+            "importance": 0.24388937960711154
+        },
+        {
+            "feature": "type_TRANSFER",
+            "importance": 0.1416598379495272
+        },
+        {
+            "feature": "hour_of_day",
+            "importance": 0.1393223225042888
+        },
+        {
+            "feature": "simulation_day",
+            "importance": 0.10619254511521002
+        },
+        {
+            "feature": "receiver_steps_since_last_activity",
+            "importance": 0.05318452036595233
+        },
+        {
+            "feature": "hour_sin",
+            "importance": 0.04888225337911049
+        },
+        {
+            "feature": "type_CASH_OUT",
+            "importance": 0.048307590774733275
+        },
+        {
+            "feature": "hour_cos",
+            "importance": 0.04546551352967082
+        },
+        {
+            "feature": "receiver_prev_in_amount",
+            "importance": 0.04198755826186546
+        },
+        {
+            "feature": "receiver_prev_avg_in_amount",
+            "importance": 0.040064133786113953
+        },
+        {
+            "feature": "type_PAYMENT",
+            "importance": 0.02840604657494419
+        },
+        {
+            "feature": "receiver_prev_in_count",
+            "importance": 0.02713748531067503
+        },
+        {
+            "feature": "receiver_has_prior_activity",
+            "importance": 0.023317720855836117
+        },
+        {
+            "feature": "type_CASH_IN",
+            "importance": 0.011160775913486942
+        },
+        {
+            "feature": "type_DEBIT",
+            "importance": 0.0009130696801904126
+        },
+        {
+            "feature": "sender_steps_since_last_activity",
+            "importance": 3.168572174935763e-05
+        },
+        {
+            "feature": "sender_prev_avg_out_amount",
+            "importance": 2.635835334530628e-05
+        },
+        {
+            "feature": "sender_prev_out_amount",
+            "importance": 1.9557146141492997e-05
+        },
+        {
+            "feature": "receiver_prev_out_amount",
+            "importance": 8.812194620559636e-06
+        },
+        {
+            "feature": "receiver_prev_avg_out_amount",
+            "importance": 7.838817302382358e-06
+        },
+        {
+            "feature": "receiver_prev_out_count",
+            "importance": 7.255620518907946e-06
+        },
+        {
+            "feature": "sender_prev_out_count",
+            "importance": 6.2998903969436226e-06
+        },
+        {
+            "feature": "sender_has_prior_activity",
+            "importance": 1.4372455246806362e-06
+        },
+        {
+            "feature": "sender_prev_avg_in_amount",
+            "importance": 1.4016837224242272e-09
+        },
+        {
+            "feature": "sender_prev_in_count",
+            "importance": 0.0
+        },
+        {
+            "feature": "sender_prev_in_amount",
+            "importance": 0.0
+        }
+    ],
+    "sampling_warning": "The training prevalence differs from the full training and validation prevalences. Raw predicted probabilities must not be interpreted as calibrated fraud probabilities without further calibration.",
+    "test_dataset_used": false,
+    "model_file": "/home/usergagan_07/projects/FraudShield-AI/artifacts/checkpoints/random_forest_baseline.joblib"
+}

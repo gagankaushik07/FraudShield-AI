@@ -1,0 +1,70 @@
+{
+    "overall_status": "PASSED",
+    "total_transactions": 6362620,
+    "total_fraud": 8213,
+    "splits": {
+        "train": {
+            "transactions": 6082007,
+            "fraud": 5781,
+            "legitimate": 6076226,
+            "fraud_rate_percent": 0.09505086067806236,
+            "minimum_step": 1,
+            "maximum_step": 520,
+            "missing_values": {
+                "step": 0,
+                "type": 0,
+                "amount": 0,
+                "nameOrig": 0,
+                "nameDest": 0,
+                "isFraud": 0
+            },
+            "invalid_amounts": 0,
+            "invalid_labels": 0,
+            "invalid_types": 0,
+            "invalid_steps": 0,
+            "file_size_mb": 94.56
+        },
+        "validation": {
+            "transactions": 191147,
+            "fraud": 1180,
+            "legitimate": 189967,
+            "fraud_rate_percent": 0.6173259323975788,
+            "minimum_step": 521,
+            "maximum_step": 631,
+            "missing_values": {
+                "step": 0,
+                "type": 0,
+                "amount": 0,
+                "nameOrig": 0,
+                "nameDest": 0,
+                "isFraud": 0
+            },
+            "invalid_amounts": 0,
+            "invalid_labels": 0,
+            "invalid_types": 0,
+            "invalid_steps": 0,
+            "file_size_mb": 2.98
+        },
+        "test": {
+            "transactions": 89466,
+            "fraud": 1252,
+            "legitimate": 88214,
+            "fraud_rate_percent": 1.3994143026401091,
+            "minimum_step": 632,
+            "maximum_step": 743,
+            "missing_values": {
+                "step": 0,
+                "type": 0,
+                "amount": 0,
+                "nameOrig": 0,
+                "nameDest": 0,
+                "isFraud": 0
+            },
+            "invalid_amounts": 0,
+            "invalid_labels": 0,
+            "invalid_types": 0,
+            "invalid_steps": 0,
+            "file_size_mb": 1.4
+        }
+    }
+}

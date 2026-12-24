@@ -1,0 +1,84 @@
+{
+    "dataset": "transactions.csv",
+    "total_transactions": 6362620,
+    "columns": [
+        "step",
+        "type",
+        "amount",
+        "nameOrig",
+        "oldbalanceOrg",
+        "newbalanceOrig",
+        "nameDest",
+        "oldbalanceDest",
+        "newbalanceDest",
+        "isFraud",
+        "isFlaggedFraud"
+    ],
+    "data_types": {
+        "step": "int64",
+        "type": "str",
+        "amount": "float64",
+        "nameOrig": "str",
+        "oldbalanceOrg": "float64",
+        "newbalanceOrig": "float64",
+        "nameDest": "str",
+        "oldbalanceDest": "float64",
+        "newbalanceDest": "float64",
+        "isFraud": "int64",
+        "isFlaggedFraud": "int64"
+    },
+    "missing_values": {
+        "step": 0,
+        "type": 0,
+        "amount": 0,
+        "nameOrig": 0,
+        "oldbalanceOrg": 0,
+        "newbalanceOrig": 0,
+        "nameDest": 0,
+        "oldbalanceDest": 0,
+        "newbalanceDest": 0,
+        "isFraud": 0,
+        "isFlaggedFraud": 0
+    },
+    "fraud_distribution": {
+        "0": 6354407,
+        "1": 8213
+    },
+    "fraud_percentage": 0.12908204481801522,
+    "transaction_types": {
+        "PAYMENT": 2151495,
+        "CASH_OUT": 2237500,
+        "CASH_IN": 1399284,
+        "TRANSFER": 532909,
+        "DEBIT": 41432
+    },
+    "transaction_type_fraud_counts": {
+        "CASH_IN|0": 1399284,
+        "CASH_OUT|0": 2233384,
+        "CASH_OUT|1": 4116,
+        "DEBIT|0": 41432,
+        "PAYMENT|0": 2151495,
+        "TRANSFER|0": 528812,
+        "TRANSFER|1": 4097
+    },
+    "amount_statistics_by_fraud_class": {
+        "0": {
+            "count": 6354407,
+            "sum": 1132336529331.93,
+            "min": 0.01,
+            "max": 92445516.64,
+            "mean": 178197.04172740743
+        },
+        "1": {
+            "count": 8213,
+            "sum": 12056415427.84,
+            "min": 0.0,
+            "max": 10000000.0,
+            "mean": 1467967.2991403872
+        }
+    },
+    "time_range": {
+        "minimum_step": 1,
+        "maximum_step": 743
+    }
+}

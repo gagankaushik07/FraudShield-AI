@@ -1,0 +1,12 @@
+{
+    "experiment": "Random Forest Training Sample",
+    "sampling_method": "Deterministic hash sampling",
+    "legitimate_sampling_modulus": 25,
+    "training_rows": 181674,
+    "fraud_count": 3643,
+    "legitimate_count": 178031,
+    "negative_positive_ratio": 48.8693384573154,
+    "fraud_prevalence": 0.020052401554432664,
+    "test_dataset_used": false,
+    "output_file": "/home/usergagan_07/projects/FraudShield-AI/dataset/processed/model_samples/rf_train_sample_1to50.parquet"
+}

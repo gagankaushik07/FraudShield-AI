@@ -1,0 +1,47 @@
+{
+    "experiment": "Logistic Regression Raw Margin Evaluation",
+    "data_used": "validation_only",
+    "test_dataset_used": false,
+    "validation_rows": 943289,
+    "fraud_count": 560,
+    "legitimate_count": 942729,
+    "ranking_metrics": {
+        "probability_average_precision": 0.011153005834108033,
+        "margin_average_precision": 0.010427148120001374,
+        "probability_roc_auc": 0.9187662645211023,
+        "margin_roc_auc": 0.9186691765153537
+    },
+    "best_f1_operating_point": {
+        "margin_threshold": 22.08750343322754,
+        "precision": 0.02298450287306286,
+        "recall": 0.2357142857142857,
+        "f1": 0.041884816753926704,
+        "confusion_matrix": [
+            [
+                937118,
+                5611
+            ],
+            [
+                428,
+                132
+            ]
+        ],
+        "true_negatives": 937118,
+        "false_positives": 5611,
+        "false_negatives": 428,
+        "true_positives": 132
+    },
+    "precision_constrained_operating_points": {},
+    "margin_distribution": {
+        "fraud_margin_median": 9.836908340454102,
+        "legitimate_margin_median": -23.50943946838379,
+        "fraud_margin_p95": 37.75834655761719,
+        "legitimate_margin_p95": 6.414539813995361,
+        "fraud_margin_p99": 43.82522964477539,
+        "legitimate_margin_p99": 16.716238021850586
+    },
+    "probability_saturation": {
+        "exactly_one": 9705,
+        "exactly_zero": 2374
+    }
+}

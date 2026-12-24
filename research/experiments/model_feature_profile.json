@@ -1,0 +1,498 @@
+{
+    "train": {
+        "total_rows": 4463587,
+        "fraud_rows": 3643,
+        "legitimate_rows": 4459944,
+        "fraud_rate": 0.0008161597387930379,
+        "features": {
+            "amount_log1p": {
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "legitimate": {
+                    "p50": 11.219009166879635,
+                    "p95": 13.141701703789826,
+                    "p99": 14.17205413394312,
+                    "max": 18.342130030468418
+                },
+                "fraud": {
+                    "p50": 12.945919546103818,
+                    "p95": 15.775512069844062,
+                    "p99": 16.118095750958314,
+                    "max": 16.118095750958314
+                }
+            },
+            "sender_prev_out_count": {
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "legitimate": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 2.0
+                },
+                "fraud": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 1.0
+                }
+            },
+            "sender_prev_in_count": {
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "legitimate": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 41.0
+                },
+                "fraud": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 0.0
+                }
+            },
+            "receiver_prev_in_count": {
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "legitimate": {
+                    "p50": 1.1284779374601601,
+                    "p95": 21.27511180761916,
+                    "p99": 33.872130635113514,
+                    "max": 107.0
+                },
+                "fraud": {
+                    "p50": 0.0,
+                    "p95": 13.983389694729578,
+                    "p99": 27.04380668293346,
+                    "max": 60.0
+                }
+            },
+            "receiver_prev_out_count": {
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "legitimate": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 2.0
+                },
+                "fraud": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 1.0
+                }
+            },
+            "sender_prev_out_amount": {
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "legitimate": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 46211920.92
+                },
+                "fraud": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 176257.03
+                }
+            },
+            "sender_prev_in_amount": {
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "legitimate": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 15832817.100000001
+                },
+                "fraud": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 0.0
+                }
+            },
+            "receiver_prev_in_amount": {
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "legitimate": {
+                    "p50": 202700.34315666594,
+                    "p95": 5876285.8804114545,
+                    "p99": 11154284.919246573,
+                    "max": 322115591.55999994
+                },
+                "fraud": {
+                    "p50": 0.0,
+                    "p95": 3557114.211461274,
+                    "p99": 8310623.60644604,
+                    "max": 26934791.3
+                }
+            },
+            "receiver_prev_out_amount": {
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "legitimate": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 4366622.92
+                },
+                "fraud": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 8331.83
+                }
+            },
+            "sender_prev_avg_out_amount": {
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "legitimate": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 46211920.92
+                },
+                "fraud": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 176257.03
+                }
+            },
+            "sender_prev_avg_in_amount": {
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "legitimate": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 1092241.7633333334
+                },
+                "fraud": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 0.0
+                }
+            },
+            "receiver_prev_avg_in_amount": {
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "legitimate": {
+                    "p50": 97573.74349426659,
+                    "p95": 397732.4520362038,
+                    "p99": 697342.5237555268,
+                    "max": 39920570.215
+                },
+                "fraud": {
+                    "p50": 0.0,
+                    "p95": 314762.28685566195,
+                    "p99": 513741.8375278208,
+                    "max": 990773.0733333334
+                }
+            },
+            "receiver_prev_avg_out_amount": {
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "legitimate": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 4366622.92
+                },
+                "fraud": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 8331.83
+                }
+            },
+            "sender_steps_since_last_activity": {
+                "null_count": 4458513,
+                "null_percentage": 99.88632460843712,
+                "legitimate": {
+                    "p50": 88.0,
+                    "p95": 264.0,
+                    "p99": 294.0,
+                    "max": 314.0
+                },
+                "fraud": {
+                    "p50": 61.0,
+                    "p95": 193.0,
+                    "p99": 193.0,
+                    "max": 193.0
+                }
+            },
+            "receiver_steps_since_last_activity": {
+                "null_count": 1950514,
+                "null_percentage": 43.69835291661168,
+                "legitimate": {
+                    "p50": 8.0,
+                    "p95": 78.0,
+                    "p99": 111.0,
+                    "max": 314.0
+                },
+                "fraud": {
+                    "p50": 18.0,
+                    "p95": 85.0,
+                    "p99": 135.0,
+                    "max": 267.0
+                }
+            }
+        }
+    },
+    "validation": {
+        "total_rows": 943289,
+        "fraud_rows": 560,
+        "legitimate_rows": 942729,
+        "fraud_rate": 0.00059366747624535,
+        "features": {
+            "amount_log1p": {
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "legitimate": {
+                    "p50": 11.261616666593955,
+                    "p95": 13.28774279919552,
+                    "p99": 14.781030323734411,
+                    "max": 17.464834260325766
+                },
+                "fraud": {
+                    "p50": 12.908001084335995,
+                    "p95": 15.773461953756028,
+                    "p99": 16.118095750958314,
+                    "max": 16.118095750958314
+                }
+            },
+            "sender_prev_out_count": {
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "legitimate": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 2.0
+                },
+                "fraud": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 1.0
+                }
+            },
+            "sender_prev_in_count": {
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "legitimate": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 57.0
+                },
+                "fraud": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 0.0
+                }
+            },
+            "receiver_prev_in_count": {
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "legitimate": {
+                    "p50": 1.5359834270833232,
+                    "p95": 22.932205097188387,
+                    "p99": 37.08843964566731,
+                    "max": 109.0
+                },
+                "fraud": {
+                    "p50": 0.0,
+                    "p95": 16.0,
+                    "p99": 38.200042724609375,
+                    "max": 51.0
+                }
+            },
+            "receiver_prev_out_count": {
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "legitimate": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 2.0
+                },
+                "fraud": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 0.0
+                }
+            },
+            "sender_prev_out_amount": {
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "legitimate": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 38874009.46
+                },
+                "fraud": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 74278.79
+                }
+            },
+            "sender_prev_in_amount": {
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "legitimate": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 36314465.94
+                },
+                "fraud": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 0.0
+                }
+            },
+            "receiver_prev_in_amount": {
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "legitimate": {
+                    "p50": 233634.9039114129,
+                    "p95": 6818064.256636444,
+                    "p99": 14964945.334350493,
+                    "max": 356447089.59
+                },
+                "fraud": {
+                    "p50": 0.0,
+                    "p95": 3754033.216504669,
+                    "p99": 11650758.6863073,
+                    "max": 16168907.29
+                }
+            },
+            "receiver_prev_out_amount": {
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "legitimate": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 7144323.89
+                },
+                "fraud": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 0.0
+                }
+            },
+            "sender_prev_avg_out_amount": {
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "legitimate": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 38874009.46
+                },
+                "fraud": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 74278.79
+                }
+            },
+            "sender_prev_avg_in_amount": {
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "legitimate": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 6075716.986666667
+                },
+                "fraud": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 0.0
+                }
+            },
+            "receiver_prev_avg_in_amount": {
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "legitimate": {
+                    "p50": 103612.72121448388,
+                    "p95": 436031.71653789637,
+                    "p99": 1383505.1466260538,
+                    "max": 34013917.76333333
+                },
+                "fraud": {
+                    "p50": 0.0,
+                    "p95": 312005.8505318533,
+                    "p99": 692389.5655489329,
+                    "max": 2954292.05
+                }
+            },
+            "receiver_prev_avg_out_amount": {
+                "null_count": 0,
+                "null_percentage": 0.0,
+                "legitimate": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 7144323.89
+                },
+                "fraud": {
+                    "p50": 0.0,
+                    "p95": 0.0,
+                    "p99": 0.0,
+                    "max": 0.0
+                }
+            },
+            "sender_steps_since_last_activity": {
+                "null_count": 940923,
+                "null_percentage": 99.74917549128634,
+                "legitimate": {
+                    "p50": 139.0,
+                    "p95": 338.0,
+                    "p99": 360.0,
+                    "max": 369.0
+                },
+                "fraud": {
+                    "p50": 11.0,
+                    "p95": 11.0,
+                    "p99": 11.0,
+                    "max": 11.0
+                }
+            },
+            "receiver_steps_since_last_activity": {
+                "null_count": 401592,
+                "null_percentage": 42.57359091434332,
+                "legitimate": {
+                    "p50": 24.0,
+                    "p95": 102.0,
+                    "p99": 159.0,
+                    "max": 365.0
+                },
+                "fraud": {
+                    "p50": 28.0,
+                    "p95": 98.0,
+                    "p99": 169.0,
+                    "max": 219.0
+                }
+            }
+        }
+    }
+}

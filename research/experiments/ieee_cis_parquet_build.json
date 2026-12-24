@@ -1,0 +1,55 @@
+{
+  "dataset": "IEEE-CIS Fraud Detection",
+  "split_manifest": "research/experiments/ieee_cis_split_design.json",
+  "output_directory": "dataset/processed/ieee_cis_v1",
+  "format": "Parquet",
+  "compression": "ZSTD",
+  "join_strategy": "LEFT JOIN on TransactionID",
+  "identity_column_normalization": "hyphen_to_underscore",
+  "split_strategy": "chronological_70_15_15",
+  "labeled_datasets": {
+    "train": {
+      "rows": 413378,
+      "fraud_rows": 14538,
+      "legitimate_rows": 398840,
+      "identity_matches": 109911,
+      "unique_transaction_ids": 413378
+    },
+    "validation": {
+      "rows": 88581,
+      "fraud_rows": 3042,
+      "legitimate_rows": 85539,
+      "identity_matches": 15654,
+      "unique_transaction_ids": 88581
+    },
+    "internal_test": {
+      "rows": 88581,
+      "fraud_rows": 3083,
+      "legitimate_rows": 85498,
+      "identity_matches": 18668,
+      "unique_transaction_ids": 88581
+    }
+  },
+  "official_test": {
+    "rows": 506691,
+    "identity_matches": 141907,
+    "unique_transaction_ids": 506691,
+    "sample_submission_rows": 506691,
+    "sample_submission_ids_aligned": true,
+    "target_column_present": false
+  },
+  "schema": {
+    "labeled_columns": 435,
+    "official_test_columns": 434,
+    "labeled_schemas_identical": true,
+    "official_test_features_aligned": true
+  },
+  "validation": {
+    "split_counts_verified": true,
+    "fraud_counts_verified": true,
+    "identity_left_join_verified": true,
+    "unique_ids_verified": true,
+    "official_test_alignment_verified": true,
+    "target_separation_verified": true
+  }
+}

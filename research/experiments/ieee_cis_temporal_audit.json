@@ -1,0 +1,115 @@
+{
+  "method": "NTILE(10) ordered by TransactionDT, TransactionID",
+  "deciles": [
+    {
+      "time_decile": 1,
+      "transactions": 59054,
+      "fraud_transactions": 1631,
+      "legitimate_transactions": 57423,
+      "fraud_percentage": 2.76188,
+      "min_transaction_dt": 86400,
+      "max_transaction_dt": 1360999,
+      "min_transaction_id": 2987000,
+      "max_transaction_id": 3046053
+    },
+    {
+      "time_decile": 2,
+      "transactions": 59054,
+      "fraud_transactions": 1195,
+      "legitimate_transactions": 57859,
+      "fraud_percentage": 2.02357,
+      "min_transaction_dt": 1361005,
+      "max_transaction_dt": 2310138,
+      "min_transaction_id": 3046054,
+      "max_transaction_id": 3105107
+    },
+    {
+      "time_decile": 3,
+      "transactions": 59054,
+      "fraud_transactions": 2200,
+      "legitimate_transactions": 56854,
+      "fraud_percentage": 3.7254,
+      "min_transaction_dt": 2310165,
+      "max_transaction_dt": 3864159,
+      "min_transaction_id": 3105108,
+      "max_transaction_id": 3164161
+    },
+    {
+      "time_decile": 4,
+      "transactions": 59054,
+      "fraud_transactions": 2532,
+      "legitimate_transactions": 56522,
+      "fraud_percentage": 4.2876,
+      "min_transaction_dt": 3864166,
+      "max_transaction_dt": 5592303,
+      "min_transaction_id": 3164162,
+      "max_transaction_id": 3223215
+    },
+    {
+      "time_decile": 5,
+      "transactions": 59054,
+      "fraud_transactions": 2336,
+      "legitimate_transactions": 56718,
+      "fraud_percentage": 3.9557,
+      "min_transaction_dt": 5592304,
+      "max_transaction_dt": 7306520,
+      "min_transaction_id": 3223216,
+      "max_transaction_id": 3282269
+    },
+    {
+      "time_decile": 6,
+      "transactions": 59054,
+      "fraud_transactions": 2094,
+      "legitimate_transactions": 56960,
+      "fraud_percentage": 3.54591,
+      "min_transaction_dt": 7306535,
+      "max_transaction_dt": 8745772,
+      "min_transaction_id": 3282270,
+      "max_transaction_id": 3341323
+    },
+    {
+      "time_decile": 7,
+      "transactions": 59054,
+      "fraud_transactions": 2550,
+      "legitimate_transactions": 56504,
+      "fraud_percentage": 4.31808,
+      "min_transaction_dt": 8745798,
+      "max_transaction_dt": 10437996,
+      "min_transaction_id": 3341324,
+      "max_transaction_id": 3400377
+    },
+    {
+      "time_decile": 8,
+      "transactions": 59054,
+      "fraud_transactions": 2061,
+      "legitimate_transactions": 56993,
+      "fraud_percentage": 3.49003,
+      "min_transaction_dt": 10438003,
+      "max_transaction_dt": 12192842,
+      "min_transaction_id": 3400378,
+      "max_transaction_id": 3459431
+    },
+    {
+      "time_decile": 9,
+      "transactions": 59054,
+      "fraud_transactions": 1851,
+      "legitimate_transactions": 57203,
+      "fraud_percentage": 3.13442,
+      "min_transaction_dt": 12192900,
+      "max_transaction_dt": 13990904,
+      "min_transaction_id": 3459432,
+      "max_transaction_id": 3518485
+    },
+    {
+      "time_decile": 10,
+      "transactions": 59054,
+      "fraud_transactions": 2213,
+      "legitimate_transactions": 56841,
+      "fraud_percentage": 3.74742,
+      "min_transaction_dt": 13990941,
+      "max_transaction_dt": 15811131,
+      "min_transaction_id": 3518486,
+      "max_transaction_id": 3577539
+    }
+  ]
+}

@@ -1,0 +1,5293 @@
+{
+  "train_transaction": {
+    "columns": 394,
+    "column_names": [
+      "TransactionID",
+      "isFraud",
+      "TransactionDT",
+      "TransactionAmt",
+      "ProductCD",
+      "card1",
+      "card2",
+      "card3",
+      "card4",
+      "card5",
+      "card6",
+      "addr1",
+      "addr2",
+      "dist1",
+      "dist2",
+      "P_emaildomain",
+      "R_emaildomain",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "D8",
+      "D9",
+      "D10",
+      "D11",
+      "D12",
+      "D13",
+      "D14",
+      "D15",
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M7",
+      "M8",
+      "M9",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24",
+      "V25",
+      "V26",
+      "V27",
+      "V28",
+      "V29",
+      "V30",
+      "V31",
+      "V32",
+      "V33",
+      "V34",
+      "V35",
+      "V36",
+      "V37",
+      "V38",
+      "V39",
+      "V40",
+      "V41",
+      "V42",
+      "V43",
+      "V44",
+      "V45",
+      "V46",
+      "V47",
+      "V48",
+      "V49",
+      "V50",
+      "V51",
+      "V52",
+      "V53",
+      "V54",
+      "V55",
+      "V56",
+      "V57",
+      "V58",
+      "V59",
+      "V60",
+      "V61",
+      "V62",
+      "V63",
+      "V64",
+      "V65",
+      "V66",
+      "V67",
+      "V68",
+      "V69",
+      "V70",
+      "V71",
+      "V72",
+      "V73",
+      "V74",
+      "V75",
+      "V76",
+      "V77",
+      "V78",
+      "V79",
+      "V80",
+      "V81",
+      "V82",
+      "V83",
+      "V84",
+      "V85",
+      "V86",
+      "V87",
+      "V88",
+      "V89",
+      "V90",
+      "V91",
+      "V92",
+      "V93",
+      "V94",
+      "V95",
+      "V96",
+      "V97",
+      "V98",
+      "V99",
+      "V100",
+      "V101",
+      "V102",
+      "V103",
+      "V104",
+      "V105",
+      "V106",
+      "V107",
+      "V108",
+      "V109",
+      "V110",
+      "V111",
+      "V112",
+      "V113",
+      "V114",
+      "V115",
+      "V116",
+      "V117",
+      "V118",
+      "V119",
+      "V120",
+      "V121",
+      "V122",
+      "V123",
+      "V124",
+      "V125",
+      "V126",
+      "V127",
+      "V128",
+      "V129",
+      "V130",
+      "V131",
+      "V132",
+      "V133",
+      "V134",
+      "V135",
+      "V136",
+      "V137",
+      "V138",
+      "V139",
+      "V140",
+      "V141",
+      "V142",
+      "V143",
+      "V144",
+      "V145",
+      "V146",
+      "V147",
+      "V148",
+      "V149",
+      "V150",
+      "V151",
+      "V152",
+      "V153",
+      "V154",
+      "V155",
+      "V156",
+      "V157",
+      "V158",
+      "V159",
+      "V160",
+      "V161",
+      "V162",
+      "V163",
+      "V164",
+      "V165",
+      "V166",
+      "V167",
+      "V168",
+      "V169",
+      "V170",
+      "V171",
+      "V172",
+      "V173",
+      "V174",
+      "V175",
+      "V176",
+      "V177",
+      "V178",
+      "V179",
+      "V180",
+      "V181",
+      "V182",
+      "V183",
+      "V184",
+      "V185",
+      "V186",
+      "V187",
+      "V188",
+      "V189",
+      "V190",
+      "V191",
+      "V192",
+      "V193",
+      "V194",
+      "V195",
+      "V196",
+      "V197",
+      "V198",
+      "V199",
+      "V200",
+      "V201",
+      "V202",
+      "V203",
+      "V204",
+      "V205",
+      "V206",
+      "V207",
+      "V208",
+      "V209",
+      "V210",
+      "V211",
+      "V212",
+      "V213",
+      "V214",
+      "V215",
+      "V216",
+      "V217",
+      "V218",
+      "V219",
+      "V220",
+      "V221",
+      "V222",
+      "V223",
+      "V224",
+      "V225",
+      "V226",
+      "V227",
+      "V228",
+      "V229",
+      "V230",
+      "V231",
+      "V232",
+      "V233",
+      "V234",
+      "V235",
+      "V236",
+      "V237",
+      "V238",
+      "V239",
+      "V240",
+      "V241",
+      "V242",
+      "V243",
+      "V244",
+      "V245",
+      "V246",
+      "V247",
+      "V248",
+      "V249",
+      "V250",
+      "V251",
+      "V252",
+      "V253",
+      "V254",
+      "V255",
+      "V256",
+      "V257",
+      "V258",
+      "V259",
+      "V260",
+      "V261",
+      "V262",
+      "V263",
+      "V264",
+      "V265",
+      "V266",
+      "V267",
+      "V268",
+      "V269",
+      "V270",
+      "V271",
+      "V272",
+      "V273",
+      "V274",
+      "V275",
+      "V276",
+      "V277",
+      "V278",
+      "V279",
+      "V280",
+      "V281",
+      "V282",
+      "V283",
+      "V284",
+      "V285",
+      "V286",
+      "V287",
+      "V288",
+      "V289",
+      "V290",
+      "V291",
+      "V292",
+      "V293",
+      "V294",
+      "V295",
+      "V296",
+      "V297",
+      "V298",
+      "V299",
+      "V300",
+      "V301",
+      "V302",
+      "V303",
+      "V304",
+      "V305",
+      "V306",
+      "V307",
+      "V308",
+      "V309",
+      "V310",
+      "V311",
+      "V312",
+      "V313",
+      "V314",
+      "V315",
+      "V316",
+      "V317",
+      "V318",
+      "V319",
+      "V320",
+      "V321",
+      "V322",
+      "V323",
+      "V324",
+      "V325",
+      "V326",
+      "V327",
+      "V328",
+      "V329",
+      "V330",
+      "V331",
+      "V332",
+      "V333",
+      "V334",
+      "V335",
+      "V336",
+      "V337",
+      "V338",
+      "V339"
+    ],
+    "rows": 590540,
+    "unique_transaction_ids": 590540,
+    "duplicate_transaction_ids": 0,
+    "min_transaction_dt": 86400,
+    "max_transaction_dt": 15811131,
+    "transaction_dt_quartiles": [
+      3027057.75,
+      7306527.5,
+      11246620.0
+    ],
+    "missingness": [
+      {
+        "column": "dist2",
+        "null_count": 552913,
+        "null_percentage": 93.6284
+      },
+      {
+        "column": "D7",
+        "null_count": 551623,
+        "null_percentage": 93.4099
+      },
+      {
+        "column": "D13",
+        "null_count": 528588,
+        "null_percentage": 89.5093
+      },
+      {
+        "column": "D14",
+        "null_count": 528353,
+        "null_percentage": 89.4695
+      },
+      {
+        "column": "D12",
+        "null_count": 525823,
+        "null_percentage": 89.041
+      },
+      {
+        "column": "D6",
+        "null_count": 517353,
+        "null_percentage": 87.6068
+      },
+      {
+        "column": "D8",
+        "null_count": 515614,
+        "null_percentage": 87.3123
+      },
+      {
+        "column": "D9",
+        "null_count": 515614,
+        "null_percentage": 87.3123
+      },
+      {
+        "column": "V138",
+        "null_count": 508595,
+        "null_percentage": 86.1237
+      },
+      {
+        "column": "V139",
+        "null_count": 508595,
+        "null_percentage": 86.1237
+      },
+      {
+        "column": "V140",
+        "null_count": 508595,
+        "null_percentage": 86.1237
+      },
+      {
+        "column": "V141",
+        "null_count": 508595,
+        "null_percentage": 86.1237
+      },
+      {
+        "column": "V142",
+        "null_count": 508595,
+        "null_percentage": 86.1237
+      },
+      {
+        "column": "V146",
+        "null_count": 508595,
+        "null_percentage": 86.1237
+      },
+      {
+        "column": "V147",
+        "null_count": 508595,
+        "null_percentage": 86.1237
+      },
+      {
+        "column": "V148",
+        "null_count": 508595,
+        "null_percentage": 86.1237
+      },
+      {
+        "column": "V149",
+        "null_count": 508595,
+        "null_percentage": 86.1237
+      },
+      {
+        "column": "V153",
+        "null_count": 508595,
+        "null_percentage": 86.1237
+      },
+      {
+        "column": "V154",
+        "null_count": 508595,
+        "null_percentage": 86.1237
+      },
+      {
+        "column": "V155",
+        "null_count": 508595,
+        "null_percentage": 86.1237
+      },
+      {
+        "column": "V156",
+        "null_count": 508595,
+        "null_percentage": 86.1237
+      },
+      {
+        "column": "V157",
+        "null_count": 508595,
+        "null_percentage": 86.1237
+      },
+      {
+        "column": "V158",
+        "null_count": 508595,
+        "null_percentage": 86.1237
+      },
+      {
+        "column": "V161",
+        "null_count": 508595,
+        "null_percentage": 86.1237
+      },
+      {
+        "column": "V162",
+        "null_count": 508595,
+        "null_percentage": 86.1237
+      },
+      {
+        "column": "V163",
+        "null_count": 508595,
+        "null_percentage": 86.1237
+      },
+      {
+        "column": "V143",
+        "null_count": 508589,
+        "null_percentage": 86.1227
+      },
+      {
+        "column": "V144",
+        "null_count": 508589,
+        "null_percentage": 86.1227
+      },
+      {
+        "column": "V145",
+        "null_count": 508589,
+        "null_percentage": 86.1227
+      },
+      {
+        "column": "V150",
+        "null_count": 508589,
+        "null_percentage": 86.1227
+      },
+      {
+        "column": "V151",
+        "null_count": 508589,
+        "null_percentage": 86.1227
+      },
+      {
+        "column": "V152",
+        "null_count": 508589,
+        "null_percentage": 86.1227
+      },
+      {
+        "column": "V159",
+        "null_count": 508589,
+        "null_percentage": 86.1227
+      },
+      {
+        "column": "V160",
+        "null_count": 508589,
+        "null_percentage": 86.1227
+      },
+      {
+        "column": "V164",
+        "null_count": 508589,
+        "null_percentage": 86.1227
+      },
+      {
+        "column": "V165",
+        "null_count": 508589,
+        "null_percentage": 86.1227
+      },
+      {
+        "column": "V166",
+        "null_count": 508589,
+        "null_percentage": 86.1227
+      },
+      {
+        "column": "V322",
+        "null_count": 508189,
+        "null_percentage": 86.055
+      },
+      {
+        "column": "V323",
+        "null_count": 508189,
+        "null_percentage": 86.055
+      },
+      {
+        "column": "V324",
+        "null_count": 508189,
+        "null_percentage": 86.055
+      },
+      {
+        "column": "V325",
+        "null_count": 508189,
+        "null_percentage": 86.055
+      },
+      {
+        "column": "V326",
+        "null_count": 508189,
+        "null_percentage": 86.055
+      },
+      {
+        "column": "V327",
+        "null_count": 508189,
+        "null_percentage": 86.055
+      },
+      {
+        "column": "V328",
+        "null_count": 508189,
+        "null_percentage": 86.055
+      },
+      {
+        "column": "V329",
+        "null_count": 508189,
+        "null_percentage": 86.055
+      },
+      {
+        "column": "V330",
+        "null_count": 508189,
+        "null_percentage": 86.055
+      },
+      {
+        "column": "V331",
+        "null_count": 508189,
+        "null_percentage": 86.055
+      },
+      {
+        "column": "V332",
+        "null_count": 508189,
+        "null_percentage": 86.055
+      },
+      {
+        "column": "V333",
+        "null_count": 508189,
+        "null_percentage": 86.055
+      },
+      {
+        "column": "V334",
+        "null_count": 508189,
+        "null_percentage": 86.055
+      },
+      {
+        "column": "V335",
+        "null_count": 508189,
+        "null_percentage": 86.055
+      },
+      {
+        "column": "V336",
+        "null_count": 508189,
+        "null_percentage": 86.055
+      },
+      {
+        "column": "V337",
+        "null_count": 508189,
+        "null_percentage": 86.055
+      },
+      {
+        "column": "V338",
+        "null_count": 508189,
+        "null_percentage": 86.055
+      },
+      {
+        "column": "V339",
+        "null_count": 508189,
+        "null_percentage": 86.055
+      },
+      {
+        "column": "V217",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V218",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V219",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V223",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V224",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V225",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V226",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V228",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V229",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V230",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V231",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V232",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V233",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V235",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V236",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V237",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V240",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V241",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V242",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V243",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V244",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V246",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V247",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V248",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V249",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V252",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V253",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V254",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V257",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V258",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V260",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V261",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V262",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V263",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V264",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V265",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V266",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V267",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V268",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V269",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V273",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V274",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V275",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V276",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V277",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "V278",
+        "null_count": 460110,
+        "null_percentage": 77.9134
+      },
+      {
+        "column": "R_emaildomain",
+        "null_count": 453249,
+        "null_percentage": 76.7516
+      },
+      {
+        "column": "V167",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V168",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V172",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V173",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V176",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V177",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V178",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V179",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V181",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V182",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V183",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V186",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V187",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V190",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V191",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V192",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V193",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V196",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V199",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V202",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V203",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V204",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V205",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V206",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V207",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V211",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V212",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V213",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V214",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V215",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V216",
+        "null_count": 450909,
+        "null_percentage": 76.3554
+      },
+      {
+        "column": "V169",
+        "null_count": 450721,
+        "null_percentage": 76.3235
+      },
+      {
+        "column": "V170",
+        "null_count": 450721,
+        "null_percentage": 76.3235
+      },
+      {
+        "column": "V171",
+        "null_count": 450721,
+        "null_percentage": 76.3235
+      },
+      {
+        "column": "V174",
+        "null_count": 450721,
+        "null_percentage": 76.3235
+      },
+      {
+        "column": "V175",
+        "null_count": 450721,
+        "null_percentage": 76.3235
+      },
+      {
+        "column": "V180",
+        "null_count": 450721,
+        "null_percentage": 76.3235
+      },
+      {
+        "column": "V184",
+        "null_count": 450721,
+        "null_percentage": 76.3235
+      },
+      {
+        "column": "V185",
+        "null_count": 450721,
+        "null_percentage": 76.3235
+      },
+      {
+        "column": "V188",
+        "null_count": 450721,
+        "null_percentage": 76.3235
+      },
+      {
+        "column": "V189",
+        "null_count": 450721,
+        "null_percentage": 76.3235
+      },
+      {
+        "column": "V194",
+        "null_count": 450721,
+        "null_percentage": 76.3235
+      },
+      {
+        "column": "V195",
+        "null_count": 450721,
+        "null_percentage": 76.3235
+      },
+      {
+        "column": "V197",
+        "null_count": 450721,
+        "null_percentage": 76.3235
+      },
+      {
+        "column": "V198",
+        "null_count": 450721,
+        "null_percentage": 76.3235
+      },
+      {
+        "column": "V200",
+        "null_count": 450721,
+        "null_percentage": 76.3235
+      },
+      {
+        "column": "V201",
+        "null_count": 450721,
+        "null_percentage": 76.3235
+      },
+      {
+        "column": "V208",
+        "null_count": 450721,
+        "null_percentage": 76.3235
+      },
+      {
+        "column": "V209",
+        "null_count": 450721,
+        "null_percentage": 76.3235
+      },
+      {
+        "column": "V210",
+        "null_count": 450721,
+        "null_percentage": 76.3235
+      },
+      {
+        "column": "V220",
+        "null_count": 449124,
+        "null_percentage": 76.0531
+      },
+      {
+        "column": "V221",
+        "null_count": 449124,
+        "null_percentage": 76.0531
+      },
+      {
+        "column": "V222",
+        "null_count": 449124,
+        "null_percentage": 76.0531
+      },
+      {
+        "column": "V227",
+        "null_count": 449124,
+        "null_percentage": 76.0531
+      },
+      {
+        "column": "V234",
+        "null_count": 449124,
+        "null_percentage": 76.0531
+      },
+      {
+        "column": "V238",
+        "null_count": 449124,
+        "null_percentage": 76.0531
+      },
+      {
+        "column": "V239",
+        "null_count": 449124,
+        "null_percentage": 76.0531
+      },
+      {
+        "column": "V245",
+        "null_count": 449124,
+        "null_percentage": 76.0531
+      },
+      {
+        "column": "V250",
+        "null_count": 449124,
+        "null_percentage": 76.0531
+      },
+      {
+        "column": "V251",
+        "null_count": 449124,
+        "null_percentage": 76.0531
+      },
+      {
+        "column": "V255",
+        "null_count": 449124,
+        "null_percentage": 76.0531
+      },
+      {
+        "column": "V256",
+        "null_count": 449124,
+        "null_percentage": 76.0531
+      },
+      {
+        "column": "V259",
+        "null_count": 449124,
+        "null_percentage": 76.0531
+      },
+      {
+        "column": "V270",
+        "null_count": 449124,
+        "null_percentage": 76.0531
+      },
+      {
+        "column": "V271",
+        "null_count": 449124,
+        "null_percentage": 76.0531
+      },
+      {
+        "column": "V272",
+        "null_count": 449124,
+        "null_percentage": 76.0531
+      },
+      {
+        "column": "dist1",
+        "null_count": 352271,
+        "null_percentage": 59.6524
+      },
+      {
+        "column": "M5",
+        "null_count": 350482,
+        "null_percentage": 59.3494
+      },
+      {
+        "column": "M7",
+        "null_count": 346265,
+        "null_percentage": 58.6353
+      },
+      {
+        "column": "M8",
+        "null_count": 346252,
+        "null_percentage": 58.6331
+      },
+      {
+        "column": "M9",
+        "null_count": 346252,
+        "null_percentage": 58.6331
+      },
+      {
+        "column": "D5",
+        "null_count": 309841,
+        "null_percentage": 52.4674
+      },
+      {
+        "column": "M4",
+        "null_count": 281444,
+        "null_percentage": 47.6588
+      },
+      {
+        "column": "D2",
+        "null_count": 280797,
+        "null_percentage": 47.5492
+      },
+      {
+        "column": "D11",
+        "null_count": 279287,
+        "null_percentage": 47.2935
+      },
+      {
+        "column": "V1",
+        "null_count": 279287,
+        "null_percentage": 47.2935
+      },
+      {
+        "column": "V2",
+        "null_count": 279287,
+        "null_percentage": 47.2935
+      },
+      {
+        "column": "V3",
+        "null_count": 279287,
+        "null_percentage": 47.2935
+      },
+      {
+        "column": "V4",
+        "null_count": 279287,
+        "null_percentage": 47.2935
+      },
+      {
+        "column": "V5",
+        "null_count": 279287,
+        "null_percentage": 47.2935
+      },
+      {
+        "column": "V6",
+        "null_count": 279287,
+        "null_percentage": 47.2935
+      },
+      {
+        "column": "V7",
+        "null_count": 279287,
+        "null_percentage": 47.2935
+      },
+      {
+        "column": "V8",
+        "null_count": 279287,
+        "null_percentage": 47.2935
+      },
+      {
+        "column": "V9",
+        "null_count": 279287,
+        "null_percentage": 47.2935
+      },
+      {
+        "column": "V10",
+        "null_count": 279287,
+        "null_percentage": 47.2935
+      },
+      {
+        "column": "V11",
+        "null_count": 279287,
+        "null_percentage": 47.2935
+      },
+      {
+        "column": "M1",
+        "null_count": 271100,
+        "null_percentage": 45.9071
+      },
+      {
+        "column": "M2",
+        "null_count": 271100,
+        "null_percentage": 45.9071
+      },
+      {
+        "column": "M3",
+        "null_count": 271100,
+        "null_percentage": 45.9071
+      },
+      {
+        "column": "D3",
+        "null_count": 262878,
+        "null_percentage": 44.5149
+      },
+      {
+        "column": "M6",
+        "null_count": 169360,
+        "null_percentage": 28.6788
+      },
+      {
+        "column": "V35",
+        "null_count": 168969,
+        "null_percentage": 28.6126
+      },
+      {
+        "column": "V36",
+        "null_count": 168969,
+        "null_percentage": 28.6126
+      },
+      {
+        "column": "V37",
+        "null_count": 168969,
+        "null_percentage": 28.6126
+      },
+      {
+        "column": "V38",
+        "null_count": 168969,
+        "null_percentage": 28.6126
+      },
+      {
+        "column": "V39",
+        "null_count": 168969,
+        "null_percentage": 28.6126
+      },
+      {
+        "column": "V40",
+        "null_count": 168969,
+        "null_percentage": 28.6126
+      },
+      {
+        "column": "V41",
+        "null_count": 168969,
+        "null_percentage": 28.6126
+      },
+      {
+        "column": "V42",
+        "null_count": 168969,
+        "null_percentage": 28.6126
+      },
+      {
+        "column": "V43",
+        "null_count": 168969,
+        "null_percentage": 28.6126
+      },
+      {
+        "column": "V44",
+        "null_count": 168969,
+        "null_percentage": 28.6126
+      },
+      {
+        "column": "V45",
+        "null_count": 168969,
+        "null_percentage": 28.6126
+      },
+      {
+        "column": "V46",
+        "null_count": 168969,
+        "null_percentage": 28.6126
+      },
+      {
+        "column": "V47",
+        "null_count": 168969,
+        "null_percentage": 28.6126
+      },
+      {
+        "column": "V48",
+        "null_count": 168969,
+        "null_percentage": 28.6126
+      },
+      {
+        "column": "V49",
+        "null_count": 168969,
+        "null_percentage": 28.6126
+      },
+      {
+        "column": "V50",
+        "null_count": 168969,
+        "null_percentage": 28.6126
+      },
+      {
+        "column": "V51",
+        "null_count": 168969,
+        "null_percentage": 28.6126
+      },
+      {
+        "column": "V52",
+        "null_count": 168969,
+        "null_percentage": 28.6126
+      },
+      {
+        "column": "D4",
+        "null_count": 168922,
+        "null_percentage": 28.6047
+      },
+      {
+        "column": "P_emaildomain",
+        "null_count": 94456,
+        "null_percentage": 15.9949
+      },
+      {
+        "column": "V75",
+        "null_count": 89164,
+        "null_percentage": 15.0987
+      },
+      {
+        "column": "V76",
+        "null_count": 89164,
+        "null_percentage": 15.0987
+      },
+      {
+        "column": "V77",
+        "null_count": 89164,
+        "null_percentage": 15.0987
+      },
+      {
+        "column": "V78",
+        "null_count": 89164,
+        "null_percentage": 15.0987
+      },
+      {
+        "column": "V79",
+        "null_count": 89164,
+        "null_percentage": 15.0987
+      },
+      {
+        "column": "V80",
+        "null_count": 89164,
+        "null_percentage": 15.0987
+      },
+      {
+        "column": "V81",
+        "null_count": 89164,
+        "null_percentage": 15.0987
+      },
+      {
+        "column": "V82",
+        "null_count": 89164,
+        "null_percentage": 15.0987
+      },
+      {
+        "column": "V83",
+        "null_count": 89164,
+        "null_percentage": 15.0987
+      },
+      {
+        "column": "V84",
+        "null_count": 89164,
+        "null_percentage": 15.0987
+      },
+      {
+        "column": "V85",
+        "null_count": 89164,
+        "null_percentage": 15.0987
+      },
+      {
+        "column": "V86",
+        "null_count": 89164,
+        "null_percentage": 15.0987
+      },
+      {
+        "column": "V87",
+        "null_count": 89164,
+        "null_percentage": 15.0987
+      },
+      {
+        "column": "V88",
+        "null_count": 89164,
+        "null_percentage": 15.0987
+      },
+      {
+        "column": "V89",
+        "null_count": 89164,
+        "null_percentage": 15.0987
+      },
+      {
+        "column": "V90",
+        "null_count": 89164,
+        "null_percentage": 15.0987
+      },
+      {
+        "column": "V91",
+        "null_count": 89164,
+        "null_percentage": 15.0987
+      },
+      {
+        "column": "V92",
+        "null_count": 89164,
+        "null_percentage": 15.0987
+      },
+      {
+        "column": "V93",
+        "null_count": 89164,
+        "null_percentage": 15.0987
+      },
+      {
+        "column": "V94",
+        "null_count": 89164,
+        "null_percentage": 15.0987
+      },
+      {
+        "column": "D15",
+        "null_count": 89113,
+        "null_percentage": 15.0901
+      },
+      {
+        "column": "V53",
+        "null_count": 77096,
+        "null_percentage": 13.0552
+      },
+      {
+        "column": "V54",
+        "null_count": 77096,
+        "null_percentage": 13.0552
+      },
+      {
+        "column": "V55",
+        "null_count": 77096,
+        "null_percentage": 13.0552
+      },
+      {
+        "column": "V56",
+        "null_count": 77096,
+        "null_percentage": 13.0552
+      },
+      {
+        "column": "V57",
+        "null_count": 77096,
+        "null_percentage": 13.0552
+      },
+      {
+        "column": "V58",
+        "null_count": 77096,
+        "null_percentage": 13.0552
+      },
+      {
+        "column": "V59",
+        "null_count": 77096,
+        "null_percentage": 13.0552
+      },
+      {
+        "column": "V60",
+        "null_count": 77096,
+        "null_percentage": 13.0552
+      },
+      {
+        "column": "V61",
+        "null_count": 77096,
+        "null_percentage": 13.0552
+      },
+      {
+        "column": "V62",
+        "null_count": 77096,
+        "null_percentage": 13.0552
+      },
+      {
+        "column": "V63",
+        "null_count": 77096,
+        "null_percentage": 13.0552
+      },
+      {
+        "column": "V64",
+        "null_count": 77096,
+        "null_percentage": 13.0552
+      },
+      {
+        "column": "V65",
+        "null_count": 77096,
+        "null_percentage": 13.0552
+      },
+      {
+        "column": "V66",
+        "null_count": 77096,
+        "null_percentage": 13.0552
+      },
+      {
+        "column": "V67",
+        "null_count": 77096,
+        "null_percentage": 13.0552
+      },
+      {
+        "column": "V68",
+        "null_count": 77096,
+        "null_percentage": 13.0552
+      },
+      {
+        "column": "V69",
+        "null_count": 77096,
+        "null_percentage": 13.0552
+      },
+      {
+        "column": "V70",
+        "null_count": 77096,
+        "null_percentage": 13.0552
+      },
+      {
+        "column": "V71",
+        "null_count": 77096,
+        "null_percentage": 13.0552
+      },
+      {
+        "column": "V72",
+        "null_count": 77096,
+        "null_percentage": 13.0552
+      },
+      {
+        "column": "V73",
+        "null_count": 77096,
+        "null_percentage": 13.0552
+      },
+      {
+        "column": "V74",
+        "null_count": 77096,
+        "null_percentage": 13.0552
+      },
+      {
+        "column": "V12",
+        "null_count": 76073,
+        "null_percentage": 12.8819
+      },
+      {
+        "column": "V13",
+        "null_count": 76073,
+        "null_percentage": 12.8819
+      },
+      {
+        "column": "V14",
+        "null_count": 76073,
+        "null_percentage": 12.8819
+      },
+      {
+        "column": "V15",
+        "null_count": 76073,
+        "null_percentage": 12.8819
+      },
+      {
+        "column": "V16",
+        "null_count": 76073,
+        "null_percentage": 12.8819
+      },
+      {
+        "column": "V17",
+        "null_count": 76073,
+        "null_percentage": 12.8819
+      },
+      {
+        "column": "V18",
+        "null_count": 76073,
+        "null_percentage": 12.8819
+      },
+      {
+        "column": "V19",
+        "null_count": 76073,
+        "null_percentage": 12.8819
+      },
+      {
+        "column": "V20",
+        "null_count": 76073,
+        "null_percentage": 12.8819
+      },
+      {
+        "column": "V21",
+        "null_count": 76073,
+        "null_percentage": 12.8819
+      },
+      {
+        "column": "V22",
+        "null_count": 76073,
+        "null_percentage": 12.8819
+      },
+      {
+        "column": "V23",
+        "null_count": 76073,
+        "null_percentage": 12.8819
+      },
+      {
+        "column": "V24",
+        "null_count": 76073,
+        "null_percentage": 12.8819
+      },
+      {
+        "column": "V25",
+        "null_count": 76073,
+        "null_percentage": 12.8819
+      },
+      {
+        "column": "V26",
+        "null_count": 76073,
+        "null_percentage": 12.8819
+      },
+      {
+        "column": "V27",
+        "null_count": 76073,
+        "null_percentage": 12.8819
+      },
+      {
+        "column": "V28",
+        "null_count": 76073,
+        "null_percentage": 12.8819
+      },
+      {
+        "column": "V29",
+        "null_count": 76073,
+        "null_percentage": 12.8819
+      },
+      {
+        "column": "V30",
+        "null_count": 76073,
+        "null_percentage": 12.8819
+      },
+      {
+        "column": "V31",
+        "null_count": 76073,
+        "null_percentage": 12.8819
+      },
+      {
+        "column": "V32",
+        "null_count": 76073,
+        "null_percentage": 12.8819
+      },
+      {
+        "column": "V33",
+        "null_count": 76073,
+        "null_percentage": 12.8819
+      },
+      {
+        "column": "V34",
+        "null_count": 76073,
+        "null_percentage": 12.8819
+      },
+      {
+        "column": "D10",
+        "null_count": 76022,
+        "null_percentage": 12.8733
+      },
+      {
+        "column": "addr1",
+        "null_count": 65706,
+        "null_percentage": 11.1264
+      },
+      {
+        "column": "addr2",
+        "null_count": 65706,
+        "null_percentage": 11.1264
+      },
+      {
+        "column": "card2",
+        "null_count": 8933,
+        "null_percentage": 1.5127
+      },
+      {
+        "column": "card5",
+        "null_count": 4259,
+        "null_percentage": 0.7212
+      },
+      {
+        "column": "card4",
+        "null_count": 1577,
+        "null_percentage": 0.267
+      },
+      {
+        "column": "card6",
+        "null_count": 1571,
+        "null_percentage": 0.266
+      },
+      {
+        "column": "card3",
+        "null_count": 1565,
+        "null_percentage": 0.265
+      },
+      {
+        "column": "D1",
+        "null_count": 1269,
+        "null_percentage": 0.2149
+      },
+      {
+        "column": "V281",
+        "null_count": 1269,
+        "null_percentage": 0.2149
+      },
+      {
+        "column": "V282",
+        "null_count": 1269,
+        "null_percentage": 0.2149
+      },
+      {
+        "column": "V283",
+        "null_count": 1269,
+        "null_percentage": 0.2149
+      },
+      {
+        "column": "V288",
+        "null_count": 1269,
+        "null_percentage": 0.2149
+      },
+      {
+        "column": "V289",
+        "null_count": 1269,
+        "null_percentage": 0.2149
+      },
+      {
+        "column": "V296",
+        "null_count": 1269,
+        "null_percentage": 0.2149
+      },
+      {
+        "column": "V300",
+        "null_count": 1269,
+        "null_percentage": 0.2149
+      },
+      {
+        "column": "V301",
+        "null_count": 1269,
+        "null_percentage": 0.2149
+      },
+      {
+        "column": "V313",
+        "null_count": 1269,
+        "null_percentage": 0.2149
+      },
+      {
+        "column": "V314",
+        "null_count": 1269,
+        "null_percentage": 0.2149
+      },
+      {
+        "column": "V315",
+        "null_count": 1269,
+        "null_percentage": 0.2149
+      },
+      {
+        "column": "V95",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V96",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V97",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V98",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V99",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V100",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V101",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V102",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V103",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V104",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V105",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V106",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V107",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V108",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V109",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V110",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V111",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V112",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V113",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V114",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V115",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V116",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V117",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V118",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V119",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V120",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V121",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V122",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V123",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V124",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V125",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V126",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V127",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V128",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V129",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V130",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V131",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V132",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V133",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V134",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V135",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V136",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V137",
+        "null_count": 314,
+        "null_percentage": 0.0532
+      },
+      {
+        "column": "V279",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V280",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V284",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V285",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V286",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V287",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V290",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V291",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V292",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V293",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V294",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V295",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V297",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V298",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V299",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V302",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V303",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V304",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V305",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V306",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V307",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V308",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V309",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V310",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V311",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V312",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V316",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V317",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V318",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V319",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V320",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "V321",
+        "null_count": 12,
+        "null_percentage": 0.002
+      },
+      {
+        "column": "TransactionID",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "isFraud",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "TransactionDT",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "TransactionAmt",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "ProductCD",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "card1",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "C1",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "C2",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "C3",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "C4",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "C5",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "C6",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "C7",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "C8",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "C9",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "C10",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "C11",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "C12",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "C13",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "C14",
+        "null_count": 0,
+        "null_percentage": 0.0
+      }
+    ]
+  },
+  "train_identity": {
+    "columns": 41,
+    "column_names": [
+      "TransactionID",
+      "id_01",
+      "id_02",
+      "id_03",
+      "id_04",
+      "id_05",
+      "id_06",
+      "id_07",
+      "id_08",
+      "id_09",
+      "id_10",
+      "id_11",
+      "id_12",
+      "id_13",
+      "id_14",
+      "id_15",
+      "id_16",
+      "id_17",
+      "id_18",
+      "id_19",
+      "id_20",
+      "id_21",
+      "id_22",
+      "id_23",
+      "id_24",
+      "id_25",
+      "id_26",
+      "id_27",
+      "id_28",
+      "id_29",
+      "id_30",
+      "id_31",
+      "id_32",
+      "id_33",
+      "id_34",
+      "id_35",
+      "id_36",
+      "id_37",
+      "id_38",
+      "DeviceType",
+      "DeviceInfo"
+    ],
+    "missingness": [
+      {
+        "column": "id_24",
+        "null_count": 139486,
+        "null_percentage": 96.7088
+      },
+      {
+        "column": "id_25",
+        "null_count": 139101,
+        "null_percentage": 96.4419
+      },
+      {
+        "column": "id_07",
+        "null_count": 139078,
+        "null_percentage": 96.4259
+      },
+      {
+        "column": "id_08",
+        "null_count": 139078,
+        "null_percentage": 96.4259
+      },
+      {
+        "column": "id_21",
+        "null_count": 139074,
+        "null_percentage": 96.4231
+      },
+      {
+        "column": "id_26",
+        "null_count": 139070,
+        "null_percentage": 96.4204
+      },
+      {
+        "column": "id_22",
+        "null_count": 139064,
+        "null_percentage": 96.4162
+      },
+      {
+        "column": "id_23",
+        "null_count": 139064,
+        "null_percentage": 96.4162
+      },
+      {
+        "column": "id_27",
+        "null_count": 139064,
+        "null_percentage": 96.4162
+      },
+      {
+        "column": "id_18",
+        "null_count": 99120,
+        "null_percentage": 68.7221
+      },
+      {
+        "column": "id_03",
+        "null_count": 77909,
+        "null_percentage": 54.0161
+      },
+      {
+        "column": "id_04",
+        "null_count": 77909,
+        "null_percentage": 54.0161
+      },
+      {
+        "column": "id_33",
+        "null_count": 70944,
+        "null_percentage": 49.1871
+      },
+      {
+        "column": "id_09",
+        "null_count": 69307,
+        "null_percentage": 48.0521
+      },
+      {
+        "column": "id_10",
+        "null_count": 69307,
+        "null_percentage": 48.0521
+      },
+      {
+        "column": "id_30",
+        "null_count": 66668,
+        "null_percentage": 46.2224
+      },
+      {
+        "column": "id_32",
+        "null_count": 66647,
+        "null_percentage": 46.2079
+      },
+      {
+        "column": "id_34",
+        "null_count": 66428,
+        "null_percentage": 46.056
+      },
+      {
+        "column": "id_14",
+        "null_count": 64189,
+        "null_percentage": 44.5037
+      },
+      {
+        "column": "DeviceInfo",
+        "null_count": 25567,
+        "null_percentage": 17.7262
+      },
+      {
+        "column": "id_13",
+        "null_count": 16913,
+        "null_percentage": 11.7262
+      },
+      {
+        "column": "id_16",
+        "null_count": 14893,
+        "null_percentage": 10.3257
+      },
+      {
+        "column": "id_05",
+        "null_count": 7368,
+        "null_percentage": 5.1084
+      },
+      {
+        "column": "id_06",
+        "null_count": 7368,
+        "null_percentage": 5.1084
+      },
+      {
+        "column": "id_20",
+        "null_count": 4972,
+        "null_percentage": 3.4472
+      },
+      {
+        "column": "id_19",
+        "null_count": 4915,
+        "null_percentage": 3.4077
+      },
+      {
+        "column": "id_17",
+        "null_count": 4864,
+        "null_percentage": 3.3723
+      },
+      {
+        "column": "id_31",
+        "null_count": 3951,
+        "null_percentage": 2.7393
+      },
+      {
+        "column": "DeviceType",
+        "null_count": 3423,
+        "null_percentage": 2.3732
+      },
+      {
+        "column": "id_02",
+        "null_count": 3361,
+        "null_percentage": 2.3303
+      },
+      {
+        "column": "id_11",
+        "null_count": 3255,
+        "null_percentage": 2.2568
+      },
+      {
+        "column": "id_28",
+        "null_count": 3255,
+        "null_percentage": 2.2568
+      },
+      {
+        "column": "id_29",
+        "null_count": 3255,
+        "null_percentage": 2.2568
+      },
+      {
+        "column": "id_15",
+        "null_count": 3248,
+        "null_percentage": 2.2519
+      },
+      {
+        "column": "id_35",
+        "null_count": 3248,
+        "null_percentage": 2.2519
+      },
+      {
+        "column": "id_36",
+        "null_count": 3248,
+        "null_percentage": 2.2519
+      },
+      {
+        "column": "id_37",
+        "null_count": 3248,
+        "null_percentage": 2.2519
+      },
+      {
+        "column": "id_38",
+        "null_count": 3248,
+        "null_percentage": 2.2519
+      },
+      {
+        "column": "TransactionID",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "id_01",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "id_12",
+        "null_count": 0,
+        "null_percentage": 0.0
+      }
+    ]
+  },
+  "test_transaction": {
+    "columns": 393,
+    "column_names": [
+      "TransactionID",
+      "TransactionDT",
+      "TransactionAmt",
+      "ProductCD",
+      "card1",
+      "card2",
+      "card3",
+      "card4",
+      "card5",
+      "card6",
+      "addr1",
+      "addr2",
+      "dist1",
+      "dist2",
+      "P_emaildomain",
+      "R_emaildomain",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "D8",
+      "D9",
+      "D10",
+      "D11",
+      "D12",
+      "D13",
+      "D14",
+      "D15",
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M7",
+      "M8",
+      "M9",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24",
+      "V25",
+      "V26",
+      "V27",
+      "V28",
+      "V29",
+      "V30",
+      "V31",
+      "V32",
+      "V33",
+      "V34",
+      "V35",
+      "V36",
+      "V37",
+      "V38",
+      "V39",
+      "V40",
+      "V41",
+      "V42",
+      "V43",
+      "V44",
+      "V45",
+      "V46",
+      "V47",
+      "V48",
+      "V49",
+      "V50",
+      "V51",
+      "V52",
+      "V53",
+      "V54",
+      "V55",
+      "V56",
+      "V57",
+      "V58",
+      "V59",
+      "V60",
+      "V61",
+      "V62",
+      "V63",
+      "V64",
+      "V65",
+      "V66",
+      "V67",
+      "V68",
+      "V69",
+      "V70",
+      "V71",
+      "V72",
+      "V73",
+      "V74",
+      "V75",
+      "V76",
+      "V77",
+      "V78",
+      "V79",
+      "V80",
+      "V81",
+      "V82",
+      "V83",
+      "V84",
+      "V85",
+      "V86",
+      "V87",
+      "V88",
+      "V89",
+      "V90",
+      "V91",
+      "V92",
+      "V93",
+      "V94",
+      "V95",
+      "V96",
+      "V97",
+      "V98",
+      "V99",
+      "V100",
+      "V101",
+      "V102",
+      "V103",
+      "V104",
+      "V105",
+      "V106",
+      "V107",
+      "V108",
+      "V109",
+      "V110",
+      "V111",
+      "V112",
+      "V113",
+      "V114",
+      "V115",
+      "V116",
+      "V117",
+      "V118",
+      "V119",
+      "V120",
+      "V121",
+      "V122",
+      "V123",
+      "V124",
+      "V125",
+      "V126",
+      "V127",
+      "V128",
+      "V129",
+      "V130",
+      "V131",
+      "V132",
+      "V133",
+      "V134",
+      "V135",
+      "V136",
+      "V137",
+      "V138",
+      "V139",
+      "V140",
+      "V141",
+      "V142",
+      "V143",
+      "V144",
+      "V145",
+      "V146",
+      "V147",
+      "V148",
+      "V149",
+      "V150",
+      "V151",
+      "V152",
+      "V153",
+      "V154",
+      "V155",
+      "V156",
+      "V157",
+      "V158",
+      "V159",
+      "V160",
+      "V161",
+      "V162",
+      "V163",
+      "V164",
+      "V165",
+      "V166",
+      "V167",
+      "V168",
+      "V169",
+      "V170",
+      "V171",
+      "V172",
+      "V173",
+      "V174",
+      "V175",
+      "V176",
+      "V177",
+      "V178",
+      "V179",
+      "V180",
+      "V181",
+      "V182",
+      "V183",
+      "V184",
+      "V185",
+      "V186",
+      "V187",
+      "V188",
+      "V189",
+      "V190",
+      "V191",
+      "V192",
+      "V193",
+      "V194",
+      "V195",
+      "V196",
+      "V197",
+      "V198",
+      "V199",
+      "V200",
+      "V201",
+      "V202",
+      "V203",
+      "V204",
+      "V205",
+      "V206",
+      "V207",
+      "V208",
+      "V209",
+      "V210",
+      "V211",
+      "V212",
+      "V213",
+      "V214",
+      "V215",
+      "V216",
+      "V217",
+      "V218",
+      "V219",
+      "V220",
+      "V221",
+      "V222",
+      "V223",
+      "V224",
+      "V225",
+      "V226",
+      "V227",
+      "V228",
+      "V229",
+      "V230",
+      "V231",
+      "V232",
+      "V233",
+      "V234",
+      "V235",
+      "V236",
+      "V237",
+      "V238",
+      "V239",
+      "V240",
+      "V241",
+      "V242",
+      "V243",
+      "V244",
+      "V245",
+      "V246",
+      "V247",
+      "V248",
+      "V249",
+      "V250",
+      "V251",
+      "V252",
+      "V253",
+      "V254",
+      "V255",
+      "V256",
+      "V257",
+      "V258",
+      "V259",
+      "V260",
+      "V261",
+      "V262",
+      "V263",
+      "V264",
+      "V265",
+      "V266",
+      "V267",
+      "V268",
+      "V269",
+      "V270",
+      "V271",
+      "V272",
+      "V273",
+      "V274",
+      "V275",
+      "V276",
+      "V277",
+      "V278",
+      "V279",
+      "V280",
+      "V281",
+      "V282",
+      "V283",
+      "V284",
+      "V285",
+      "V286",
+      "V287",
+      "V288",
+      "V289",
+      "V290",
+      "V291",
+      "V292",
+      "V293",
+      "V294",
+      "V295",
+      "V296",
+      "V297",
+      "V298",
+      "V299",
+      "V300",
+      "V301",
+      "V302",
+      "V303",
+      "V304",
+      "V305",
+      "V306",
+      "V307",
+      "V308",
+      "V309",
+      "V310",
+      "V311",
+      "V312",
+      "V313",
+      "V314",
+      "V315",
+      "V316",
+      "V317",
+      "V318",
+      "V319",
+      "V320",
+      "V321",
+      "V322",
+      "V323",
+      "V324",
+      "V325",
+      "V326",
+      "V327",
+      "V328",
+      "V329",
+      "V330",
+      "V331",
+      "V332",
+      "V333",
+      "V334",
+      "V335",
+      "V336",
+      "V337",
+      "V338",
+      "V339"
+    ],
+    "rows": 506691,
+    "unique_transaction_ids": 506691,
+    "duplicate_transaction_ids": 0,
+    "min_transaction_dt": 18403224,
+    "max_transaction_dt": 34214345,
+    "transaction_dt_quartiles": [
+      22771540.5,
+      27204658.0,
+      31348560.5
+    ],
+    "missingness": [
+      {
+        "column": "dist2",
+        "null_count": 470255,
+        "null_percentage": 92.809
+      },
+      {
+        "column": "D7",
+        "null_count": 446558,
+        "null_percentage": 88.1322
+      },
+      {
+        "column": "D12",
+        "null_count": 437437,
+        "null_percentage": 86.3321
+      },
+      {
+        "column": "D8",
+        "null_count": 432353,
+        "null_percentage": 85.3287
+      },
+      {
+        "column": "D9",
+        "null_count": 432353,
+        "null_percentage": 85.3287
+      },
+      {
+        "column": "V138",
+        "null_count": 430906,
+        "null_percentage": 85.0432
+      },
+      {
+        "column": "V139",
+        "null_count": 430906,
+        "null_percentage": 85.0432
+      },
+      {
+        "column": "V140",
+        "null_count": 430906,
+        "null_percentage": 85.0432
+      },
+      {
+        "column": "V141",
+        "null_count": 430906,
+        "null_percentage": 85.0432
+      },
+      {
+        "column": "V142",
+        "null_count": 430906,
+        "null_percentage": 85.0432
+      },
+      {
+        "column": "V146",
+        "null_count": 430906,
+        "null_percentage": 85.0432
+      },
+      {
+        "column": "V147",
+        "null_count": 430906,
+        "null_percentage": 85.0432
+      },
+      {
+        "column": "V148",
+        "null_count": 430906,
+        "null_percentage": 85.0432
+      },
+      {
+        "column": "V149",
+        "null_count": 430906,
+        "null_percentage": 85.0432
+      },
+      {
+        "column": "V153",
+        "null_count": 430906,
+        "null_percentage": 85.0432
+      },
+      {
+        "column": "V154",
+        "null_count": 430906,
+        "null_percentage": 85.0432
+      },
+      {
+        "column": "V155",
+        "null_count": 430906,
+        "null_percentage": 85.0432
+      },
+      {
+        "column": "V156",
+        "null_count": 430906,
+        "null_percentage": 85.0432
+      },
+      {
+        "column": "V157",
+        "null_count": 430906,
+        "null_percentage": 85.0432
+      },
+      {
+        "column": "V158",
+        "null_count": 430906,
+        "null_percentage": 85.0432
+      },
+      {
+        "column": "V161",
+        "null_count": 430906,
+        "null_percentage": 85.0432
+      },
+      {
+        "column": "V162",
+        "null_count": 430906,
+        "null_percentage": 85.0432
+      },
+      {
+        "column": "V163",
+        "null_count": 430906,
+        "null_percentage": 85.0432
+      },
+      {
+        "column": "V143",
+        "null_count": 430636,
+        "null_percentage": 84.9899
+      },
+      {
+        "column": "V144",
+        "null_count": 430636,
+        "null_percentage": 84.9899
+      },
+      {
+        "column": "V145",
+        "null_count": 430636,
+        "null_percentage": 84.9899
+      },
+      {
+        "column": "V150",
+        "null_count": 430636,
+        "null_percentage": 84.9899
+      },
+      {
+        "column": "V151",
+        "null_count": 430636,
+        "null_percentage": 84.9899
+      },
+      {
+        "column": "V152",
+        "null_count": 430636,
+        "null_percentage": 84.9899
+      },
+      {
+        "column": "V159",
+        "null_count": 430636,
+        "null_percentage": 84.9899
+      },
+      {
+        "column": "V160",
+        "null_count": 430636,
+        "null_percentage": 84.9899
+      },
+      {
+        "column": "V164",
+        "null_count": 430636,
+        "null_percentage": 84.9899
+      },
+      {
+        "column": "V165",
+        "null_count": 430636,
+        "null_percentage": 84.9899
+      },
+      {
+        "column": "V166",
+        "null_count": 430636,
+        "null_percentage": 84.9899
+      },
+      {
+        "column": "V322",
+        "null_count": 430260,
+        "null_percentage": 84.9157
+      },
+      {
+        "column": "V323",
+        "null_count": 430260,
+        "null_percentage": 84.9157
+      },
+      {
+        "column": "V324",
+        "null_count": 430260,
+        "null_percentage": 84.9157
+      },
+      {
+        "column": "V325",
+        "null_count": 430260,
+        "null_percentage": 84.9157
+      },
+      {
+        "column": "V326",
+        "null_count": 430260,
+        "null_percentage": 84.9157
+      },
+      {
+        "column": "V327",
+        "null_count": 430260,
+        "null_percentage": 84.9157
+      },
+      {
+        "column": "V328",
+        "null_count": 430260,
+        "null_percentage": 84.9157
+      },
+      {
+        "column": "V329",
+        "null_count": 430260,
+        "null_percentage": 84.9157
+      },
+      {
+        "column": "V330",
+        "null_count": 430260,
+        "null_percentage": 84.9157
+      },
+      {
+        "column": "V331",
+        "null_count": 430260,
+        "null_percentage": 84.9157
+      },
+      {
+        "column": "V332",
+        "null_count": 430260,
+        "null_percentage": 84.9157
+      },
+      {
+        "column": "V333",
+        "null_count": 430260,
+        "null_percentage": 84.9157
+      },
+      {
+        "column": "V334",
+        "null_count": 430260,
+        "null_percentage": 84.9157
+      },
+      {
+        "column": "V335",
+        "null_count": 430260,
+        "null_percentage": 84.9157
+      },
+      {
+        "column": "V336",
+        "null_count": 430260,
+        "null_percentage": 84.9157
+      },
+      {
+        "column": "V337",
+        "null_count": 430260,
+        "null_percentage": 84.9157
+      },
+      {
+        "column": "V338",
+        "null_count": 430260,
+        "null_percentage": 84.9157
+      },
+      {
+        "column": "V339",
+        "null_count": 430260,
+        "null_percentage": 84.9157
+      },
+      {
+        "column": "D14",
+        "null_count": 391497,
+        "null_percentage": 77.2654
+      },
+      {
+        "column": "D13",
+        "null_count": 383307,
+        "null_percentage": 75.6491
+      },
+      {
+        "column": "D6",
+        "null_count": 381908,
+        "null_percentage": 75.373
+      },
+      {
+        "column": "V217",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V218",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V219",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V223",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V224",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V225",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V226",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V228",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V229",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V230",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V231",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V232",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V233",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V235",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V236",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V237",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V240",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V241",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V242",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V243",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V244",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V246",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V247",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V248",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V249",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V252",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V253",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V254",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V257",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V258",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V260",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V261",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V262",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V263",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V264",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V265",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V266",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V267",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V268",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V269",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V273",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V274",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V275",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V276",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V277",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "V278",
+        "null_count": 379963,
+        "null_percentage": 74.9891
+      },
+      {
+        "column": "R_emaildomain",
+        "null_count": 370821,
+        "null_percentage": 73.1848
+      },
+      {
+        "column": "V169",
+        "null_count": 370316,
+        "null_percentage": 73.0852
+      },
+      {
+        "column": "V170",
+        "null_count": 370316,
+        "null_percentage": 73.0852
+      },
+      {
+        "column": "V171",
+        "null_count": 370316,
+        "null_percentage": 73.0852
+      },
+      {
+        "column": "V174",
+        "null_count": 370316,
+        "null_percentage": 73.0852
+      },
+      {
+        "column": "V175",
+        "null_count": 370316,
+        "null_percentage": 73.0852
+      },
+      {
+        "column": "V180",
+        "null_count": 370316,
+        "null_percentage": 73.0852
+      },
+      {
+        "column": "V184",
+        "null_count": 370316,
+        "null_percentage": 73.0852
+      },
+      {
+        "column": "V185",
+        "null_count": 370316,
+        "null_percentage": 73.0852
+      },
+      {
+        "column": "V188",
+        "null_count": 370316,
+        "null_percentage": 73.0852
+      },
+      {
+        "column": "V189",
+        "null_count": 370316,
+        "null_percentage": 73.0852
+      },
+      {
+        "column": "V194",
+        "null_count": 370316,
+        "null_percentage": 73.0852
+      },
+      {
+        "column": "V195",
+        "null_count": 370316,
+        "null_percentage": 73.0852
+      },
+      {
+        "column": "V197",
+        "null_count": 370316,
+        "null_percentage": 73.0852
+      },
+      {
+        "column": "V198",
+        "null_count": 370316,
+        "null_percentage": 73.0852
+      },
+      {
+        "column": "V200",
+        "null_count": 370316,
+        "null_percentage": 73.0852
+      },
+      {
+        "column": "V201",
+        "null_count": 370316,
+        "null_percentage": 73.0852
+      },
+      {
+        "column": "V208",
+        "null_count": 370316,
+        "null_percentage": 73.0852
+      },
+      {
+        "column": "V209",
+        "null_count": 370316,
+        "null_percentage": 73.0852
+      },
+      {
+        "column": "V210",
+        "null_count": 370316,
+        "null_percentage": 73.0852
+      },
+      {
+        "column": "V167",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V168",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V172",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V173",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V176",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V177",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V178",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V179",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V181",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V182",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V183",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V186",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V187",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V190",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V191",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V192",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V193",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V196",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V199",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V202",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V203",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V204",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V205",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V206",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V207",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V211",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V212",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V213",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V214",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V215",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V216",
+        "null_count": 369957,
+        "null_percentage": 73.0143
+      },
+      {
+        "column": "V220",
+        "null_count": 369375,
+        "null_percentage": 72.8995
+      },
+      {
+        "column": "V221",
+        "null_count": 369375,
+        "null_percentage": 72.8995
+      },
+      {
+        "column": "V222",
+        "null_count": 369375,
+        "null_percentage": 72.8995
+      },
+      {
+        "column": "V227",
+        "null_count": 369375,
+        "null_percentage": 72.8995
+      },
+      {
+        "column": "V234",
+        "null_count": 369375,
+        "null_percentage": 72.8995
+      },
+      {
+        "column": "V238",
+        "null_count": 369375,
+        "null_percentage": 72.8995
+      },
+      {
+        "column": "V239",
+        "null_count": 369375,
+        "null_percentage": 72.8995
+      },
+      {
+        "column": "V245",
+        "null_count": 369375,
+        "null_percentage": 72.8995
+      },
+      {
+        "column": "V250",
+        "null_count": 369375,
+        "null_percentage": 72.8995
+      },
+      {
+        "column": "V251",
+        "null_count": 369375,
+        "null_percentage": 72.8995
+      },
+      {
+        "column": "V255",
+        "null_count": 369375,
+        "null_percentage": 72.8995
+      },
+      {
+        "column": "V256",
+        "null_count": 369375,
+        "null_percentage": 72.8995
+      },
+      {
+        "column": "V259",
+        "null_count": 369375,
+        "null_percentage": 72.8995
+      },
+      {
+        "column": "V270",
+        "null_count": 369375,
+        "null_percentage": 72.8995
+      },
+      {
+        "column": "V271",
+        "null_count": 369375,
+        "null_percentage": 72.8995
+      },
+      {
+        "column": "V272",
+        "null_count": 369375,
+        "null_percentage": 72.8995
+      },
+      {
+        "column": "M5",
+        "null_count": 309632,
+        "null_percentage": 61.1086
+      },
+      {
+        "column": "dist1",
+        "null_count": 291217,
+        "null_percentage": 57.4743
+      },
+      {
+        "column": "M4",
+        "null_count": 237745,
+        "null_percentage": 46.9211
+      },
+      {
+        "column": "M7",
+        "null_count": 235018,
+        "null_percentage": 46.3829
+      },
+      {
+        "column": "M8",
+        "null_count": 235004,
+        "null_percentage": 46.3801
+      },
+      {
+        "column": "M9",
+        "null_count": 235004,
+        "null_percentage": 46.3801
+      },
+      {
+        "column": "D2",
+        "null_count": 234769,
+        "null_percentage": 46.3338
+      },
+      {
+        "column": "D5",
+        "null_count": 224375,
+        "null_percentage": 44.2824
+      },
+      {
+        "column": "D3",
+        "null_count": 203142,
+        "null_percentage": 40.0919
+      },
+      {
+        "column": "M1",
+        "null_count": 176639,
+        "null_percentage": 34.8613
+      },
+      {
+        "column": "M2",
+        "null_count": 176639,
+        "null_percentage": 34.8613
+      },
+      {
+        "column": "M3",
+        "null_count": 176639,
+        "null_percentage": 34.8613
+      },
+      {
+        "column": "D11",
+        "null_count": 176518,
+        "null_percentage": 34.8374
+      },
+      {
+        "column": "V1",
+        "null_count": 176518,
+        "null_percentage": 34.8374
+      },
+      {
+        "column": "V2",
+        "null_count": 176518,
+        "null_percentage": 34.8374
+      },
+      {
+        "column": "V3",
+        "null_count": 176518,
+        "null_percentage": 34.8374
+      },
+      {
+        "column": "V4",
+        "null_count": 176518,
+        "null_percentage": 34.8374
+      },
+      {
+        "column": "V5",
+        "null_count": 176518,
+        "null_percentage": 34.8374
+      },
+      {
+        "column": "V6",
+        "null_count": 176518,
+        "null_percentage": 34.8374
+      },
+      {
+        "column": "V7",
+        "null_count": 176518,
+        "null_percentage": 34.8374
+      },
+      {
+        "column": "V8",
+        "null_count": 176518,
+        "null_percentage": 34.8374
+      },
+      {
+        "column": "V9",
+        "null_count": 176518,
+        "null_percentage": 34.8374
+      },
+      {
+        "column": "V10",
+        "null_count": 176518,
+        "null_percentage": 34.8374
+      },
+      {
+        "column": "V11",
+        "null_count": 176518,
+        "null_percentage": 34.8374
+      },
+      {
+        "column": "M6",
+        "null_count": 158939,
+        "null_percentage": 31.368
+      },
+      {
+        "column": "V35",
+        "null_count": 76854,
+        "null_percentage": 15.1678
+      },
+      {
+        "column": "V36",
+        "null_count": 76854,
+        "null_percentage": 15.1678
+      },
+      {
+        "column": "V37",
+        "null_count": 76854,
+        "null_percentage": 15.1678
+      },
+      {
+        "column": "V38",
+        "null_count": 76854,
+        "null_percentage": 15.1678
+      },
+      {
+        "column": "V39",
+        "null_count": 76854,
+        "null_percentage": 15.1678
+      },
+      {
+        "column": "V40",
+        "null_count": 76854,
+        "null_percentage": 15.1678
+      },
+      {
+        "column": "V41",
+        "null_count": 76854,
+        "null_percentage": 15.1678
+      },
+      {
+        "column": "V42",
+        "null_count": 76854,
+        "null_percentage": 15.1678
+      },
+      {
+        "column": "V43",
+        "null_count": 76854,
+        "null_percentage": 15.1678
+      },
+      {
+        "column": "V44",
+        "null_count": 76854,
+        "null_percentage": 15.1678
+      },
+      {
+        "column": "V45",
+        "null_count": 76854,
+        "null_percentage": 15.1678
+      },
+      {
+        "column": "V46",
+        "null_count": 76854,
+        "null_percentage": 15.1678
+      },
+      {
+        "column": "V47",
+        "null_count": 76854,
+        "null_percentage": 15.1678
+      },
+      {
+        "column": "V48",
+        "null_count": 76854,
+        "null_percentage": 15.1678
+      },
+      {
+        "column": "V49",
+        "null_count": 76854,
+        "null_percentage": 15.1678
+      },
+      {
+        "column": "V50",
+        "null_count": 76854,
+        "null_percentage": 15.1678
+      },
+      {
+        "column": "V51",
+        "null_count": 76854,
+        "null_percentage": 15.1678
+      },
+      {
+        "column": "V52",
+        "null_count": 76854,
+        "null_percentage": 15.1678
+      },
+      {
+        "column": "D4",
+        "null_count": 76851,
+        "null_percentage": 15.1672
+      },
+      {
+        "column": "P_emaildomain",
+        "null_count": 69192,
+        "null_percentage": 13.6557
+      },
+      {
+        "column": "addr1",
+        "null_count": 65609,
+        "null_percentage": 12.9485
+      },
+      {
+        "column": "addr2",
+        "null_count": 65609,
+        "null_percentage": 12.9485
+      },
+      {
+        "column": "V53",
+        "null_count": 12899,
+        "null_percentage": 2.5457
+      },
+      {
+        "column": "V54",
+        "null_count": 12899,
+        "null_percentage": 2.5457
+      },
+      {
+        "column": "V55",
+        "null_count": 12899,
+        "null_percentage": 2.5457
+      },
+      {
+        "column": "V56",
+        "null_count": 12899,
+        "null_percentage": 2.5457
+      },
+      {
+        "column": "V57",
+        "null_count": 12899,
+        "null_percentage": 2.5457
+      },
+      {
+        "column": "V58",
+        "null_count": 12899,
+        "null_percentage": 2.5457
+      },
+      {
+        "column": "V59",
+        "null_count": 12899,
+        "null_percentage": 2.5457
+      },
+      {
+        "column": "V60",
+        "null_count": 12899,
+        "null_percentage": 2.5457
+      },
+      {
+        "column": "V61",
+        "null_count": 12899,
+        "null_percentage": 2.5457
+      },
+      {
+        "column": "V62",
+        "null_count": 12899,
+        "null_percentage": 2.5457
+      },
+      {
+        "column": "V63",
+        "null_count": 12899,
+        "null_percentage": 2.5457
+      },
+      {
+        "column": "V64",
+        "null_count": 12899,
+        "null_percentage": 2.5457
+      },
+      {
+        "column": "V65",
+        "null_count": 12899,
+        "null_percentage": 2.5457
+      },
+      {
+        "column": "V66",
+        "null_count": 12899,
+        "null_percentage": 2.5457
+      },
+      {
+        "column": "V67",
+        "null_count": 12899,
+        "null_percentage": 2.5457
+      },
+      {
+        "column": "V68",
+        "null_count": 12899,
+        "null_percentage": 2.5457
+      },
+      {
+        "column": "V69",
+        "null_count": 12899,
+        "null_percentage": 2.5457
+      },
+      {
+        "column": "V70",
+        "null_count": 12899,
+        "null_percentage": 2.5457
+      },
+      {
+        "column": "V71",
+        "null_count": 12899,
+        "null_percentage": 2.5457
+      },
+      {
+        "column": "V72",
+        "null_count": 12899,
+        "null_percentage": 2.5457
+      },
+      {
+        "column": "V73",
+        "null_count": 12899,
+        "null_percentage": 2.5457
+      },
+      {
+        "column": "V74",
+        "null_count": 12899,
+        "null_percentage": 2.5457
+      },
+      {
+        "column": "V12",
+        "null_count": 12589,
+        "null_percentage": 2.4846
+      },
+      {
+        "column": "V13",
+        "null_count": 12589,
+        "null_percentage": 2.4846
+      },
+      {
+        "column": "V14",
+        "null_count": 12589,
+        "null_percentage": 2.4846
+      },
+      {
+        "column": "V15",
+        "null_count": 12589,
+        "null_percentage": 2.4846
+      },
+      {
+        "column": "V16",
+        "null_count": 12589,
+        "null_percentage": 2.4846
+      },
+      {
+        "column": "V17",
+        "null_count": 12589,
+        "null_percentage": 2.4846
+      },
+      {
+        "column": "V18",
+        "null_count": 12589,
+        "null_percentage": 2.4846
+      },
+      {
+        "column": "V19",
+        "null_count": 12589,
+        "null_percentage": 2.4846
+      },
+      {
+        "column": "V20",
+        "null_count": 12589,
+        "null_percentage": 2.4846
+      },
+      {
+        "column": "V21",
+        "null_count": 12589,
+        "null_percentage": 2.4846
+      },
+      {
+        "column": "V22",
+        "null_count": 12589,
+        "null_percentage": 2.4846
+      },
+      {
+        "column": "V23",
+        "null_count": 12589,
+        "null_percentage": 2.4846
+      },
+      {
+        "column": "V24",
+        "null_count": 12589,
+        "null_percentage": 2.4846
+      },
+      {
+        "column": "V25",
+        "null_count": 12589,
+        "null_percentage": 2.4846
+      },
+      {
+        "column": "V26",
+        "null_count": 12589,
+        "null_percentage": 2.4846
+      },
+      {
+        "column": "V27",
+        "null_count": 12589,
+        "null_percentage": 2.4846
+      },
+      {
+        "column": "V28",
+        "null_count": 12589,
+        "null_percentage": 2.4846
+      },
+      {
+        "column": "V29",
+        "null_count": 12589,
+        "null_percentage": 2.4846
+      },
+      {
+        "column": "V30",
+        "null_count": 12589,
+        "null_percentage": 2.4846
+      },
+      {
+        "column": "V31",
+        "null_count": 12589,
+        "null_percentage": 2.4846
+      },
+      {
+        "column": "V32",
+        "null_count": 12589,
+        "null_percentage": 2.4846
+      },
+      {
+        "column": "V33",
+        "null_count": 12589,
+        "null_percentage": 2.4846
+      },
+      {
+        "column": "V34",
+        "null_count": 12589,
+        "null_percentage": 2.4846
+      },
+      {
+        "column": "D10",
+        "null_count": 12545,
+        "null_percentage": 2.4759
+      },
+      {
+        "column": "V75",
+        "null_count": 12081,
+        "null_percentage": 2.3843
+      },
+      {
+        "column": "V76",
+        "null_count": 12081,
+        "null_percentage": 2.3843
+      },
+      {
+        "column": "V77",
+        "null_count": 12081,
+        "null_percentage": 2.3843
+      },
+      {
+        "column": "V78",
+        "null_count": 12081,
+        "null_percentage": 2.3843
+      },
+      {
+        "column": "V79",
+        "null_count": 12081,
+        "null_percentage": 2.3843
+      },
+      {
+        "column": "V80",
+        "null_count": 12081,
+        "null_percentage": 2.3843
+      },
+      {
+        "column": "V81",
+        "null_count": 12081,
+        "null_percentage": 2.3843
+      },
+      {
+        "column": "V82",
+        "null_count": 12081,
+        "null_percentage": 2.3843
+      },
+      {
+        "column": "V83",
+        "null_count": 12081,
+        "null_percentage": 2.3843
+      },
+      {
+        "column": "V84",
+        "null_count": 12081,
+        "null_percentage": 2.3843
+      },
+      {
+        "column": "V85",
+        "null_count": 12081,
+        "null_percentage": 2.3843
+      },
+      {
+        "column": "V86",
+        "null_count": 12081,
+        "null_percentage": 2.3843
+      },
+      {
+        "column": "V87",
+        "null_count": 12081,
+        "null_percentage": 2.3843
+      },
+      {
+        "column": "V88",
+        "null_count": 12081,
+        "null_percentage": 2.3843
+      },
+      {
+        "column": "V89",
+        "null_count": 12081,
+        "null_percentage": 2.3843
+      },
+      {
+        "column": "V90",
+        "null_count": 12081,
+        "null_percentage": 2.3843
+      },
+      {
+        "column": "V91",
+        "null_count": 12081,
+        "null_percentage": 2.3843
+      },
+      {
+        "column": "V92",
+        "null_count": 12081,
+        "null_percentage": 2.3843
+      },
+      {
+        "column": "V93",
+        "null_count": 12081,
+        "null_percentage": 2.3843
+      },
+      {
+        "column": "V94",
+        "null_count": 12081,
+        "null_percentage": 2.3843
+      },
+      {
+        "column": "D15",
+        "null_count": 12069,
+        "null_percentage": 2.3819
+      },
+      {
+        "column": "card2",
+        "null_count": 8654,
+        "null_percentage": 1.7079
+      },
+      {
+        "column": "D1",
+        "null_count": 6031,
+        "null_percentage": 1.1903
+      },
+      {
+        "column": "V281",
+        "null_count": 6031,
+        "null_percentage": 1.1903
+      },
+      {
+        "column": "V282",
+        "null_count": 6031,
+        "null_percentage": 1.1903
+      },
+      {
+        "column": "V283",
+        "null_count": 6031,
+        "null_percentage": 1.1903
+      },
+      {
+        "column": "V288",
+        "null_count": 6031,
+        "null_percentage": 1.1903
+      },
+      {
+        "column": "V289",
+        "null_count": 6031,
+        "null_percentage": 1.1903
+      },
+      {
+        "column": "V296",
+        "null_count": 6031,
+        "null_percentage": 1.1903
+      },
+      {
+        "column": "V300",
+        "null_count": 6031,
+        "null_percentage": 1.1903
+      },
+      {
+        "column": "V301",
+        "null_count": 6031,
+        "null_percentage": 1.1903
+      },
+      {
+        "column": "V313",
+        "null_count": 6031,
+        "null_percentage": 1.1903
+      },
+      {
+        "column": "V314",
+        "null_count": 6031,
+        "null_percentage": 1.1903
+      },
+      {
+        "column": "V315",
+        "null_count": 6031,
+        "null_percentage": 1.1903
+      },
+      {
+        "column": "C13",
+        "null_count": 4748,
+        "null_percentage": 0.9371
+      },
+      {
+        "column": "card5",
+        "null_count": 4547,
+        "null_percentage": 0.8974
+      },
+      {
+        "column": "card4",
+        "null_count": 3086,
+        "null_percentage": 0.609
+      },
+      {
+        "column": "card6",
+        "null_count": 3007,
+        "null_percentage": 0.5935
+      },
+      {
+        "column": "card3",
+        "null_count": 3002,
+        "null_percentage": 0.5925
+      },
+      {
+        "column": "C1",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "C2",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "C3",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "C4",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "C5",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "C6",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "C7",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "C8",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "C9",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "C10",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "C11",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "C12",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "C14",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V279",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V280",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V284",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V285",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V286",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V287",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V290",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V291",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V292",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V293",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V294",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V295",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V297",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V298",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V299",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V302",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V303",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V304",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V305",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V306",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V307",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V308",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V309",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V310",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V311",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V312",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V316",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V317",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V318",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V319",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V320",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "V321",
+        "null_count": 3,
+        "null_percentage": 0.0006
+      },
+      {
+        "column": "TransactionID",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "TransactionDT",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "TransactionAmt",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "ProductCD",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "card1",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V95",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V96",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V97",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V98",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V99",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V100",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V101",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V102",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V103",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V104",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V105",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V106",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V107",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V108",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V109",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V110",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V111",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V112",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V113",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V114",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V115",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V116",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V117",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V118",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V119",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V120",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V121",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V122",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V123",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V124",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V125",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V126",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V127",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V128",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V129",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V130",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V131",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V132",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V133",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V134",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V135",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V136",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "V137",
+        "null_count": 0,
+        "null_percentage": 0.0
+      }
+    ]
+  },
+  "test_identity": {
+    "columns": 41,
+    "column_names": [
+      "TransactionID",
+      "id-01",
+      "id-02",
+      "id-03",
+      "id-04",
+      "id-05",
+      "id-06",
+      "id-07",
+      "id-08",
+      "id-09",
+      "id-10",
+      "id-11",
+      "id-12",
+      "id-13",
+      "id-14",
+      "id-15",
+      "id-16",
+      "id-17",
+      "id-18",
+      "id-19",
+      "id-20",
+      "id-21",
+      "id-22",
+      "id-23",
+      "id-24",
+      "id-25",
+      "id-26",
+      "id-27",
+      "id-28",
+      "id-29",
+      "id-30",
+      "id-31",
+      "id-32",
+      "id-33",
+      "id-34",
+      "id-35",
+      "id-36",
+      "id-37",
+      "id-38",
+      "DeviceType",
+      "DeviceInfo"
+    ],
+    "missingness": [
+      {
+        "column": "id-24",
+        "null_count": 137167,
+        "null_percentage": 96.6598
+      },
+      {
+        "column": "id-25",
+        "null_count": 136868,
+        "null_percentage": 96.4491
+      },
+      {
+        "column": "id-26",
+        "null_count": 136860,
+        "null_percentage": 96.4434
+      },
+      {
+        "column": "id-07",
+        "null_count": 136848,
+        "null_percentage": 96.435
+      },
+      {
+        "column": "id-08",
+        "null_count": 136848,
+        "null_percentage": 96.435
+      },
+      {
+        "column": "id-21",
+        "null_count": 136848,
+        "null_percentage": 96.435
+      },
+      {
+        "column": "id-22",
+        "null_count": 136845,
+        "null_percentage": 96.4329
+      },
+      {
+        "column": "id-23",
+        "null_count": 136845,
+        "null_percentage": 96.4329
+      },
+      {
+        "column": "id-27",
+        "null_count": 136845,
+        "null_percentage": 96.4329
+      },
+      {
+        "column": "id-18",
+        "null_count": 91032,
+        "null_percentage": 64.1491
+      },
+      {
+        "column": "id-03",
+        "null_count": 75426,
+        "null_percentage": 53.1517
+      },
+      {
+        "column": "id-04",
+        "null_count": 75426,
+        "null_percentage": 53.1517
+      },
+      {
+        "column": "id-30",
+        "null_count": 71248,
+        "null_percentage": 50.2075
+      },
+      {
+        "column": "id-32",
+        "null_count": 71236,
+        "null_percentage": 50.1991
+      },
+      {
+        "column": "id-33",
+        "null_count": 71236,
+        "null_percentage": 50.1991
+      },
+      {
+        "column": "id-14",
+        "null_count": 70550,
+        "null_percentage": 49.7157
+      },
+      {
+        "column": "id-34",
+        "null_count": 69732,
+        "null_percentage": 49.1392
+      },
+      {
+        "column": "id-09",
+        "null_count": 67569,
+        "null_percentage": 47.615
+      },
+      {
+        "column": "id-10",
+        "null_count": 67569,
+        "null_percentage": 47.615
+      },
+      {
+        "column": "DeviceInfo",
+        "null_count": 26850,
+        "null_percentage": 18.9208
+      },
+      {
+        "column": "id-16",
+        "null_count": 16160,
+        "null_percentage": 11.3877
+      },
+      {
+        "column": "id-13",
+        "null_count": 11621,
+        "null_percentage": 8.1892
+      },
+      {
+        "column": "id-05",
+        "null_count": 7157,
+        "null_percentage": 5.0434
+      },
+      {
+        "column": "id-06",
+        "null_count": 7157,
+        "null_percentage": 5.0434
+      },
+      {
+        "column": "id-20",
+        "null_count": 6274,
+        "null_percentage": 4.4212
+      },
+      {
+        "column": "id-19",
+        "null_count": 6001,
+        "null_percentage": 4.2288
+      },
+      {
+        "column": "id-17",
+        "null_count": 5941,
+        "null_percentage": 4.1865
+      },
+      {
+        "column": "id-31",
+        "null_count": 5282,
+        "null_percentage": 3.7222
+      },
+      {
+        "column": "id-11",
+        "null_count": 5129,
+        "null_percentage": 3.6143
+      },
+      {
+        "column": "id-28",
+        "null_count": 5129,
+        "null_percentage": 3.6143
+      },
+      {
+        "column": "id-29",
+        "null_count": 5129,
+        "null_percentage": 3.6143
+      },
+      {
+        "column": "DeviceType",
+        "null_count": 4976,
+        "null_percentage": 3.5065
+      },
+      {
+        "column": "id-02",
+        "null_count": 4931,
+        "null_percentage": 3.4748
+      },
+      {
+        "column": "id-15",
+        "null_count": 4930,
+        "null_percentage": 3.4741
+      },
+      {
+        "column": "id-35",
+        "null_count": 4930,
+        "null_percentage": 3.4741
+      },
+      {
+        "column": "id-36",
+        "null_count": 4930,
+        "null_percentage": 3.4741
+      },
+      {
+        "column": "id-37",
+        "null_count": 4930,
+        "null_percentage": 3.4741
+      },
+      {
+        "column": "id-38",
+        "null_count": 4930,
+        "null_percentage": 3.4741
+      },
+      {
+        "column": "TransactionID",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "id-01",
+        "null_count": 0,
+        "null_percentage": 0.0
+      },
+      {
+        "column": "id-12",
+        "null_count": 0,
+        "null_percentage": 0.0
+      }
+    ]
+  },
+  "sample_submission": {
+    "columns": 2,
+    "column_names": [
+      "TransactionID",
+      "isFraud"
+    ]
+  },
+  "target_distribution": {
+    "fraud": 20663,
+    "legitimate": 569877,
+    "total": 590540,
+    "fraud_percentage": 3.499001
+  },
+  "train_identity_join": {
+    "transaction_rows": 590540,
+    "matched_identity_rows": 144233,
+    "unmatched_transaction_rows": 446307,
+    "identity_match_percentage": 24.4239,
+    "unique_transaction_ids": 590540,
+    "unique_matched_identity_ids": 144233
+  },
+  "test_identity_join": {
+    "transaction_rows": 506691,
+    "matched_identity_rows": 141907,
+    "unmatched_transaction_rows": 364784,
+    "identity_match_percentage": 28.0066,
+    "unique_transaction_ids": 506691,
+    "unique_matched_identity_ids": 141907
+  }
+}

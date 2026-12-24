@@ -1,0 +1,72 @@
+{
+  "experiment": "IEEE-CIS corrected XGBoost model freeze",
+  "status": "frozen_before_retrospective_internal_test_diagnostic",
+  "selected_model": {
+    "name": "XGBoost corrected native categorical model",
+    "model_path": "artifacts/models/ieee_cis_xgb_corrected_frozen.json",
+    "vocabulary_path": "artifacts/models/ieee_cis_xgb_corrected_frozen_categories.json",
+    "model_sha256": "b327e719ea849eca84766844b5ad772eb9d6a2d1ce28b09c4394fa794c8e80b5",
+    "vocabulary_sha256": "df028a0df6ed1661e2afcaa26beb4213015f8a14ff6be80fdc25d73123c235ab",
+    "best_iteration": 1526,
+    "validation_average_precision": 0.6349690473696508,
+    "validation_roc_auc": 0.9223170799691901
+  },
+  "categorical_normalization": {
+    "method": "lowercase_boolean_string_values_before_category_matching",
+    "boolean_features": [
+      "M1",
+      "M2",
+      "M3",
+      "M5",
+      "M6",
+      "M7",
+      "M8",
+      "M9",
+      "id_35",
+      "id_36",
+      "id_37",
+      "id_38"
+    ],
+    "verified_training_features": 12
+  },
+  "feature_count": 432,
+  "primary_threshold": {
+    "value": 0.1638963222503662,
+    "selection_rule": "maximum_validation_f1",
+    "validation_metrics": {
+      "threshold": 0.1638963222503662,
+      "precision": 0.7139756944444444,
+      "recall": 0.5407626561472715,
+      "f1": 0.615413393191171,
+      "f2": 0.568338861249309,
+      "TP": 1645,
+      "FP": 659,
+      "FN": 1397,
+      "TN": 84880,
+      "predicted_fraud": 2304
+    }
+  },
+  "secondary_threshold": {
+    "value": 0.24427494406700134,
+    "selection_rule": "maximum_recall_with_precision_at_least_80_percent",
+    "validation_metrics": {
+      "threshold": 0.24427494406700134,
+      "precision": 0.8,
+      "recall": 0.4917817225509533,
+      "f1": 0.6091205211726384,
+      "f2": 0.5328394358170679,
+      "TP": 1496,
+      "FP": 374,
+      "FN": 1546,
+      "TN": 85165,
+      "predicted_fraud": 1870
+    }
+  },
+  "evaluation_protocol": {
+    "model_selection": "validation_only",
+    "threshold_selection": "validation_only",
+    "internal_test_previous_exposure": true,
+    "future_internal_test_evaluation": "retrospective_diagnostic_only",
+    "official_test": "unlabeled_inference_only"
+  }
+}

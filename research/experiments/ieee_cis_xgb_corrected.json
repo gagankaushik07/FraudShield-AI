@@ -1,0 +1,263 @@
+{
+  "experiment": "IEEE-CIS XGBoost native categorical baseline",
+  "status": "completed",
+  "model": {
+    "library": "xgboost",
+    "version": "3.5.0",
+    "estimator": "XGBClassifier",
+    "tree_method": "hist",
+    "device": "cpu",
+    "enable_categorical": true,
+    "scale_pos_weight": 1.0,
+    "early_stopping_rounds": 120,
+    "best_iteration": 1526,
+    "best_validation_aucpr": 0.6349327897315266
+  },
+  "categorical_normalization": {
+    "method": "lowercase_boolean_string_values_before_category_matching",
+    "boolean_features": [
+      "M1",
+      "M2",
+      "M3",
+      "M5",
+      "M6",
+      "M7",
+      "M8",
+      "M9",
+      "id_35",
+      "id_36",
+      "id_37",
+      "id_38"
+    ],
+    "verified_training_features": 12
+  },
+  "data": {
+    "training_rows": 413378,
+    "training_fraud_rows": 14538,
+    "validation_rows": 88581,
+    "validation_fraud_rows": 3042,
+    "categorical_features": 49,
+    "numeric_features": 382,
+    "derived_temporal_features": 1,
+    "total_model_inputs": 432,
+    "train_timestamp_origin": 86400
+  },
+  "validation_metrics": {
+    "average_precision": 0.6349690473696508,
+    "roc_auc": 0.9223170799691901,
+    "log_loss": 0.08354254066944122,
+    "brier_score": 0.01920769177377224,
+    "threshold_0_5": {
+      "precision": 0.9002267573696145,
+      "recall": 0.3915187376725838,
+      "f1": 0.5457044673539518,
+      "confusion_matrix_tn_fp_fn_tp": [
+        [
+          85407,
+          132
+        ],
+        [
+          1851,
+          1191
+        ]
+      ]
+    }
+  },
+  "unseen_validation_categories": {
+    "total": 1536,
+    "by_feature": {
+      "ProductCD": 0,
+      "card1": 967,
+      "card2": 0,
+      "card3": 4,
+      "card4": 0,
+      "card5": 9,
+      "card6": 0,
+      "addr1": 17,
+      "addr2": 5,
+      "P_emaildomain": 0,
+      "R_emaildomain": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "M5": 0,
+      "M6": 0,
+      "M7": 0,
+      "M8": 0,
+      "M9": 0,
+      "id_12": 0,
+      "id_13": 2,
+      "id_14": 0,
+      "id_15": 0,
+      "id_16": 0,
+      "id_17": 2,
+      "id_18": 0,
+      "id_19": 17,
+      "id_20": 38,
+      "id_21": 42,
+      "id_22": 0,
+      "id_23": 0,
+      "id_24": 10,
+      "id_25": 25,
+      "id_26": 8,
+      "id_27": 0,
+      "id_28": 0,
+      "id_29": 0,
+      "id_30": 3,
+      "id_31": 7,
+      "id_32": 0,
+      "id_33": 92,
+      "id_34": 0,
+      "id_35": 0,
+      "id_36": 0,
+      "id_37": 0,
+      "id_38": 0,
+      "DeviceType": 0,
+      "DeviceInfo": 288
+    },
+    "handling": "mapped to missing; counted before mapping"
+  },
+  "top_30_feature_importance": [
+    {
+      "feature": "V258",
+      "importance": 0.18371957540512085
+    },
+    {
+      "feature": "V295",
+      "importance": 0.11320097744464874
+    },
+    {
+      "feature": "V201",
+      "importance": 0.07451639324426651
+    },
+    {
+      "feature": "C4",
+      "importance": 0.030751237645745277
+    },
+    {
+      "feature": "id_17",
+      "importance": 0.030573001131415367
+    },
+    {
+      "feature": "V158",
+      "importance": 0.029596462845802307
+    },
+    {
+      "feature": "V91",
+      "importance": 0.021745724603533745
+    },
+    {
+      "feature": "V333",
+      "importance": 0.018928781151771545
+    },
+    {
+      "feature": "V155",
+      "importance": 0.01813526451587677
+    },
+    {
+      "feature": "C7",
+      "importance": 0.017505386844277382
+    },
+    {
+      "feature": "V187",
+      "importance": 0.01722967065870762
+    },
+    {
+      "feature": "V70",
+      "importance": 0.0165863037109375
+    },
+    {
+      "feature": "V294",
+      "importance": 0.015156618319451809
+    },
+    {
+      "feature": "C8",
+      "importance": 0.015016562305390835
+    },
+    {
+      "feature": "V100",
+      "importance": 0.01429042499512434
+    },
+    {
+      "feature": "V317",
+      "importance": 0.013765695504844189
+    },
+    {
+      "feature": "C14",
+      "importance": 0.01179852057248354
+    },
+    {
+      "feature": "C5",
+      "importance": 0.010194468311965466
+    },
+    {
+      "feature": "card6",
+      "importance": 0.009688260033726692
+    },
+    {
+      "feature": "C1",
+      "importance": 0.009481680579483509
+    },
+    {
+      "feature": "V308",
+      "importance": 0.008468092419207096
+    },
+    {
+      "feature": "V63",
+      "importance": 0.007368975784629583
+    },
+    {
+      "feature": "V149",
+      "importance": 0.006958700250834227
+    },
+    {
+      "feature": "V189",
+      "importance": 0.006606895010918379
+    },
+    {
+      "feature": "V281",
+      "importance": 0.0065102120861411095
+    },
+    {
+      "feature": "V62",
+      "importance": 0.006022690795361996
+    },
+    {
+      "feature": "V156",
+      "importance": 0.005936155095696449
+    },
+    {
+      "feature": "V323",
+      "importance": 0.005852128379046917
+    },
+    {
+      "feature": "V194",
+      "importance": 0.0056532989256083965
+    },
+    {
+      "feature": "V30",
+      "importance": 0.005542517174035311
+    }
+  ],
+  "artifacts": {
+    "model": "artifacts/models/ieee_cis_xgb_corrected.json",
+    "category_vocabularies": "artifacts/models/ieee_cis_xgb_corrected_categories.json",
+    "validation_predictions": "artifacts/predictions/ieee_cis_xgb_corrected_validation.parquet"
+  },
+  "leakage_controls": {
+    "TransactionID_excluded": true,
+    "TransactionDT_raw_excluded": true,
+    "isFraud_excluded_from_features": true,
+    "V107_excluded": true,
+    "categorical_vocabularies_fit_on_train_only": true,
+    "validation_used_for_early_stopping": true,
+    "internal_test_accessed": false,
+    "official_test_accessed": false
+  },
+  "class_weighting": {
+    "scale_pos_weight": 1.0,
+    "resampling": "none",
+    "purpose": "unweighted reference baseline"
+  }
+}

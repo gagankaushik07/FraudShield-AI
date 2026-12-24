@@ -1,0 +1,452 @@
+{
+  "dataset": "IEEE-CIS Fraud Detection",
+  "analysis_scope": {
+    "partition_identity_coverage": [
+      "train",
+      "validation",
+      "internal_test"
+    ],
+    "identity_field_missingness": "training_only",
+    "rare_v_feature_missingness": "training_only",
+    "v107_validation": [
+      "train",
+      "validation",
+      "internal_test"
+    ]
+  },
+  "partition_identity_coverage": {
+    "train": {
+      "rows": 413378,
+      "matched": 109911,
+      "unmatched": 303467,
+      "identity_match_rate_pct": 26.5885,
+      "fraud_total": 14538,
+      "fraud_matched": 8037,
+      "fraud_unmatched": 6501,
+      "fraud_rate_with_identity_pct": 7.31228,
+      "fraud_rate_without_identity_pct": 2.14224
+    },
+    "validation": {
+      "rows": 88581,
+      "matched": 15654,
+      "unmatched": 72927,
+      "identity_match_rate_pct": 17.67196,
+      "fraud_total": 3042,
+      "fraud_matched": 1518,
+      "fraud_unmatched": 1524,
+      "fraud_rate_with_identity_pct": 9.6972,
+      "fraud_rate_without_identity_pct": 2.08976
+    },
+    "internal_test": {
+      "rows": 88581,
+      "matched": 18668,
+      "unmatched": 69913,
+      "identity_match_rate_pct": 21.0745,
+      "fraud_total": 3083,
+      "fraud_matched": 1763,
+      "fraud_unmatched": 1320,
+      "fraud_rate_with_identity_pct": 9.44397,
+      "fraud_rate_without_identity_pct": 1.88806
+    }
+  },
+  "identity_field_missingness_within_matched": {
+    "id_12": {
+      "missing_within_matched": 0,
+      "observed_within_matched": 109911,
+      "fraud_missing": 0,
+      "fraud_observed": 8037,
+      "fraud_rate_when_missing_pct": null,
+      "fraud_rate_when_observed_pct": 7.31228
+    },
+    "id_13": {
+      "missing_within_matched": 14491,
+      "observed_within_matched": 95420,
+      "fraud_missing": 588,
+      "fraud_observed": 7449,
+      "fraud_rate_when_missing_pct": 4.05769,
+      "fraud_rate_when_observed_pct": 7.80654
+    },
+    "id_14": {
+      "missing_within_matched": 46153,
+      "observed_within_matched": 63758,
+      "fraud_missing": 5317,
+      "fraud_observed": 2720,
+      "fraud_rate_when_missing_pct": 11.52038,
+      "fraud_rate_when_observed_pct": 4.26613
+    },
+    "id_15": {
+      "missing_within_matched": 2367,
+      "observed_within_matched": 107544,
+      "fraud_missing": 41,
+      "fraud_observed": 7996,
+      "fraud_rate_when_missing_pct": 1.73215,
+      "fraud_rate_when_observed_pct": 7.4351
+    },
+    "id_16": {
+      "missing_within_matched": 10977,
+      "observed_within_matched": 98934,
+      "fraud_missing": 840,
+      "fraud_observed": 7197,
+      "fraud_rate_when_missing_pct": 7.65236,
+      "fraud_rate_when_observed_pct": 7.27455
+    },
+    "id_17": {
+      "missing_within_matched": 3375,
+      "observed_within_matched": 106536,
+      "fraud_missing": 144,
+      "fraud_observed": 7893,
+      "fraud_rate_when_missing_pct": 4.26667,
+      "fraud_rate_when_observed_pct": 7.40876
+    },
+    "id_18": {
+      "missing_within_matched": 75888,
+      "observed_within_matched": 34023,
+      "fraud_missing": 5240,
+      "fraud_observed": 2797,
+      "fraud_rate_when_missing_pct": 6.90491,
+      "fraud_rate_when_observed_pct": 8.22091
+    },
+    "id_19": {
+      "missing_within_matched": 3408,
+      "observed_within_matched": 106503,
+      "fraud_missing": 144,
+      "fraud_observed": 7893,
+      "fraud_rate_when_missing_pct": 4.22535,
+      "fraud_rate_when_observed_pct": 7.41106
+    },
+    "id_20": {
+      "missing_within_matched": 3425,
+      "observed_within_matched": 106486,
+      "fraud_missing": 148,
+      "fraud_observed": 7889,
+      "fraud_rate_when_missing_pct": 4.32117,
+      "fraud_rate_when_observed_pct": 7.40849
+    },
+    "id_21": {
+      "missing_within_matched": 105976,
+      "observed_within_matched": 3935,
+      "fraud_missing": 7730,
+      "fraud_observed": 307,
+      "fraud_rate_when_missing_pct": 7.2941,
+      "fraud_rate_when_observed_pct": 7.80178
+    },
+    "id_22": {
+      "missing_within_matched": 105972,
+      "observed_within_matched": 3939,
+      "fraud_missing": 7730,
+      "fraud_observed": 307,
+      "fraud_rate_when_missing_pct": 7.29438,
+      "fraud_rate_when_observed_pct": 7.79386
+    },
+    "id_23": {
+      "missing_within_matched": 105972,
+      "observed_within_matched": 3939,
+      "fraud_missing": 7730,
+      "fraud_observed": 307,
+      "fraud_rate_when_missing_pct": 7.29438,
+      "fraud_rate_when_observed_pct": 7.79386
+    },
+    "id_24": {
+      "missing_within_matched": 106302,
+      "observed_within_matched": 3609,
+      "fraud_missing": 7746,
+      "fraud_observed": 291,
+      "fraud_rate_when_missing_pct": 7.28679,
+      "fraud_rate_when_observed_pct": 8.06318
+    },
+    "id_25": {
+      "missing_within_matched": 105996,
+      "observed_within_matched": 3915,
+      "fraud_missing": 7730,
+      "fraud_observed": 307,
+      "fraud_rate_when_missing_pct": 7.29273,
+      "fraud_rate_when_observed_pct": 7.84163
+    },
+    "id_26": {
+      "missing_within_matched": 105978,
+      "observed_within_matched": 3933,
+      "fraud_missing": 7731,
+      "fraud_observed": 306,
+      "fraud_rate_when_missing_pct": 7.29491,
+      "fraud_rate_when_observed_pct": 7.78032
+    },
+    "id_27": {
+      "missing_within_matched": 105972,
+      "observed_within_matched": 3939,
+      "fraud_missing": 7730,
+      "fraud_observed": 307,
+      "fraud_rate_when_missing_pct": 7.29438,
+      "fraud_rate_when_observed_pct": 7.79386
+    },
+    "id_28": {
+      "missing_within_matched": 2367,
+      "observed_within_matched": 107544,
+      "fraud_missing": 41,
+      "fraud_observed": 7996,
+      "fraud_rate_when_missing_pct": 1.73215,
+      "fraud_rate_when_observed_pct": 7.4351
+    },
+    "id_29": {
+      "missing_within_matched": 2367,
+      "observed_within_matched": 107544,
+      "fraud_missing": 41,
+      "fraud_observed": 7996,
+      "fraud_rate_when_missing_pct": 1.73215,
+      "fraud_rate_when_observed_pct": 7.4351
+    },
+    "id_30": {
+      "missing_within_matched": 48121,
+      "observed_within_matched": 61790,
+      "fraud_missing": 5409,
+      "fraud_observed": 2628,
+      "fraud_rate_when_missing_pct": 11.24041,
+      "fraud_rate_when_observed_pct": 4.25312
+    },
+    "id_31": {
+      "missing_within_matched": 2675,
+      "observed_within_matched": 107236,
+      "fraud_missing": 58,
+      "fraud_observed": 7979,
+      "fraud_rate_when_missing_pct": 2.16822,
+      "fraud_rate_when_observed_pct": 7.4406
+    },
+    "id_32": {
+      "missing_within_matched": 48101,
+      "observed_within_matched": 61810,
+      "fraud_missing": 5400,
+      "fraud_observed": 2637,
+      "fraud_rate_when_missing_pct": 11.22638,
+      "fraud_rate_when_observed_pct": 4.2663
+    },
+    "id_33": {
+      "missing_within_matched": 52398,
+      "observed_within_matched": 57513,
+      "fraud_missing": 5488,
+      "fraud_observed": 2549,
+      "fraud_rate_when_missing_pct": 10.47368,
+      "fraud_rate_when_observed_pct": 4.43204
+    },
+    "id_34": {
+      "missing_within_matched": 48052,
+      "observed_within_matched": 61859,
+      "fraud_missing": 5391,
+      "fraud_observed": 2646,
+      "fraud_rate_when_missing_pct": 11.2191,
+      "fraud_rate_when_observed_pct": 4.27747
+    },
+    "id_35": {
+      "missing_within_matched": 2367,
+      "observed_within_matched": 107544,
+      "fraud_missing": 41,
+      "fraud_observed": 7996,
+      "fraud_rate_when_missing_pct": 1.73215,
+      "fraud_rate_when_observed_pct": 7.4351
+    },
+    "id_36": {
+      "missing_within_matched": 2367,
+      "observed_within_matched": 107544,
+      "fraud_missing": 41,
+      "fraud_observed": 7996,
+      "fraud_rate_when_missing_pct": 1.73215,
+      "fraud_rate_when_observed_pct": 7.4351
+    },
+    "id_37": {
+      "missing_within_matched": 2367,
+      "observed_within_matched": 107544,
+      "fraud_missing": 41,
+      "fraud_observed": 7996,
+      "fraud_rate_when_missing_pct": 1.73215,
+      "fraud_rate_when_observed_pct": 7.4351
+    },
+    "id_38": {
+      "missing_within_matched": 2367,
+      "observed_within_matched": 107544,
+      "fraud_missing": 41,
+      "fraud_observed": 7996,
+      "fraud_rate_when_missing_pct": 1.73215,
+      "fraud_rate_when_observed_pct": 7.4351
+    }
+  },
+  "rare_v_feature_patterns": {
+    "V279": {
+      "missing_count": 12,
+      "fraud_among_missing": 2,
+      "fraud_rate_when_missing_pct": 16.66667
+    },
+    "V280": {
+      "missing_count": 12,
+      "fraud_among_missing": 2,
+      "fraud_rate_when_missing_pct": 16.66667,
+      "mask_disagreements_vs_V279": 0
+    },
+    "V284": {
+      "missing_count": 12,
+      "fraud_among_missing": 2,
+      "fraud_rate_when_missing_pct": 16.66667,
+      "mask_disagreements_vs_V279": 0
+    },
+    "V285": {
+      "missing_count": 12,
+      "fraud_among_missing": 2,
+      "fraud_rate_when_missing_pct": 16.66667,
+      "mask_disagreements_vs_V279": 0
+    },
+    "V286": {
+      "missing_count": 12,
+      "fraud_among_missing": 2,
+      "fraud_rate_when_missing_pct": 16.66667,
+      "mask_disagreements_vs_V279": 0
+    },
+    "V287": {
+      "missing_count": 12,
+      "fraud_among_missing": 2,
+      "fraud_rate_when_missing_pct": 16.66667,
+      "mask_disagreements_vs_V279": 0
+    },
+    "V290": {
+      "missing_count": 12,
+      "fraud_among_missing": 2,
+      "fraud_rate_when_missing_pct": 16.66667,
+      "mask_disagreements_vs_V279": 0
+    },
+    "V291": {
+      "missing_count": 12,
+      "fraud_among_missing": 2,
+      "fraud_rate_when_missing_pct": 16.66667,
+      "mask_disagreements_vs_V279": 0
+    },
+    "V292": {
+      "missing_count": 12,
+      "fraud_among_missing": 2,
+      "fraud_rate_when_missing_pct": 16.66667,
+      "mask_disagreements_vs_V279": 0
+    },
+    "V293": {
+      "missing_count": 12,
+      "fraud_among_missing": 2,
+      "fraud_rate_when_missing_pct": 16.66667,
+      "mask_disagreements_vs_V279": 0
+    },
+    "V294": {
+      "missing_count": 12,
+      "fraud_among_missing": 2,
+      "fraud_rate_when_missing_pct": 16.66667,
+      "mask_disagreements_vs_V279": 0
+    },
+    "V295": {
+      "missing_count": 12,
+      "fraud_among_missing": 2,
+      "fraud_rate_when_missing_pct": 16.66667,
+      "mask_disagreements_vs_V279": 0
+    },
+    "V297": {
+      "missing_count": 12,
+      "fraud_among_missing": 2,
+      "fraud_rate_when_missing_pct": 16.66667,
+      "mask_disagreements_vs_V279": 0
+    },
+    "V298": {
+      "missing_count": 12,
+      "fraud_among_missing": 2,
+      "fraud_rate_when_missing_pct": 16.66667,
+      "mask_disagreements_vs_V279": 0
+    },
+    "V299": {
+      "missing_count": 12,
+      "fraud_among_missing": 2,
+      "fraud_rate_when_missing_pct": 16.66667,
+      "mask_disagreements_vs_V279": 0
+    },
+    "V302": {
+      "missing_count": 12,
+      "fraud_among_missing": 2,
+      "fraud_rate_when_missing_pct": 16.66667,
+      "mask_disagreements_vs_V279": 0
+    },
+    "V303": {
+      "missing_count": 12,
+      "fraud_among_missing": 2,
+      "fraud_rate_when_missing_pct": 16.66667,
+      "mask_disagreements_vs_V279": 0
+    },
+    "V304": {
+      "missing_count": 12,
+      "fraud_among_missing": 2,
+      "fraud_rate_when_missing_pct": 16.66667,
+      "mask_disagreements_vs_V279": 0
+    },
+    "V305": {
+      "missing_count": 12,
+      "fraud_among_missing": 2,
+      "fraud_rate_when_missing_pct": 16.66667,
+      "mask_disagreements_vs_V279": 0
+    },
+    "V306": {
+      "missing_count": 12,
+      "fraud_among_missing": 2,
+      "fraud_rate_when_missing_pct": 16.66667,
+      "mask_disagreements_vs_V279": 0
+    },
+    "V307": {
+      "missing_count": 12,
+      "fraud_among_missing": 2,
+      "fraud_rate_when_missing_pct": 16.66667,
+      "mask_disagreements_vs_V279": 0
+    },
+    "V308": {
+      "missing_count": 12,
+      "fraud_among_missing": 2,
+      "fraud_rate_when_missing_pct": 16.66667,
+      "mask_disagreements_vs_V279": 0
+    },
+    "V309": {
+      "missing_count": 12,
+      "fraud_among_missing": 2,
+      "fraud_rate_when_missing_pct": 16.66667,
+      "mask_disagreements_vs_V279": 0
+    },
+    "V310": {
+      "missing_count": 12,
+      "fraud_among_missing": 2,
+      "fraud_rate_when_missing_pct": 16.66667,
+      "mask_disagreements_vs_V279": 0
+    },
+    "V311": {
+      "missing_count": 12,
+      "fraud_among_missing": 2,
+      "fraud_rate_when_missing_pct": 16.66667,
+      "mask_disagreements_vs_V279": 0
+    }
+  },
+  "rare_v_reference_feature": "V279",
+  "rare_v_masks_identical_to_reference": true,
+  "v107_by_partition": {
+    "train": {
+      "missing_count": 0,
+      "distinct_values": 1,
+      "minimum": 1.0,
+      "maximum": 1.0
+    },
+    "validation": {
+      "missing_count": 239,
+      "distinct_values": 2,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "internal_test": {
+      "missing_count": 75,
+      "distinct_values": 2,
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  },
+  "v107_safe_to_exclude": false,
+  "validation": {
+    "partition_row_accounting_verified": true,
+    "identity_flags_verified": true,
+    "identity_join_semantics_verified": true,
+    "identity_field_accounting_verified": true,
+    "rare_v_patterns_computed": true,
+    "v107_checked_across_all_labeled_partitions": true
+  }
+}

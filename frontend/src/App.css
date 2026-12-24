@@ -1947,6 +1947,13 @@ button {
   background: #e96c88;
 }
 
+.graph-legend-flagged-edge {
+  width: 17px !important;
+  height: 2px !important;
+  background: #e96c88;
+  border-radius: 0 !important;
+}
+
 .cytoscape-wrap {
   position: relative;
   width: 100%;

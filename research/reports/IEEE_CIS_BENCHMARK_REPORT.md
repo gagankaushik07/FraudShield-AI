@@ -143,8 +143,10 @@ Three model runs were recorded.
 | Extended legacy model | 0.624705 | 0.917752 | 0.084259 | 0.019365 |
 | **Corrected model** | **0.634969** | **0.922317** | **0.083543** | **0.019208** |
 
-The corrected model is the strongest of the three recorded runs
-across all four displayed validation metrics.
+The corrected model achieved the strongest Average Precision,
+ROC-AUC and Brier Score among the three recorded runs. The original
+baseline had lower (better) Log Loss (0.082264 versus 0.083543 for
+the corrected model).
 
 The corrected validation precision-recall trade-off at threshold
 0.5 was:

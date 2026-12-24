@@ -310,8 +310,10 @@ Three model runs were recorded.
 | Extended legacy model | {fmt(extended_metrics['average_precision'])} | {fmt(extended_metrics['roc_auc'])} | {fmt(extended_metrics['log_loss'])} | {fmt(extended_metrics['brier_score'])} |
 | **Corrected model** | **{fmt(corrected_metrics['average_precision'])}** | **{fmt(corrected_metrics['roc_auc'])}** | **{fmt(corrected_metrics['log_loss'])}** | **{fmt(corrected_metrics['brier_score'])}** |
 
-The corrected model is the strongest of the three recorded runs
-across all four displayed validation metrics.
+The corrected model achieved the strongest Average Precision,
+ROC-AUC and Brier Score among the three recorded runs. The original
+baseline had lower (better) Log Loss (0.082264 versus 0.083543 for
+the corrected model).
 
 The corrected validation precision-recall trade-off at threshold
 0.5 was:

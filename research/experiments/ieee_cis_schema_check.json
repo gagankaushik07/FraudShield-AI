@@ -1,0 +1,10 @@
+{
+  "transaction_schema_compatible": true,
+  "identity_schema_compatible_after_normalization": true,
+  "normalization_collisions": false,
+  "identity_order_identical": true,
+  "submission_columns": [
+    "TransactionID",
+    "isFraud"
+  ]
+}

@@ -1,0 +1,434 @@
+{
+  "experiment": "FraudShield AI \u2014 IEEE-CIS Fraud Detection",
+  "status": "completed_with_retrospective_holdout_limitation",
+  "dataset": {
+    "training_rows": 413378,
+    "validation_rows": 88581,
+    "internal_test_rows": 88581,
+    "official_test_rows": 506691,
+    "training_fraud_rows": 14538,
+    "validation_fraud_rows": 3042,
+    "internal_test_fraud_rows": 3083,
+    "split_method": "chronological TransactionDT split"
+  },
+  "feature_policy": {
+    "categorical": 49,
+    "numeric": 382,
+    "derived_temporal": 1,
+    "total": 432,
+    "excluded": [
+      "TransactionID",
+      "raw TransactionDT",
+      "isFraud from model inputs",
+      "V107"
+    ],
+    "boolean_categorical_features_normalized": [
+      "M1",
+      "M2",
+      "M3",
+      "M5",
+      "M6",
+      "M7",
+      "M8",
+      "M9",
+      "id_35",
+      "id_36",
+      "id_37",
+      "id_38"
+    ]
+  },
+  "validation_models": {
+    "original": {
+      "average_precision": 0.6201804076794089,
+      "roc_auc": 0.920305732487895,
+      "log_loss": 0.08226434141397476,
+      "brier_score": 0.019417617470026016,
+      "threshold_0_5": {
+        "precision": 0.8811808118081181,
+        "recall": 0.39250493096646943,
+        "f1": 0.5430975665226291,
+        "confusion_matrix_tn_fp_fn_tp": [
+          [
+            85378,
+            161
+          ],
+          [
+            1848,
+            1194
+          ]
+        ]
+      }
+    },
+    "extended": {
+      "average_precision": 0.6247054941930088,
+      "roc_auc": 0.9177521645066813,
+      "log_loss": 0.0842592790722847,
+      "brier_score": 0.01936504803597927,
+      "threshold_0_5": {
+        "precision": 0.8838421444527178,
+        "recall": 0.39020381328073633,
+        "f1": 0.5413911060433295,
+        "confusion_matrix_tn_fp_fn_tp": [
+          [
+            85383,
+            156
+          ],
+          [
+            1855,
+            1187
+          ]
+        ]
+      }
+    },
+    "corrected": {
+      "average_precision": 0.6349690473696508,
+      "roc_auc": 0.9223170799691901,
+      "log_loss": 0.08354254066944122,
+      "brier_score": 0.01920769177377224,
+      "threshold_0_5": {
+        "precision": 0.9002267573696145,
+        "recall": 0.3915187376725838,
+        "f1": 0.5457044673539518,
+        "confusion_matrix_tn_fp_fn_tp": [
+          [
+            85407,
+            132
+          ],
+          [
+            1851,
+            1191
+          ]
+        ]
+      }
+    }
+  },
+  "selected_model": {
+    "name": "Corrected XGBoost native categorical model",
+    "best_iteration": 1526,
+    "average_precision": 0.6349690473696508,
+    "roc_auc": 0.9223170799691901,
+    "model_path": "artifacts/models/ieee_cis_xgb_corrected_frozen.json",
+    "model_sha256": "b327e719ea849eca84766844b5ad772eb9d6a2d1ce28b09c4394fa794c8e80b5"
+  },
+  "threshold": {
+    "value": 0.1638963222503662,
+    "selection_rule": "maximum_validation_f1",
+    "validation_metrics": {
+      "threshold": 0.1638963222503662,
+      "precision": 0.7139756944444444,
+      "recall": 0.5407626561472715,
+      "f1": 0.615413393191171,
+      "f2": 0.568338861249309,
+      "TP": 1645,
+      "FP": 659,
+      "FN": 1397,
+      "TN": 84880,
+      "predicted_fraud": 2304
+    }
+  },
+  "secondary_threshold": {
+    "value": 0.24427494406700134,
+    "selection_rule": "maximum_recall_with_precision_at_least_80_percent",
+    "validation_metrics": {
+      "threshold": 0.24427494406700134,
+      "precision": 0.8,
+      "recall": 0.4917817225509533,
+      "f1": 0.6091205211726384,
+      "f2": 0.5328394358170679,
+      "TP": 1496,
+      "FP": 374,
+      "FN": 1546,
+      "TN": 85165,
+      "predicted_fraud": 1870
+    }
+  },
+  "legacy_internal_test": {
+    "average_precision": 0.5224815353583827,
+    "roc_auc": 0.8865855623522219,
+    "log_loss": 0.1019524335861206,
+    "brier_score": 0.022642996162176132,
+    "precision": 0.6877996803409696,
+    "recall": 0.4187479727538112,
+    "f1": 0.5205645161290322,
+    "f2": 0.4542895348018861,
+    "specificity": 0.9931460385038247,
+    "false_positive_rate": 0.0068539614961753495
+  },
+  "corrected_retrospective_internal_test": {
+    "metrics": {
+      "average_precision": 0.5291324692421162,
+      "roc_auc": 0.889236767308774,
+      "log_loss": 0.10203573852777481,
+      "brier_score": 0.0225374698638916,
+      "precision": 0.612832824094282,
+      "recall": 0.45540058384690235,
+      "f1": 0.5225158168961668,
+      "f2": 0.4800656500034193,
+      "specificity": 0.9896254883155161,
+      "false_positive_rate": 0.010374511684483848
+    },
+    "confusion_matrix": {
+      "true_negatives": 84611,
+      "false_positives": 887,
+      "false_negatives": 1679,
+      "true_positives": 1404
+    },
+    "unseen_categories": {
+      "total_occurrences": 13987,
+      "by_feature": {
+        "ProductCD": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "card1": {
+          "occurrences": 1210,
+          "distinct_values": 774,
+          "row_percentage": 1.365981
+        },
+        "card2": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "card3": {
+          "occurrences": 13,
+          "distinct_values": 5,
+          "row_percentage": 0.014676
+        },
+        "card4": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "card5": {
+          "occurrences": 21,
+          "distinct_values": 6,
+          "row_percentage": 0.023707
+        },
+        "card6": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "addr1": {
+          "occurrences": 2,
+          "distinct_values": 2,
+          "row_percentage": 0.002258
+        },
+        "addr2": {
+          "occurrences": 8,
+          "distinct_values": 4,
+          "row_percentage": 0.009031
+        },
+        "P_emaildomain": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "R_emaildomain": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "M1": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "M2": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "M3": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "M4": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "M5": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "M6": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "M7": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "M8": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "M9": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "id_12": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "id_13": {
+          "occurrences": 3667,
+          "distinct_values": 2,
+          "row_percentage": 4.139714
+        },
+        "id_14": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "id_15": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "id_16": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "id_17": {
+          "occurrences": 9,
+          "distinct_values": 3,
+          "row_percentage": 0.01016
+        },
+        "id_18": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "id_19": {
+          "occurrences": 29,
+          "distinct_values": 10,
+          "row_percentage": 0.032738
+        },
+        "id_20": {
+          "occurrences": 37,
+          "distinct_values": 12,
+          "row_percentage": 0.04177
+        },
+        "id_21": {
+          "occurrences": 61,
+          "distinct_values": 37,
+          "row_percentage": 0.068864
+        },
+        "id_22": {
+          "occurrences": 4,
+          "distinct_values": 2,
+          "row_percentage": 0.004516
+        },
+        "id_23": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "id_24": {
+          "occurrences": 11,
+          "distinct_values": 1,
+          "row_percentage": 0.012418
+        },
+        "id_25": {
+          "occurrences": 67,
+          "distinct_values": 25,
+          "row_percentage": 0.075637
+        },
+        "id_26": {
+          "occurrences": 12,
+          "distinct_values": 6,
+          "row_percentage": 0.013547
+        },
+        "id_27": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "id_28": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "id_29": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "id_30": {
+          "occurrences": 143,
+          "distinct_values": 4,
+          "row_percentage": 0.161434
+        },
+        "id_31": {
+          "occurrences": 8068,
+          "distinct_values": 19,
+          "row_percentage": 9.108048
+        },
+        "id_32": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "id_33": {
+          "occurrences": 125,
+          "distinct_values": 50,
+          "row_percentage": 0.141114
+        },
+        "id_34": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "id_35": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "id_36": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "id_37": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "id_38": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "DeviceType": {
+          "occurrences": 0,
+          "distinct_values": 0,
+          "row_percentage": 0.0
+        },
+        "DeviceInfo": {
+          "occurrences": 500,
+          "distinct_values": 155,
+          "row_percentage": 0.564455
+        }
+      }
+    },
+    "designation": "retrospective_not_independent"
+  },
+  "research_limitations": [
+    "The internal test was inspected before the corrected model was evaluated.",
+    "The corrected internal-test evaluation is retrospective, not an untouched independent test.",
+    "A temporal validation-to-test generalization gap remains.",
+    "The official Kaggle test is unlabeled and was not used for evaluation."
+  ]
+}

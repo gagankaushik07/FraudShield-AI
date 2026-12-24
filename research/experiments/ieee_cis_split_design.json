@@ -1,0 +1,68 @@
+{
+  "dataset": "IEEE-CIS Fraud Detection",
+  "source": "dataset/external/ieee_cis/extracted/train_transaction.csv",
+  "ordering": [
+    "TransactionDT",
+    "TransactionID"
+  ],
+  "strategy": "chronological_70_15_15",
+  "total_rows": 590540,
+  "unique_transaction_ids": 590540,
+  "total_fraud_rows": 20663,
+  "splits": {
+    "train": {
+      "rows": 413378,
+      "fraud_rows": 14538,
+      "legitimate_rows": 398840,
+      "fraud_rate_pct": 3.51688,
+      "min_transaction_dt": 86400,
+      "max_transaction_dt": 10437996,
+      "first_row": 1,
+      "last_row": 413378
+    },
+    "validation": {
+      "rows": 88581,
+      "fraud_rows": 3042,
+      "legitimate_rows": 85539,
+      "fraud_rate_pct": 3.43415,
+      "min_transaction_dt": 10438003,
+      "max_transaction_dt": 13151840,
+      "first_row": 413379,
+      "last_row": 501959
+    },
+    "internal_test": {
+      "rows": 88581,
+      "fraud_rows": 3083,
+      "legitimate_rows": 85498,
+      "fraud_rate_pct": 3.48043,
+      "min_transaction_dt": 13151880,
+      "max_transaction_dt": 15811131,
+      "first_row": 501960,
+      "last_row": 590540
+    }
+  },
+  "boundaries": {
+    "train_end": [
+      10437996,
+      3400377
+    ],
+    "validation_start": [
+      10438003,
+      3400378
+    ],
+    "validation_end": [
+      13151840,
+      3488958
+    ],
+    "internal_test_start": [
+      13151880,
+      3488959
+    ]
+  },
+  "validation": {
+    "row_coverage": true,
+    "unique_transaction_ids": true,
+    "chronological_order": true,
+    "fraud_totals_consistent": true
+  }
+}

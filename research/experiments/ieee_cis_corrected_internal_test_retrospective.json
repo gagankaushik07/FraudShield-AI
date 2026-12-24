@@ -1,0 +1,327 @@
+{
+  "experiment": "IEEE-CIS corrected XGBoost retrospective internal-test evaluation",
+  "status": "completed_retrospective_diagnostic",
+  "evaluation_type": "retrospective_not_independent",
+  "reason": "The same internal-test holdout was inspected in an earlier evaluation using the legacy Boolean categorical preprocessing.",
+  "model": {
+    "path": "artifacts/models/ieee_cis_xgb_corrected_frozen.json",
+    "sha256": "b327e719ea849eca84766844b5ad772eb9d6a2d1ce28b09c4394fa794c8e80b5",
+    "best_iteration": 1526,
+    "validation_average_precision": 0.6349690473696508,
+    "validation_roc_auc": 0.9223170799691901
+  },
+  "data": {
+    "split": "internal_test",
+    "rows": 88581,
+    "fraud_rows": 3083,
+    "fraud_prevalence": 0.03480430340592226,
+    "categorical_features": 49,
+    "numeric_features": 382,
+    "derived_features": 1,
+    "total_features": 432
+  },
+  "preprocessing_correction": {
+    "boolean_features_normalized": [
+      "M1",
+      "M2",
+      "M3",
+      "M5",
+      "M6",
+      "M7",
+      "M8",
+      "M9",
+      "id_35",
+      "id_36",
+      "id_37",
+      "id_38"
+    ],
+    "normalization": "lowercase before category matching",
+    "boolean_matching_verified": true,
+    "unseen_values_mapped_to_missing": true
+  },
+  "threshold": {
+    "value": 0.1638963222503662,
+    "selection_rule": "maximum_validation_f1",
+    "changed_after_freeze": false
+  },
+  "metrics": {
+    "average_precision": 0.5291324692421162,
+    "roc_auc": 0.889236767308774,
+    "log_loss": 0.10203573852777481,
+    "brier_score": 0.0225374698638916,
+    "precision": 0.612832824094282,
+    "recall": 0.45540058384690235,
+    "f1": 0.5225158168961668,
+    "f2": 0.4800656500034193,
+    "specificity": 0.9896254883155161,
+    "false_positive_rate": 0.010374511684483848
+  },
+  "confusion_matrix": {
+    "true_negatives": 84611,
+    "false_positives": 887,
+    "false_negatives": 1679,
+    "true_positives": 1404
+  },
+  "unseen_categories": {
+    "total_occurrences": 13987,
+    "by_feature": {
+      "ProductCD": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "card1": {
+        "occurrences": 1210,
+        "distinct_values": 774,
+        "row_percentage": 1.365981
+      },
+      "card2": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "card3": {
+        "occurrences": 13,
+        "distinct_values": 5,
+        "row_percentage": 0.014676
+      },
+      "card4": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "card5": {
+        "occurrences": 21,
+        "distinct_values": 6,
+        "row_percentage": 0.023707
+      },
+      "card6": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "addr1": {
+        "occurrences": 2,
+        "distinct_values": 2,
+        "row_percentage": 0.002258
+      },
+      "addr2": {
+        "occurrences": 8,
+        "distinct_values": 4,
+        "row_percentage": 0.009031
+      },
+      "P_emaildomain": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "R_emaildomain": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "M1": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "M2": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "M3": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "M4": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "M5": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "M6": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "M7": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "M8": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "M9": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "id_12": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "id_13": {
+        "occurrences": 3667,
+        "distinct_values": 2,
+        "row_percentage": 4.139714
+      },
+      "id_14": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "id_15": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "id_16": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "id_17": {
+        "occurrences": 9,
+        "distinct_values": 3,
+        "row_percentage": 0.01016
+      },
+      "id_18": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "id_19": {
+        "occurrences": 29,
+        "distinct_values": 10,
+        "row_percentage": 0.032738
+      },
+      "id_20": {
+        "occurrences": 37,
+        "distinct_values": 12,
+        "row_percentage": 0.04177
+      },
+      "id_21": {
+        "occurrences": 61,
+        "distinct_values": 37,
+        "row_percentage": 0.068864
+      },
+      "id_22": {
+        "occurrences": 4,
+        "distinct_values": 2,
+        "row_percentage": 0.004516
+      },
+      "id_23": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "id_24": {
+        "occurrences": 11,
+        "distinct_values": 1,
+        "row_percentage": 0.012418
+      },
+      "id_25": {
+        "occurrences": 67,
+        "distinct_values": 25,
+        "row_percentage": 0.075637
+      },
+      "id_26": {
+        "occurrences": 12,
+        "distinct_values": 6,
+        "row_percentage": 0.013547
+      },
+      "id_27": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "id_28": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "id_29": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "id_30": {
+        "occurrences": 143,
+        "distinct_values": 4,
+        "row_percentage": 0.161434
+      },
+      "id_31": {
+        "occurrences": 8068,
+        "distinct_values": 19,
+        "row_percentage": 9.108048
+      },
+      "id_32": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "id_33": {
+        "occurrences": 125,
+        "distinct_values": 50,
+        "row_percentage": 0.141114
+      },
+      "id_34": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "id_35": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "id_36": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "id_37": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "id_38": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "DeviceType": {
+        "occurrences": 0,
+        "distinct_values": 0,
+        "row_percentage": 0.0
+      },
+      "DeviceInfo": {
+        "occurrences": 500,
+        "distinct_values": 155,
+        "row_percentage": 0.564455
+      }
+    }
+  },
+  "artifacts": {
+    "model": "artifacts/models/ieee_cis_xgb_corrected_frozen.json",
+    "predictions": "artifacts/predictions/ieee_cis_corrected_internal_test_retrospective.parquet",
+    "freeze_record": "research/experiments/ieee_cis_corrected_model_freeze.json"
+  },
+  "evaluation_controls": {
+    "model_modified": false,
+    "threshold_modified": false,
+    "threshold_selected_using_internal_test": false,
+    "model_selected_using_internal_test": false,
+    "designation": "retrospective diagnostic only"
+  }
+}

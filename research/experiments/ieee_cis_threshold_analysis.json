@@ -1,0 +1,120 @@
+{
+  "experiment": "IEEE-CIS validation threshold analysis",
+  "validation_rows": 88581,
+  "validation_fraud_rows": 3042,
+  "average_precision": 0.6201804079964496,
+  "roc_auc": 0.920305732487895,
+  "threshold_selection_dataset": "validation_only",
+  "operating_points": {
+    "threshold_0_50": {
+      "threshold": 0.5,
+      "precision": 0.881181,
+      "recall": 0.392505,
+      "f1": 0.543098,
+      "f2": 0.44147,
+      "TP": 1194,
+      "FP": 161,
+      "FN": 1848,
+      "TN": 85378,
+      "predicted_fraud": 1355
+    },
+    "maximum_f1": {
+      "threshold": 0.19959031,
+      "precision": 0.710503,
+      "recall": 0.529257,
+      "f1": 0.606631,
+      "f2": 0.557711,
+      "TP": 1610,
+      "FP": 656,
+      "FN": 1432,
+      "TN": 84883,
+      "predicted_fraud": 2266
+    },
+    "maximum_f2": {
+      "threshold": 0.07765608,
+      "precision": 0.45677,
+      "recall": 0.644313,
+      "f1": 0.53457,
+      "f2": 0.595419,
+      "TP": 1960,
+      "FP": 2331,
+      "FN": 1082,
+      "TN": 83208,
+      "predicted_fraud": 4291
+    },
+    "max_recall_precision_at_least_80": {
+      "threshold": 0.29870579,
+      "precision": 0.800337,
+      "recall": 0.469099,
+      "f1": 0.591503,
+      "f2": 0.511433,
+      "TP": 1427,
+      "FP": 356,
+      "FN": 1615,
+      "TN": 85183,
+      "predicted_fraud": 1783
+    },
+    "max_recall_precision_at_least_90": {
+      "threshold": 0.57974142,
+      "precision": 0.900493,
+      "recall": 0.359961,
+      "f1": 0.514326,
+      "f2": 0.409071,
+      "TP": 1095,
+      "FP": 121,
+      "FN": 1947,
+      "TN": 85418,
+      "predicted_fraud": 1216
+    },
+    "max_recall_precision_at_least_95": {
+      "threshold": 0.8686825,
+      "precision": 0.95,
+      "recall": 0.224852,
+      "f1": 0.363636,
+      "f2": 0.265363,
+      "TP": 684,
+      "FP": 36,
+      "FN": 2358,
+      "TN": 85503,
+      "predicted_fraud": 720
+    },
+    "max_precision_recall_at_least_50": {
+      "threshold": 0.24640998,
+      "precision": 0.769737,
+      "recall": 0.5,
+      "f1": 0.606218,
+      "f2": 0.537684,
+      "TP": 1521,
+      "FP": 455,
+      "FN": 1521,
+      "TN": 85084,
+      "predicted_fraud": 1976
+    },
+    "max_precision_recall_at_least_60": {
+      "threshold": 0.10592139,
+      "precision": 0.538008,
+      "recall": 0.600263,
+      "f1": 0.567433,
+      "f2": 0.586686,
+      "TP": 1826,
+      "FP": 1568,
+      "FN": 1216,
+      "TN": 83971,
+      "predicted_fraud": 3394
+    },
+    "max_precision_recall_at_least_70": {
+      "threshold": 0.04903271,
+      "precision": 0.345661,
+      "recall": 0.700526,
+      "f1": 0.462909,
+      "f2": 0.581192,
+      "TP": 2131,
+      "FP": 4034,
+      "FN": 911,
+      "TN": 81505,
+      "predicted_fraud": 6165
+    }
+  },
+  "internal_test_accessed": false,
+  "official_test_accessed": false
+}

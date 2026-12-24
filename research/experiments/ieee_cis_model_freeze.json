@@ -1,0 +1,55 @@
+{
+  "experiment": "FraudShield AI IEEE-CIS model freeze",
+  "status": "frozen_before_internal_test_evaluation",
+  "selected_model": {
+    "name": "XGBoost IEEE-CIS extended baseline",
+    "model_path": "artifacts/models/ieee_cis_xgb_frozen.json",
+    "categories_path": "artifacts/models/ieee_cis_xgb_frozen_categories.json",
+    "model_sha256": "5ea2202eb79811a17b34072b8a386817551fd06a2ea40f2e608c60d4ac5af993",
+    "categories_sha256": "df028a0df6ed1661e2afcaa26beb4213015f8a14ff6be80fdc25d73123c235ab",
+    "best_iteration": 1518,
+    "validation_average_precision": 0.6247054941930088,
+    "validation_roc_auc": 0.9177521645066813
+  },
+  "primary_threshold": {
+    "value": 0.23130467534065247,
+    "selection_rule": "maximum_validation_f1",
+    "validation_metrics": {
+      "threshold": 0.23130467534065247,
+      "precision": 0.7786843447220806,
+      "recall": 0.5019723865877712,
+      "f1": 0.6104337397561463,
+      "f2": 0.5403779460683701,
+      "TP": 1527,
+      "FP": 434,
+      "FN": 1515,
+      "TN": 85105,
+      "predicted_fraud": 1961
+    }
+  },
+  "secondary_threshold_candidate": {
+    "value": 0.2632950246334076,
+    "selection_rule": "maximum_recall_with_precision_at_least_80_percent",
+    "validation_metrics": {
+      "threshold": 0.2632950246334076,
+      "precision": 0.8001080497028633,
+      "recall": 0.48685075608152534,
+      "f1": 0.6053545881872063,
+      "f2": 0.5282117126756545,
+      "TP": 1481,
+      "FP": 370,
+      "FN": 1561,
+      "TN": 85169,
+      "predicted_fraud": 1851
+    }
+  },
+  "validation_prediction_artifact": "artifacts/predictions/ieee_cis_xgb_baseline_extended_validation.parquet",
+  "feature_count": 432,
+  "evaluation_protocol": {
+    "threshold_selected_on": "validation",
+    "model_selected_on": "validation",
+    "internal_test_status": "untouched_and_reserved_for_final_evaluation",
+    "official_test_status": "unlabeled_and_reserved_for_inference",
+    "no_threshold_adjustment_after_internal_test": true
+  }
+}

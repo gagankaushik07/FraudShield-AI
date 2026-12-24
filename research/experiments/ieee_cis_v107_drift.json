@@ -1,0 +1,62 @@
+{
+  "train": {
+    "rows": 413378,
+    "fraud": 14538,
+    "values": {
+      "1.0": {
+        "count": 413378,
+        "fraud": 14538,
+        "fraud_rate_pct": 3.51688,
+        "population_pct": 100.0
+      }
+    }
+  },
+  "validation": {
+    "rows": 88581,
+    "fraud": 3042,
+    "values": {
+      "0.0": {
+        "count": 187,
+        "fraud": 3,
+        "fraud_rate_pct": 1.60428,
+        "population_pct": 0.21111
+      },
+      "1.0": {
+        "count": 88155,
+        "fraud": 3028,
+        "fraud_rate_pct": 3.43486,
+        "population_pct": 99.51908
+      },
+      "MISSING": {
+        "count": 239,
+        "fraud": 11,
+        "fraud_rate_pct": 4.60251,
+        "population_pct": 0.26981
+      }
+    }
+  },
+  "internal_test": {
+    "rows": 88581,
+    "fraud": 3083,
+    "values": {
+      "0.0": {
+        "count": 61,
+        "fraud": 0,
+        "fraud_rate_pct": 0.0,
+        "population_pct": 0.06886
+      },
+      "1.0": {
+        "count": 88445,
+        "fraud": 3077,
+        "fraud_rate_pct": 3.479,
+        "population_pct": 99.84647
+      },
+      "MISSING": {
+        "count": 75,
+        "fraud": 6,
+        "fraud_rate_pct": 8.0,
+        "population_pct": 0.08467
+      }
+    }
+  }
+}

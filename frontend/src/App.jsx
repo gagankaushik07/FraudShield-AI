@@ -19,18 +19,22 @@ import {
   Cpu,
   Database,
   Gauge,
+  Globe,
   Info,
+  MapPin,
   LayoutDashboard,
   LockKeyhole,
   Menu,
   Network,
   RefreshCw,
   Search,
+  Server,
   Shield,
   ShieldCheck,
   ShieldAlert,
   SlidersHorizontal,
   Target,
+  Wifi,
   X,
   Zap,
 } from "lucide-react";
@@ -50,6 +54,7 @@ const NAVIGATION = [
   { id: "explainability", label: "Explainable AI", icon: Brain, group: "INTELLIGENCE" },
   { id: "graph", label: "Network graph", icon: Network, group: "INTELLIGENCE" },
   { id: "model", label: "Model governance", icon: Cpu, group: "SYSTEM" },
+  { id: "infrastructure", label: "Global infrastructure", icon: Globe, group: "SYSTEM" },
 ];
 
 const PAGE_META = {
@@ -76,6 +81,10 @@ const PAGE_META = {
   model: {
     title: "Model governance",
     subtitle: "Model configuration, calibration quality and evaluation policy.",
+  },
+  infrastructure: {
+    title: "Global infrastructure",
+    subtitle: "Actual hosting region, API availability and browser-measured response time.",
   },
 };
 
@@ -2601,6 +2610,269 @@ function InvestigationWorkbenchPage({ threshold }) {
   );
 }
 
+
+function InfrastructurePage() {
+  const [measurement, setMeasurement] = useState({
+    loading: true,
+    status: "checking",
+    roundTripMs: null,
+    checkedAt: null,
+    health: null,
+    error: "",
+  });
+
+  const checkHealth = useCallback(async () => {
+    setMeasurement((current) => ({ ...current, loading: true, error: "" }));
+    const startedAt = performance.now();
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 35000);
+
+    try {
+      const response = await fetch("/api/health", {
+        cache: "no-store",
+        headers: { Accept: "application/json" },
+        signal: controller.signal,
+      });
+      const payload = await response.json();
+      const roundTripMs = performance.now() - startedAt;
+
+      if (!response.ok) {
+        throw new Error("Health endpoint returned HTTP " + response.status + ".");
+      }
+
+      setMeasurement({
+        loading: false,
+        status: payload.status === "healthy" ? "healthy" : "degraded",
+        roundTripMs,
+        checkedAt: new Date().toISOString(),
+        health: payload,
+        error: "",
+      });
+    } catch (error) {
+      setMeasurement((current) => ({
+        ...current,
+        loading: false,
+        status: "unreachable",
+        roundTripMs: null,
+        checkedAt: new Date().toISOString(),
+        error: error.name === "AbortError"
+          ? "The API check timed out. The free service may be waking from an idle period."
+          : error.message || "The public health endpoint could not be reached.",
+      }));
+    } finally {
+      window.clearTimeout(timeoutId);
+    }
+  }, []);
+
+  useEffect(() => {
+    checkHealth();
+  }, [checkHealth]);
+
+  const assets = Object.entries(measurement.health?.assets || {});
+  const readyAssets = assets.filter(([, ready]) => Boolean(ready)).length;
+  const healthLabel = measurement.status === "healthy"
+    ? "HEALTHY"
+    : measurement.status === "degraded"
+      ? "DEGRADED"
+      : measurement.status === "unreachable"
+        ? "UNREACHABLE"
+        : "CHECKING";
+  const latencyLabel = measurement.roundTripMs === null
+    ? "—"
+    : measurement.roundTripMs >= 1000
+      ? (measurement.roundTripMs / 1000).toFixed(2) + " s"
+      : measurement.roundTripMs.toFixed(0) + " ms";
+  const checkedLabel = measurement.checkedAt
+    ? new Intl.DateTimeFormat("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+      }).format(new Date(measurement.checkedAt))
+    : "Not checked";
+  const currentHost = typeof window !== "undefined" ? window.location.host : "Public deployment";
+
+  return (
+    <div className="page-content infra-page">
+      <div className="infra-intro">
+        <div>
+          <div className="infra-kicker"><span /> DEPLOYMENT TOPOLOGY <i /> PUBLIC SERVICE STATUS</div>
+          <h2>Global infrastructure</h2>
+          <p>Explore where this research application is hosted and measure the response from your browser to its API.</p>
+        </div>
+        <button className="infra-refresh-button" type="button" onClick={checkHealth} disabled={measurement.loading}>
+          <RefreshCw size={14} className={measurement.loading ? "spin" : ""} />
+          {measurement.loading ? "CHECKING SERVICE" : "RUN LIVE CHECK"}
+        </button>
+      </div>
+
+      <div className="infra-status-grid">
+        <article className={"infra-stat-card " + measurement.status}>
+          <div className="infra-stat-top"><span>API HEALTH</span><Activity size={16} /></div>
+          <strong>{healthLabel}</strong>
+          <small>{measurement.health?.project || "FraudShield AI API"}</small>
+        </article>
+        <article className="infra-stat-card">
+          <div className="infra-stat-top"><span>YOUR API ROUND-TRIP</span><Wifi size={16} /></div>
+          <strong className="infra-mono">{latencyLabel}</strong>
+          <small>Measured from this browser</small>
+        </article>
+        <article className="infra-stat-card">
+          <div className="infra-stat-top"><span>HOSTING REGION</span><MapPin size={16} /></div>
+          <strong>Singapore</strong>
+          <small>Render web service region</small>
+        </article>
+        <article className="infra-stat-card">
+          <div className="infra-stat-top"><span>MODEL ASSETS</span><Server size={16} /></div>
+          <strong>{assets.length ? readyAssets + "/" + assets.length : "—"}</strong>
+          <small>{assets.length ? "Required files available" : "Awaiting health response"}</small>
+        </article>
+      </div>
+
+      <div className="infra-main-grid">
+        <section className="infra-panel infra-globe-panel">
+          <div className="infra-panel-heading">
+            <div>
+              <span className="infra-overline">PUBLIC INTERNET → SINGAPORE</span>
+              <h3>Hosting region visualization</h3>
+            </div>
+            <span className="infra-single-node"><i /> ONE DEPLOYED REGION</span>
+          </div>
+
+          <div className="infra-globe-stage">
+            <div className="infra-orbit infra-orbit-a"><span /></div>
+            <div className="infra-orbit infra-orbit-b"><span /></div>
+            <svg className="infra-globe-svg" viewBox="0 0 460 460" role="img" aria-label="Stylized globe with the single Render hosting marker located in Singapore">
+              <defs>
+                <radialGradient id="infraOcean" cx="34%" cy="27%" r="78%">
+                  <stop offset="0%" stopColor="#174e55" />
+                  <stop offset="58%" stopColor="#0b303a" />
+                  <stop offset="100%" stopColor="#06171f" />
+                </radialGradient>
+                <linearGradient id="infraLand" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#5b9d8c" />
+                  <stop offset="100%" stopColor="#285d5a" />
+                </linearGradient>
+                <clipPath id="infraGlobeClip">
+                  <circle cx="230" cy="230" r="174" />
+                </clipPath>
+              </defs>
+              <circle cx="230" cy="230" r="180" fill="url(#infraOcean)" stroke="#347c7c" strokeWidth="1.2" />
+              <g clipPath="url(#infraGlobeClip)">
+                <g className="infra-graticule">
+                  <ellipse cx="230" cy="230" rx="169" ry="42" />
+                  <ellipse cx="230" cy="230" rx="169" ry="88" />
+                  <ellipse cx="230" cy="230" rx="169" ry="132" />
+                  <ellipse cx="230" cy="230" rx="54" ry="169" />
+                  <ellipse cx="230" cy="230" rx="108" ry="169" />
+                  <ellipse cx="230" cy="230" rx="145" ry="169" />
+                  <path d="M54 230 H406" />
+                </g>
+                <g className="infra-land">
+                  <path d="M76 128 L92 104 117 91 143 98 158 116 178 124 181 143 163 154 156 173 139 178 128 195 108 187 100 166 82 157Z" />
+                  <path d="M148 197 L165 203 177 223 173 244 187 264 177 291 167 319 157 343 143 327 139 302 128 280 135 256 125 234 132 214Z" />
+                  <path d="M205 137 L220 122 237 125 247 139 239 151 222 153Z" />
+                  <path d="M216 158 L238 151 256 166 263 190 253 216 247 241 230 260 216 242 209 220 198 195 202 174Z" />
+                  <path d="M245 121 L273 106 305 109 325 121 350 126 371 145 365 163 344 169 327 158 310 165 294 154 276 160 261 145Z" />
+                  <path d="M289 171 L307 164 326 173 337 192 326 205 312 197 299 207 284 194Z" />
+                  <path d="M330 271 L351 262 372 272 383 288 370 302 348 300 333 289Z" />
+                  <path d="M390 213 L400 209 406 223 400 239 390 232Z" />
+                </g>
+                <path className="infra-route-line" d="M114 310 Q204 104 322 229" />
+                <circle className="infra-route-pulse" r="4" cx="0" cy="0">
+                  <animateMotion dur="5.5s" repeatCount="indefinite" path="M114 310 Q204 104 322 229" />
+                </circle>
+                <circle className="infra-singapore-halo" cx="322" cy="229" r="15" />
+                <circle className="infra-singapore-core" cx="322" cy="229" r="4.5" />
+              </g>
+              <circle cx="230" cy="230" r="180" fill="none" stroke="rgba(116,225,203,.38)" strokeWidth="1.2" />
+              <path d="M320 229 L350 211 L385 211" fill="none" stroke="#7be5c9" strokeWidth="1.2" strokeDasharray="3 4" />
+              <rect x="344" y="190" width="92" height="39" rx="7" fill="#0a2026" stroke="#347a71" />
+              <text x="352" y="205" fill="#91edcf" fontSize="8" fontWeight="800" letterSpacing="1">SINGAPORE</text>
+              <text x="352" y="218" fill="#83aaa5" fontSize="7">Render region</text>
+            </svg>
+            <div className="infra-globe-caption"><span className="infra-pulse-dot" /> SINGLE PUBLIC WEB-SERVICE REGION</div>
+          </div>
+
+          <div className="infra-globe-legend">
+            <span><i className="infra-legend-server" /> Verified hosting region</span>
+            <span><i className="infra-legend-path" /> Illustrative animated path</span>
+            <span><i className="infra-legend-grid" /> Geographic reference grid</span>
+          </div>
+        </section>
+
+        <section className="infra-panel infra-service-panel">
+          <div className="infra-panel-heading">
+            <div><span className="infra-overline">DEPLOYMENT DETAILS</span><h3>Live service footprint</h3></div>
+            <Server size={17} />
+          </div>
+          <div className="infra-service-list">
+            <div><span>Platform</span><strong>Render</strong></div>
+            <div><span>Region</span><strong>Singapore</strong></div>
+            <div><span>Service type</span><strong>Docker web service</strong></div>
+            <div><span>Public protocol</span><strong>HTTPS</strong></div>
+            <div><span>Current browser host</span><strong className="infra-host-value">{currentHost}</strong></div>
+            <div><span>Health endpoint</span><strong className="infra-host-value">/api/health</strong></div>
+            <div><span>Last check</span><strong>{checkedLabel}</strong></div>
+          </div>
+          <div className={"infra-health-note " + measurement.status}>
+            {measurement.status === "healthy" ? <CheckCircle2 size={16} /> : <AlertTriangle size={16} />}
+            <span>
+              {measurement.status === "healthy"
+                ? "The API reports healthy and all required deployment assets are present."
+                : measurement.status === "degraded"
+                  ? "The API responded, but one or more required assets are unavailable."
+                  : measurement.status === "unreachable"
+                    ? measurement.error
+                    : "A live request is being made to the public API health endpoint."}
+            </span>
+          </div>
+        </section>
+      </div>
+
+      <section className="infra-panel infra-flow-panel">
+        <div className="infra-panel-heading">
+          <div><span className="infra-overline">REQUEST PATH</span><h3>How a visitor reaches FraudShield AI</h3></div>
+          <span className="infra-flow-caption">One deployment · one region</span>
+        </div>
+        <div className="infra-flow">
+          <article><span className="infra-flow-icon"><Globe size={17} /></span><b>01</b><strong>Visitor browser</strong><small>Opens the public HTTPS address</small></article>
+          <span className="infra-flow-arrow">→</span>
+          <article><span className="infra-flow-icon"><ShieldCheck size={17} /></span><b>02</b><strong>Public HTTPS</strong><small>Encrypted connection to the service</small></article>
+          <span className="infra-flow-arrow">→</span>
+          <article><span className="infra-flow-icon"><Server size={17} /></span><b>03</b><strong>Render · Singapore</strong><small>Single deployed Docker web service</small></article>
+          <span className="infra-flow-arrow">→</span>
+          <article><span className="infra-flow-icon"><Activity size={17} /></span><b>04</b><strong>React + FastAPI</strong><small>Dashboard and API in the application</small></article>
+          <span className="infra-flow-arrow">→</span>
+          <article><span className="infra-flow-icon"><Database size={17} /></span><b>05</b><strong>Model assets</strong><small>Packaged model, reports and graph data</small></article>
+        </div>
+      </section>
+
+      {assets.length > 0 && (
+        <section className="infra-panel infra-assets-panel">
+          <div className="infra-panel-heading">
+            <div><span className="infra-overline">BACKEND HEALTH RESPONSE</span><h3>Required model and data assets</h3></div>
+            <span className={"infra-asset-summary " + (readyAssets === assets.length ? "ready" : "degraded")}>{readyAssets}/{assets.length} READY</span>
+          </div>
+          <div className="infra-asset-grid">
+            {assets.map(([name, ready]) => (
+              <div className="infra-asset-row" key={name}>
+                <i className={ready ? "ready" : "missing"} />
+                <span>{name.replaceAll("_", " ")}</span>
+                <strong>{ready ? "AVAILABLE" : "MISSING"}</strong>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <div className="infra-footnotes">
+        <p><strong>Latency methodology:</strong> the number above is the elapsed time for this browser to send a request to <code>/api/health</code> and receive and parse the response. It includes network transit, browser overhead and server response time; it is not a one-way ping or a pure network measurement. A sleeping free instance may take longer to respond while waking.</p>
+        <p><strong>Geography and traffic:</strong> Singapore is the configured Render deployment region. The animated route is illustrative, not a live packet trace. This page does not collect visitor GPS coordinates, infer visitor locations, count worldwide users or claim globally distributed servers.</p>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const [page, setPage] = useState("overview");
   const [health, setHealth] = useState(null);
@@ -2809,6 +3081,7 @@ export default function App() {
           )}
           {page === "graph" && <GraphPage />}
           {page === "model" && <ModelPage model={model} overview={overview} />}
+          {page === "infrastructure" && <InfrastructurePage />}
         </main>
 
         <footer className="app-footer fs-footer soc-footer">

@@ -11,7 +11,7 @@ import threading
 from datetime import datetime, timezone
 from time import monotonic
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urljoin
 from urllib.request import Request, urlopen
 
 
@@ -103,7 +103,7 @@ def _fetch_unit(unit_key: str) -> dict:
 
             observations.extend(row for row in rows if isinstance(row, dict))
             meta = payload.get("meta", {}) if isinstance(payload, dict) else {}
-            next_url = meta.get("next")
+            next_url = urljoin(UNODC_BASE, meta.get("next")) if meta.get("next") else None
             if not next_url:
                 break
 

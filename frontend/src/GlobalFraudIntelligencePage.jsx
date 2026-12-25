@@ -834,8 +834,30 @@ export default function GlobalFraudIntelligencePage() {
             </div>
           )}
 
+          <div className="gfi-country-source-section">
+            <div className="gfi-country-source-head">
+              <span className="gfi-section-kicker">FBI IC3 · 2025 INTERNATIONAL REPORT</span>
+              <a href="https://www.ic3.gov/annualreport/reports" target="_blank" rel="noreferrer">Open report <ExternalLink size={10} /></a>
+            </div>
+            <div className="gfi-country-source-metrics">
+              <div><strong>{selectedIc3Complainant ? formatNumber(selectedIc3Complainant[2], 0) : "Not in top 20"}</strong><span>Foreign complainant records</span></div>
+              <div><strong>{selectedIc3WireDestination ? formatNumber(selectedIc3WireDestination[2], 0) : "Not in top 10"}</strong><span>Reported fraudulent wire destinations</span></div>
+            </div>
+            <p>These are published IC3 country tables, not the location of the crime or a complete national fraud count. Absence from a top-country table is not zero.</p>
+          </div>
+          <div className="gfi-country-source-section">
+            <div className="gfi-country-source-head">
+              <span className="gfi-section-kicker">ECB PAY · HALF-YEARLY</span>
+              <a href={ECB_PAY_URL} target="_blank" rel="noreferrer">Open dataset <ExternalLink size={10} /></a>
+            </div>
+            <div className="gfi-country-source-metrics">
+              <div><strong>{selectedEcbRecord ? formatNumber(selectedEcbRecord.value, 2) : "No observation"}</strong><span>Fraudulent credit-transfer value · EUR million</span></div>
+              <div><strong>{selectedEcbRecord?.period || "—"}</strong><span>Latest available ECB reference period</span></div>
+            </div>
+            <p>ECB PAY covers eligible European reference areas only; this series is the value of fraudulent credit transfers sent by the payer's PSP, not a fraud-offence count.</p>
+          </div>
           <div className="gfi-country-foot">
-            <span><Database size={12} /> Sources: UNODC + FBI IC3</span>
+            <span><Database size={12} /> Sources: UNODC · FBI IC3 · ECB PAY</span>
             <span><Clock3 size={12} /> Retrieved: {lastRetrieved}</span>
             <a href={SOURCE_URL} target="_blank" rel="noreferrer">Open source report <ExternalLink size={11} /></a>
           </div>

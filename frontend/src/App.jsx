@@ -2625,7 +2625,7 @@ function InfrastructurePage() {
     setMeasurement((current) => ({ ...current, loading: true, error: "" }));
     const startedAt = performance.now();
     const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 35000);
+    const timeoutId = window.setTimeout(() => controller.abort(), 60000);
 
     try {
       const response = await fetch("/api/health", {

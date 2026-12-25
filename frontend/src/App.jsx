@@ -71,8 +71,8 @@ const NAVIGATION = [
 
 const PAGE_META = {
   overview: {
-    title: "Risk intelligence",
-    subtitle: "Command center for fraud-risk monitoring and held-out evaluation.",
+    title: "FraudShield AI",
+    subtitle: "Research platform for financial fraud detection using XGBoost, GraphSAGE, transaction-network analysis and explainable AI.",
   },
   transactions: {
     title: "Transaction explorer",
@@ -2735,8 +2735,8 @@ export default function App() {
         <div className="brand">
           <div className="brand-mark"><Shield size={22} /></div>
           <div className="brand-copy">
-            <strong>FRAUD<span>SHIELD</span></strong>
-            <small>FINANCIAL CRIME INTELLIGENCE</small>
+            <strong>FRAUD<span>SHIELD AI</span></strong>
+            <small>AI FINANCIAL FRAUD INTELLIGENCE</small>
           </div>
           <button className="mobile-close icon-button" onClick={() => setSidebarOpen(false)}><X size={18} /></button>
         </div>
@@ -2807,7 +2807,13 @@ export default function App() {
         <main className="main-content fs-main-content soc-main-content">
           <div className={`page-heading fs-page-heading soc-page-heading ${page === "overview" ? "soc-overview-heading" : ""}`}>
             <div>
-              <span className="heading-kicker">{page === "global-intelligence" ? "GLOBAL PUBLIC DATA / DEPLOYMENT STATUS" : "SYNTHETIC PAYSIM DATA / RETROSPECTIVE MODEL WORKSPACE"}</span>
+              <span className="heading-kicker">
+                {page === "overview"
+                  ? "AI FINANCIAL FRAUD DETECTION / GRAPH MACHINE LEARNING RESEARCH"
+                  : page === "global-intelligence"
+                    ? "GLOBAL PUBLIC DATA / DEPLOYMENT STATUS"
+                    : "SYNTHETIC PAYSIM DATA / RETROSPECTIVE MODEL WORKSPACE"}
+              </span>
               <h1>{currentMeta.title}</h1>
               <p>{currentMeta.subtitle}</p>
             </div>

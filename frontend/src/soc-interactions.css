@@ -348,3 +348,15 @@
   .soc-main-content .cytoscape-wrap::after { animation:none !important; }
   .soc-sidebar.sidebar, *, *::before, *::after { transition-duration:.01ms !important; animation-duration:.01ms !important; }
 }
+
+.soc-sidebar .soc-workspace-trigger {
+  width:100%;
+  color:inherit;
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+}
+.soc-sidebar .soc-workspace-trigger:hover {
+  border-color:rgba(112,224,208,.28);
+  background:linear-gradient(140deg,rgba(32,65,67,.82),rgba(16,39,43,.9));
+}

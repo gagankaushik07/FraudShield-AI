@@ -2777,7 +2777,11 @@ export default function App() {
             </div>
             <div className="heading-model">
               <span className="model-status-dot" />
-              <div><strong>XGBoost eta 0.05</strong><small>Primary detection model</small></div>
+              <div>
+                {page === "global-intelligence"
+                  ? <><strong>PUBLIC DATA LAYERS</strong><small>UNODC · FBI IC3 · ECB · INTERPOL</small></>
+                  : <><strong>XGBoost eta 0.05</strong><small>Primary detection model · PaySim research</small></>}
+              </div>
             </div>
           </div>
 

@@ -14,8 +14,9 @@ import {
   Info,
   MapPin,
   RefreshCw,
-  Search,
+  Server,
   ShieldCheck,
+  Wifi,
 } from "lucide-react";
 import "./global-intelligence.css";
 
@@ -124,10 +125,10 @@ export default function GlobalFraudIntelligencePage() {
   const [mapData, setMapData] = useState(null);
   const [selectedIso, setSelectedIso] = useState("IND");
   const [countryProfile, setCountryProfile] = useState(null);
-  const [indicator, setIndicator] = useState("fraud");
+  const [dataLayer, setDataLayer] = useState("unodc_fraud");
+  const indicator = dataLayer === "unodc_cyber_fraud" ? "cyber_fraud" : "fraud";
   const [unit, setUnit] = useState("rate");
   const [year, setYear] = useState("latest");
-  const [countrySearch, setCountrySearch] = useState("India");
   const [loadingMap, setLoadingMap] = useState(true);
   const [loadingProfile, setLoadingProfile] = useState(false);
   const [sourceError, setSourceError] = useState("");
@@ -135,6 +136,14 @@ export default function GlobalFraudIntelligencePage() {
   const [globeStatus, setGlobeStatus] = useState("loading");
   const [hoveredCountry, setHoveredCountry] = useState(null);
   const [sourceTimestamp, setSourceTimestamp] = useState(null);
+  const [infrastructure, setInfrastructure] = useState({
+    loading: true,
+    status: "checking",
+    roundTripMs: null,
+    checkedAt: null,
+    health: null,
+    error: "",
+  });
 
   const countryOptions = useMemo(() => (
     [...countryFeatures]
@@ -146,25 +155,39 @@ export default function GlobalFraudIntelligencePage() {
       .sort((a, b) => a.name.localeCompare(b.name))
   ), [countryFeatures]);
 
+  const isUnodcLayer = dataLayer.startsWith("unodc_");
+  const activeMapCountries = useMemo(() => {
+    if (isUnodcLayer) return mapData?.countries || [];
+    const rows = dataLayer === "ic3_complainants_2025"
+      ? IC3_2025_COMPLAINANTS
+      : IC3_2025_WIRE_DESTINATIONS;
+    const unitLabel = dataLayer === "ic3_complainants_2025"
+      ? "IC3 foreign complainants · 2025"
+      : "IC3 reported wire destinations · 2025";
+    return rows.map(([country, iso3, value]) => ({
+      country, iso3, value, value_str: null, status: "reported", year: 2025, unit: unitLabel,
+    }));
+  }, [dataLayer, isUnodcLayer, mapData]);
+
   const mapStats = useMemo(() => {
     const result = {};
-    for (const item of mapData?.countries || []) result[item.iso3] = item;
+    for (const item of activeMapCountries) result[item.iso3] = item;
     return result;
-  }, [mapData]);
+  }, [activeMapCountries]);
 
   const rankedCountries = useMemo(() => (
-    [...(mapData?.countries || [])].sort((a, b) => {
+    [...activeMapCountries].sort((a, b) => {
       const aValue = a.value === null || a.value === undefined ? -Infinity : Number(a.value);
       const bValue = b.value === null || b.value === undefined ? -Infinity : Number(b.value);
       return bValue - aValue || String(a.country || "").localeCompare(String(b.country || ""));
     })
-  ), [mapData]);
+  ), [activeMapCountries]);
 
   const reportedValues = useMemo(() => (
-    (mapData?.countries || [])
+    activeMapCountries
       .map((item) => Number(item.value))
       .filter((value) => Number.isFinite(value) && value >= 0)
-  ), [mapData]);
+  ), [activeMapCountries]);
 
   const maxMapValue = useMemo(
     () => (reportedValues.length ? Math.max(...reportedValues) : 0),
@@ -179,9 +202,43 @@ export default function GlobalFraudIntelligencePage() {
     || countryOptions.find((item) => item.iso3 === selectedIso)?.name
     || selectedIso;
 
+  const checkInfrastructure = useCallback(async () => {
+    setInfrastructure((current) => ({ ...current, loading: true, error: "" }));
+    const startedAt = performance.now();
+    try {
+      const response = await axios.get("/api/health", { timeout: 60000, headers: { Accept: "application/json" } });
+      const roundTripMs = performance.now() - startedAt;
+      setInfrastructure({
+        loading: false,
+        status: response.data?.status === "healthy" ? "healthy" : "degraded",
+        roundTripMs,
+        checkedAt: new Date().toISOString(),
+        health: response.data,
+        error: "",
+      });
+    } catch (error) {
+      setInfrastructure((current) => ({
+        ...current,
+        loading: false,
+        status: "unreachable",
+        roundTripMs: null,
+        checkedAt: new Date().toISOString(),
+        error: error.response?.data?.detail || error.message || "API health check failed.",
+      }));
+    }
+  }, []);
+
+  useEffect(() => { checkInfrastructure(); }, [checkInfrastructure]);
+
   const loadMapData = useCallback(async (signal) => {
     setLoadingMap(true);
     setSourceError("");
+    if (!isUnodcLayer) {
+      setMapData(null);
+      setSourceTimestamp(null);
+      setLoadingMap(false);
+      return;
+    }
     try {
       const response = await axios.get("/api/v1/intelligence/countries", {
         params: { indicator, unit, year },
@@ -198,7 +255,7 @@ export default function GlobalFraudIntelligencePage() {
     } finally {
       if (!signal?.aborted) setLoadingMap(false);
     }
-  }, [indicator, unit, year]);
+  }, [indicator, unit, year, isUnodcLayer]);
 
   useEffect(() => {
     let active = true;
@@ -315,7 +372,9 @@ export default function GlobalFraudIntelligencePage() {
             ? stat.value !== null && stat.value !== undefined
               ? formatNumber(stat.value, 2) + " " + (stat.unit || "")
               : stat.value_str || "Not reported / suppressed"
-            : "No UNODC observation in this map selection";
+            : isUnodcLayer
+              ? "No UNODC observation in this selection"
+              : "Not included in this published IC3 top-country table";
           const yearLabel = stat?.year ? " · " + stat.year : "";
           return '<div class="gfi-globe-tooltip"><strong>' +
             escapeTooltip(feature?.properties?.name || "Country") +
@@ -425,13 +484,12 @@ export default function GlobalFraudIntelligencePage() {
       }
       if (container) container.innerHTML = "";
     };
-  }, [countryFeatures]);
+  }, [countryFeatures, isUnodcLayer]);
 
   const chooseCountry = (iso3) => {
     const option = countryOptions.find((item) => item.iso3 === iso3);
     if (!option) return;
     setSelectedIso(option.iso3);
-    setCountrySearch(option.name);
     const feature = countryFeatures.find((item) => item?.properties?.iso_a3 === iso3);
     if (feature && globeRef.current) {
       const center = getCountryCenter(feature);
@@ -445,6 +503,20 @@ export default function GlobalFraudIntelligencePage() {
     }
   };
 
+  const infrastructureAssets = Object.entries(infrastructure.health?.assets || {});
+  const infrastructureReadyAssets = infrastructureAssets.filter(([, ready]) => Boolean(ready)).length;
+  const infrastructureLatency = infrastructure.roundTripMs === null
+    ? "—"
+    : infrastructure.roundTripMs >= 1000
+      ? (infrastructure.roundTripMs / 1000).toFixed(2) + " s"
+      : infrastructure.roundTripMs.toFixed(0) + " ms";
+  const infrastructureCheckedAt = infrastructure.checkedAt
+    ? new Intl.DateTimeFormat("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(new Date(infrastructure.checkedAt))
+    : "Not checked";
+  const currentHost = typeof window !== "undefined" ? window.location.host : "Public deployment";
+
+  const selectedIc3Complainant = IC3_2025_COMPLAINANTS.find((item) => item[1] === selectedIso);
+  const selectedIc3WireDestination = IC3_2025_WIRE_DESTINATIONS.find((item) => item[1] === selectedIso);
   const selectedFraud = countryProfile?.indicators?.fraud;
   const selectedCyber = countryProfile?.indicators?.cyber_fraud;
   const fraudRateSeries = countryProfile?.history?.fraud?.rate_per_100k || [];
@@ -521,22 +593,32 @@ export default function GlobalFraudIntelligencePage() {
       }).format(new Date(sourceTimestamp))
     : "Not available";
 
-  const metricLabel = indicator === "fraud" ? "Reported fraud" : "Cyber-related fraud";
-  const valueUnit = unit === "rate" ? "per 100,000 population" : "reported offences";
-  const numericCoverage = mapData?.countries_with_numeric_values ?? 0;
-  const totalGeoCountries = countryFeatures.length;
+  const metricLabel = dataLayer === "unodc_fraud"
+    ? "Reported fraud"
+    : dataLayer === "unodc_cyber_fraud"
+      ? "Cyber-related fraud"
+      : dataLayer === "ic3_complainants_2025"
+        ? "IC3 foreign complainants"
+        : "IC3 wire destinations";
+  const valueUnit = isUnodcLayer
+    ? (unit === "rate" ? "per 100,000 population" : "reported offences")
+    : "reported records · 2025";
+  const numericCoverage = activeMapCountries.filter((item) => item.value !== null && item.value !== undefined).length;
+  const observationCoverage = activeMapCountries.length;
+  const latestYear = isUnodcLayer ? mapData?.latest_year_in_result : 2025;
+  const totalGeoCountries = countryOptions.length;
 
   return (
     <div className="page-content gfi-page">
       <section className="gfi-hero">
         <div className="gfi-hero-copy">
           <div className="gfi-kicker"><span /> GLOBAL PUBLIC DATA <i /> COUNTRY-LEVEL INTELLIGENCE</div>
-          <h2>Global fraud intelligence</h2>
-          <p>Explore officially reported fraud statistics by country, inspect reporting periods and compare recorded trends from public sources.</p>
+          <h2>Global fraud intelligence & infrastructure</h2>
+          <p>One interactive Earth for country-level public fraud intelligence, source comparisons, reporting coverage and the live health of this deployment.</p>
           <div className="gfi-hero-badges">
-            <span><Database size={12} /> UNODC public statistics</span>
-            <span><Globe size={12} /> {totalGeoCountries || "—"} mapped country areas</span>
-            <span><ShieldCheck size={12} /> Source-attributed data</span>
+            <span><Database size={12} /> UNODC · FBI IC3 · ECB · INTERPOL</span>
+            <span><Globe size={12} /> {totalGeoCountries || "—"} countries in selector</span>
+            <span><ShieldCheck size={12} /> Separate source definitions</span>
           </div>
         </div>
         <div className="gfi-source-chip">
@@ -545,50 +627,68 @@ export default function GlobalFraudIntelligencePage() {
         </div>
       </section>
 
+      <section className="gfi-infrastructure-strip">
+        <div className="gfi-infrastructure-header">
+          <div>
+            <span className="gfi-section-kicker">GLOBAL INFRASTRUCTURE · LIVE DEPLOYMENT CHECK</span>
+            <h3>Application service health</h3>
+            <p>Hosting and API status are shown here without a second globe. The only geographic globe on this page is the country-intelligence globe below.</p>
+          </div>
+          <button type="button" onClick={checkInfrastructure} disabled={infrastructure.loading}>
+            <RefreshCw size={13} className={infrastructure.loading ? "spin" : ""} />
+            {infrastructure.loading ? "CHECKING" : "CHECK AGAIN"}
+          </button>
+        </div>
+        <div className="gfi-infrastructure-metrics">
+          <div><span>API HEALTH</span><strong className={infrastructure.status}>{infrastructure.status.toUpperCase()}</strong><small>{infrastructure.health?.project || "FraudShield AI API"}</small></div>
+          <div><span>BROWSER ROUND-TRIP</span><strong>{infrastructureLatency}</strong><small>Measured from this browser</small></div>
+          <div><span>HOSTING REGION</span><strong>Singapore</strong><small>Render web service region</small></div>
+          <div><span>MODEL ASSETS</span><strong>{infrastructureAssets.length ? infrastructureReadyAssets + "/" + infrastructureAssets.length : "—"}</strong><small>{infrastructureAssets.length ? "Required files available" : "Awaiting API response"}</small></div>
+        </div>
+        <div className="gfi-infrastructure-foot">
+          <span><Server size={12} /> Render · Docker web service · HTTPS</span>
+          <span><Wifi size={12} /> {currentHost}</span>
+          <span><Clock3 size={12} /> Last check: {infrastructureCheckedAt}</span>
+          <span><Database size={12} /> {infrastructure.health?.assets?.xgboost_model ? "XGBoost model asset available" : "Model asset status unavailable"}</span>
+        </div>
+        {infrastructure.error && <p className="gfi-infrastructure-error">{infrastructure.error}</p>}
+      </section>
+
       <section className="gfi-toolbar">
         <div className="gfi-control-group gfi-search-control">
-          <label htmlFor="gfi-country-search">SELECT A COUNTRY</label>
-          <div className="gfi-search-wrap">
-            <Search size={15} />
-            <input
-              id="gfi-country-search"
-              list="gfi-country-options"
-              value={countrySearch}
-              onChange={(event) => {
-                const value = event.target.value;
-                setCountrySearch(value);
-                const match = countryOptions.find(
-                  (item) => item.name.toLowerCase() === value.trim().toLowerCase()
-                    || item.iso3.toLowerCase() === value.trim().toLowerCase()
-                );
-                if (match) chooseCountry(match.iso3);
-              }}
-              placeholder="Search country or ISO-3 code"
-            />
-            <datalist id="gfi-country-options">
+          <label htmlFor="gfi-country-select">SELECT ANY COUNTRY · {countryOptions.length} AVAILABLE</label>
+          <div className="gfi-select-wrap">
+            <MapPin size={15} />
+            <select
+              id="gfi-country-select"
+              value={selectedIso}
+              onChange={(event) => chooseCountry(event.target.value)}
+            >
               {countryOptions.map((item) => (
-                <option key={item.iso3} value={item.name}>{item.iso3}</option>
+                <option key={item.iso3} value={item.iso3}>{item.name} · {item.iso3}</option>
               ))}
-            </datalist>
+            </select>
           </div>
         </div>
         <div className="gfi-control-group">
-          <label htmlFor="gfi-indicator">PUBLIC INDICATOR</label>
-          <select id="gfi-indicator" value={indicator} onChange={(event) => setIndicator(event.target.value)}>
-            <option value="fraud">Fraud (all reported)</option>
-            <option value="cyber_fraud">Fraud: cyber-related</option>
+          <label htmlFor="gfi-data-layer">DATA SOURCE / MAP LAYER</label>
+          <select id="gfi-data-layer" value={dataLayer} onChange={(event) => setDataLayer(event.target.value)}>
+            <option value="unodc_fraud">UNODC · Recorded fraud</option>
+            <option value="unodc_cyber_fraud">UNODC · Cyber-related fraud</option>
+            <option value="ic3_complainants_2025">FBI IC3 · Foreign complainants (2025)</option>
+            <option value="ic3_wire_destinations_2025">FBI IC3 · Wire destinations (2025)</option>
           </select>
         </div>
         <div className="gfi-control-group">
           <label htmlFor="gfi-unit">MEASUREMENT</label>
-          <select id="gfi-unit" value={unit} onChange={(event) => setUnit(event.target.value)}>
+          <select id="gfi-unit" value={unit} disabled={!isUnodcLayer} onChange={(event) => setUnit(event.target.value)}>
             <option value="rate">Rate per 100,000</option>
             <option value="count">Reported count</option>
           </select>
         </div>
         <div className="gfi-control-group">
           <label htmlFor="gfi-year">REPORTING YEAR</label>
-          <select id="gfi-year" value={year} onChange={(event) => setYear(event.target.value)}>
+          <select id="gfi-year" value={year} disabled={!isUnodcLayer} onChange={(event) => setYear(event.target.value)}>
             <option value="latest">Latest available per country</option>
             {Array.from({ length: 22 }, (_, index) => 2024 - index).map((yearValue) => (
               <option key={yearValue} value={String(yearValue)}>{yearValue}</option>
@@ -603,7 +703,7 @@ export default function GlobalFraudIntelligencePage() {
             <div>
               <span className="gfi-section-kicker">INTERACTIVE COUNTRY MAP</span>
               <h3>World reporting coverage</h3>
-              <p>Drag to rotate · Scroll to zoom · Select a country for its published profile</p>
+              <p>One globe · All {totalGeoCountries} selectable country areas · Drag to rotate · Scroll to zoom · Select any country for its available public records</p>
             </div>
             <div className="gfi-globe-live-indicator">
               <i className={globeStatus === "ready" ? "ready" : ""} />
@@ -636,15 +736,15 @@ export default function GlobalFraudIntelligencePage() {
             <div className="gfi-globe-map-tag">{metricLabel.toUpperCase()} · {valueUnit.toUpperCase()}</div>
           </div>
           <div className="gfi-map-legend">
-            <span><i className="gfi-legend-low" /> Lower reported value</span>
-            <span><i className="gfi-legend-mid" /> Mid-range reported value</span>
-            <span><i className="gfi-legend-high" /> Higher reported value</span>
-            <span><i className="gfi-legend-missing" /> No numeric observation</span>
+            <span><i className="gfi-legend-low" /> Lower listed value</span>
+            <span><i className="gfi-legend-mid" /> Mid-range listed value</span>
+            <span><i className="gfi-legend-high" /> Higher listed value</span>
+            <span><i className="gfi-legend-missing" /> No entry in selected source</span>
           </div>
           <div className="gfi-map-summary">
-            <div><strong>{numericCoverage.toLocaleString("en-IN")}</strong><span>countries with numeric values</span></div>
-            <div><strong>{mapData?.countries_with_observations ?? "—"}</strong><span>countries with an observation</span></div>
-            <div><strong>{mapData?.latest_year_in_result ?? "—"}</strong><span>latest year in this selection</span></div>
+            <div><strong>{numericCoverage.toLocaleString("en-IN")}</strong><span>numeric country records in this layer</span></div>
+            <div><strong>{observationCoverage || "—"}</strong><span>countries listed in selected source</span></div>
+            <div><strong>{latestYear ?? "—"}</strong><span>latest reporting year in this layer</span></div>
             <div><strong>{loadingMap ? "Updating" : "Loaded"}</strong><span>public source snapshot</span></div>
           </div>
           {(sourceError || mapError) && (
@@ -661,7 +761,7 @@ export default function GlobalFraudIntelligencePage() {
             <div>
               <span className="gfi-section-kicker">COUNTRY PROFILE</span>
               <h3>{selectedCountryName}</h3>
-              <p>{selectedIso} · UNODC reported observations</p>
+              <p>{selectedIso} · UNODC + FBI IC3 country source profile</p>
             </div>
             <span className="gfi-country-icon"><MapPin size={18} /></span>
           </div>
@@ -704,7 +804,7 @@ export default function GlobalFraudIntelligencePage() {
           )}
 
           <div className="gfi-country-foot">
-            <span><Database size={12} /> Source: UNODC</span>
+            <span><Database size={12} /> Sources: UNODC + FBI IC3</span>
             <span><Clock3 size={12} /> Retrieved: {lastRetrieved}</span>
             <a href={SOURCE_URL} target="_blank" rel="noreferrer">Open source report <ExternalLink size={11} /></a>
           </div>
@@ -842,8 +942,10 @@ export default function GlobalFraudIntelligencePage() {
           National reporting practices, offence definitions and coverage differ. The data describes officially recorded offences, not all fraud that occurred.
         </p>
         <p>
-          This public-intelligence workspace is separate from FraudShield AI's synthetic PaySim model evaluation. The Singapore marker identifies the actual Render hosting region only; it does not identify where fraud occurred.
-          No authorized live bank, card-network or payment-provider transactions are connected.
+          This is the consolidated public-intelligence and deployment workspace. UNODC provides country-level recorded offences; FBI IC3 provides published international complainant and destination tables; ECB PAY provides European payment-system statistics; INTERPOL provides global threat context. These measures retain their own definitions and are not added into one fraud score.
+        </p>
+        <p>
+          The Fraud Operations Center, transaction explorer, explainability and graph workspaces remain tied to the existing synthetic PaySim/XGBoost research data. UNODC/IC3/ECB/INTERPOL are aggregated statistical or threat-intelligence sources, not transaction-level records with the features and labels needed to run the trained model. They are not silently substituted into model predictions. No authorized live bank or payment-provider feed is connected.
         </p>
         {coverage?.country_count ? (
           <div className="gfi-coverage-foot">UNODC report coverage currently contains {coverage.country_count} country / territory entries with rate observations. {coverage.note}</div>

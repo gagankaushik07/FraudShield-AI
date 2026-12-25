@@ -883,7 +883,7 @@ export default function GlobalFraudIntelligencePage() {
         <div className="gfi-country-table-wrap">
           <table className="gfi-country-table">
             <thead>
-              <tr><th>Rank</th><th>Country</th><th>ISO-3</th><th>{isUnodcLayer ? (unit === "rate" ? "Rate per 100,000" : "Reported count") : isEcbLayer ? "Fraudulent transfer value · EUR million" : "Published report records"}</th><th>Year</th><th>Data status</th><th>Action</th></tr>
+              <tr><th>Rank</th><th>Country</th><th>ISO-3</th><th>{isUnodcLayer ? (unit === "rate" ? "Rate per 100,000" : "Reported count") : isEcbLayer ? "Fraudulent transfer value · EUR million" : "Published report records"}</th><th>{isEcbLayer ? "Year / period" : "Year"}</th><th>Data status</th><th>Action</th></tr>
             </thead>
             <tbody>
               {rankedCountries.map((item, index) => (

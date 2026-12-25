@@ -100,6 +100,7 @@ FraudShield-AI/
 ### Technology
 
 - **Frontend:** React, Vite, Tailwind CSS, Framer Motion, Lucide React
+- **Interface direction:** Dark SOC-style financial fraud operations workspace with account-network topology, model-signal monitoring and risk-ranked test records
 - **Visualization:** Apache ECharts, Cytoscape.js
 - **API:** FastAPI, Uvicorn, Pydantic
 - **Data/query:** DuckDB, PyArrow/Parquet

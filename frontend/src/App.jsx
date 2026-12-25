@@ -2485,7 +2485,7 @@ export default function App() {
           {page === "model" && <ModelPage model={model} overview={overview} />}
         </main>
 
-        <footer className="app-footer fs-footer">
+        <footer className="app-footer fs-footer soc-footer">
           <span><Shield size={13} /> FRAUDSHIELD AI</span>
           <span>Retrospective analytics <i /> API-powered intelligence workspace</span>
         </footer>

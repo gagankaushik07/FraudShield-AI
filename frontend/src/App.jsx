@@ -56,7 +56,6 @@ const NAVIGATION = [
   { id: "graph", label: "Network graph", icon: Network, group: "INTELLIGENCE" },
   { id: "global-intelligence", label: "Global fraud intelligence", icon: Globe, group: "INTELLIGENCE" },
   { id: "model", label: "Model governance", icon: Cpu, group: "SYSTEM" },
-  { id: "infrastructure", label: "Global infrastructure", icon: Globe, group: "SYSTEM" },
 ];
 
 const PAGE_META = {
@@ -81,16 +80,12 @@ const PAGE_META = {
     subtitle: "Explore pseudonymized transaction relationships and risk signals.",
   },
   "global-intelligence": {
-    title: "Global fraud intelligence",
-    subtitle: "Explore country-level fraud statistics from official public sources.",
+    title: "Global intelligence & infrastructure",
+    subtitle: "One world globe for public fraud data, country profiles, source coverage and live deployment health.",
   },
   model: {
     title: "Model governance",
     subtitle: "Model configuration, calibration quality and evaluation policy.",
-  },
-  infrastructure: {
-    title: "Global infrastructure",
-    subtitle: "Actual hosting region, API availability and browser-measured response time.",
   },
 };
 
@@ -2617,334 +2612,6 @@ function InvestigationWorkbenchPage({ threshold }) {
 }
 
 
-function InfrastructurePage() {
-  const [measurement, setMeasurement] = useState({
-    loading: true,
-    status: "checking",
-    roundTripMs: null,
-    checkedAt: null,
-    health: null,
-    error: "",
-  });
-
-  const checkHealth = useCallback(async () => {
-    setMeasurement((current) => ({ ...current, loading: true, error: "" }));
-    const startedAt = performance.now();
-    const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 60000);
-
-    try {
-      const response = await fetch("/api/health", {
-        cache: "no-store",
-        headers: { Accept: "application/json" },
-        signal: controller.signal,
-      });
-      const payload = await response.json();
-      const roundTripMs = performance.now() - startedAt;
-
-      if (!response.ok) {
-        throw new Error("Health endpoint returned HTTP " + response.status + ".");
-      }
-
-      setMeasurement({
-        loading: false,
-        status: payload.status === "healthy" ? "healthy" : "degraded",
-        roundTripMs,
-        checkedAt: new Date().toISOString(),
-        health: payload,
-        error: "",
-      });
-    } catch (error) {
-      setMeasurement((current) => ({
-        ...current,
-        loading: false,
-        status: "unreachable",
-        roundTripMs: null,
-        checkedAt: new Date().toISOString(),
-        error: error.name === "AbortError"
-          ? "The API check timed out. The free service may be waking from an idle period."
-          : error.message || "The public health endpoint could not be reached.",
-      }));
-    } finally {
-      window.clearTimeout(timeoutId);
-    }
-  }, []);
-
-  useEffect(() => {
-    checkHealth();
-  }, [checkHealth]);
-
-  const assets = Object.entries(measurement.health?.assets || {});
-  const readyAssets = assets.filter(([, ready]) => Boolean(ready)).length;
-  const healthLabel = measurement.status === "healthy"
-    ? "HEALTHY"
-    : measurement.status === "degraded"
-      ? "DEGRADED"
-      : measurement.status === "unreachable"
-        ? "UNREACHABLE"
-        : "CHECKING";
-  const latencyLabel = measurement.roundTripMs === null
-    ? "—"
-    : measurement.roundTripMs >= 1000
-      ? (measurement.roundTripMs / 1000).toFixed(2) + " s"
-      : measurement.roundTripMs.toFixed(0) + " ms";
-  const checkedLabel = measurement.checkedAt
-    ? new Intl.DateTimeFormat("en-IN", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-      }).format(new Date(measurement.checkedAt))
-    : "Not checked";
-  const currentHost = typeof window !== "undefined" ? window.location.host : "Public deployment";
-
-  return (
-    <div className="page-content infra-page">
-      <div className="infra-intro">
-        <div>
-          <div className="infra-kicker"><span /> DEPLOYMENT TOPOLOGY <i /> PUBLIC SERVICE STATUS</div>
-          <h2>Global infrastructure</h2>
-          <p>Explore where this research application is hosted and measure the response from your browser to its API.</p>
-        </div>
-        <button className="infra-refresh-button" type="button" onClick={checkHealth} disabled={measurement.loading}>
-          <RefreshCw size={14} className={measurement.loading ? "spin" : ""} />
-          {measurement.loading ? "CHECKING SERVICE" : "RUN LIVE CHECK"}
-        </button>
-      </div>
-
-      <div className="infra-status-grid">
-        <article className={"infra-stat-card " + measurement.status}>
-          <div className="infra-stat-top"><span>API HEALTH</span><Activity size={16} /></div>
-          <strong>{healthLabel}</strong>
-          <small>{measurement.health?.project || "FraudShield AI API"}</small>
-        </article>
-        <article className="infra-stat-card">
-          <div className="infra-stat-top"><span>YOUR API ROUND-TRIP</span><Wifi size={16} /></div>
-          <strong className="infra-mono">{latencyLabel}</strong>
-          <small>Measured from this browser</small>
-        </article>
-        <article className="infra-stat-card">
-          <div className="infra-stat-top"><span>HOSTING REGION</span><MapPin size={16} /></div>
-          <strong>Singapore</strong>
-          <small>Render web service region</small>
-        </article>
-        <article className="infra-stat-card">
-          <div className="infra-stat-top"><span>MODEL ASSETS</span><Server size={16} /></div>
-          <strong>{assets.length ? readyAssets + "/" + assets.length : "—"}</strong>
-          <small>{assets.length ? "Required files available" : "Awaiting health response"}</small>
-        </article>
-      </div>
-
-      <div className="infra-main-grid">
-        <section className="infra-panel infra-globe-panel">
-          <div className="infra-panel-heading">
-            <div>
-              <span className="infra-overline">GLOBAL CONNECTIVITY NETWORK</span>
-              <h3>Singapore hosting topology</h3>
-            </div>
-            <span className="infra-single-node"><i /> ONE DEPLOYED REGION</span>
-          </div>
-
-          <div className="infra-globe-stage infra-globe-stage-v2">
-            <div className="infra-sky-stars" aria-hidden="true">
-              <i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i />
-            </div>
-            <div className="infra-globe-aura" aria-hidden="true" />
-            <svg className="infra-globe-svg infra-globe-svg-v2" viewBox="0 0 560 500" role="img" aria-label="Luminous global connectivity globe with an identified Render hosting region in Singapore">
-              <defs>
-                <radialGradient id="infraOceanV2" cx="34%" cy="25%" r="78%">
-                  <stop offset="0%" stopColor="#142d5a" />
-                  <stop offset="48%" stopColor="#0b1c3d" />
-                  <stop offset="82%" stopColor="#071329" />
-                  <stop offset="100%" stopColor="#030817" />
-                </radialGradient>
-                <linearGradient id="infraLandV2" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#436eae" />
-                  <stop offset="45%" stopColor="#274c87" />
-                  <stop offset="100%" stopColor="#162b5b" />
-                </linearGradient>
-                <radialGradient id="infraRimV2">
-                  <stop offset="80%" stopColor="#72d9ff" stopOpacity="0" />
-                  <stop offset="94%" stopColor="#4aaeff" stopOpacity=".16" />
-                  <stop offset="100%" stopColor="#65cfff" stopOpacity=".56" />
-                </radialGradient>
-                <linearGradient id="infraShadeV2" x1="0" y1="0" x2="1" y2=".2">
-                  <stop offset="0%" stopColor="#030817" stopOpacity=".68" />
-                  <stop offset="55%" stopColor="#030817" stopOpacity="0" />
-                  <stop offset="100%" stopColor="#030817" stopOpacity=".34" />
-                </linearGradient>
-                <pattern id="infraDotsV2" width="8" height="8" patternUnits="userSpaceOnUse">
-                  <circle cx="1.5" cy="1.5" r=".85" fill="#8edbff" opacity=".44" />
-                </pattern>
-                <filter id="infraGlowV2" x="-100%" y="-100%" width="300%" height="300%">
-                  <feGaussianBlur stdDeviation="4" result="blur" />
-                  <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-                </filter>
-                <filter id="infraSoftGlowV2" x="-100%" y="-100%" width="300%" height="300%">
-                  <feGaussianBlur stdDeviation="13" />
-                </filter>
-                <clipPath id="infraGlobeClipV2">
-                  <circle cx="278" cy="250" r="196" />
-                </clipPath>
-              </defs>
-
-              <ellipse cx="278" cy="456" rx="176" ry="12" fill="#183a79" opacity=".18" filter="url(#infraSoftGlowV2)" />
-              <circle cx="278" cy="250" r="200" fill="#1e4f9b" opacity=".12" filter="url(#infraSoftGlowV2)" />
-              <circle cx="278" cy="250" r="196" fill="url(#infraOceanV2)" stroke="#397dbd" strokeWidth="1.15" />
-              <g clipPath="url(#infraGlobeClipV2)">
-                <circle cx="278" cy="250" r="196" fill="url(#infraRimV2)" />
-                <g className="infra-graticule-v2">
-                  <ellipse cx="278" cy="250" rx="188" ry="52" />
-                  <ellipse cx="278" cy="250" rx="188" ry="103" />
-                  <ellipse cx="278" cy="250" rx="188" ry="151" />
-                  <ellipse cx="278" cy="250" rx="52" ry="190" />
-                  <ellipse cx="278" cy="250" rx="106" ry="190" />
-                  <ellipse cx="278" cy="250" rx="154" ry="190" />
-                  <path d="M82 250 H474 M90 194 Q278 226 466 194 M90 306 Q278 274 466 306" />
-                </g>
-
-                <g className="infra-land-v2">
-                  <path d="M92 133 L110 111 136 103 153 112 168 109 188 126 206 132 218 151 210 168 189 174 181 190 162 197 153 216 130 217 115 202 105 181 91 169Z" />
-                  <path d="M173 215 L194 220 211 236 218 259 211 282 216 302 204 329 193 356 178 381 164 362 159 338 149 315 153 290 143 270 150 246 160 230Z" />
-                  <path d="M244 127 L258 117 276 120 283 132 272 144 255 143Z" />
-                  <path d="M238 157 L259 148 278 157 288 175 284 195 270 204 253 192 240 177Z" />
-                  <path d="M263 202 L282 196 298 204 308 224 305 249 294 268 287 293 276 317 262 307 251 284 246 260 249 236 240 218Z" />
-                  <path d="M285 125 L309 108 336 111 353 124 377 121 398 133 419 132 441 149 456 171 448 189 428 195 412 184 391 190 379 178 355 183 341 171 323 182 307 166 290 158Z" />
-                  <path d="M373 192 L395 184 416 195 431 213 421 230 403 233 390 220 376 222 365 208Z" />
-                  <path d="M399 287 L420 280 442 292 453 311 441 326 418 325 400 312Z" />
-                  <path d="M468 220 L480 217 489 232 481 251 469 245Z" />
-                </g>
-
-                <g className="infra-land-dots-v2">
-                  <path d="M92 133 L110 111 136 103 153 112 168 109 188 126 206 132 218 151 210 168 189 174 181 190 162 197 153 216 130 217 115 202 105 181 91 169Z" />
-                  <path d="M173 215 L194 220 211 236 218 259 211 282 216 302 204 329 193 356 178 381 164 362 159 338 149 315 153 290 143 270 150 246 160 230Z" />
-                  <path d="M285 125 L309 108 336 111 353 124 377 121 398 133 419 132 441 149 456 171 448 189 428 195 412 184 391 190 379 178 355 183 341 171 323 182 307 166 290 158Z" />
-                  <path d="M263 202 L282 196 298 204 308 224 305 249 294 268 287 293 276 317 262 307 251 284 246 260 249 236 240 218Z" />
-                </g>
-
-                <g className="infra-network-arcs-v2">
-                  <path d="M126 178 Q252 57 407 276" />
-                  <path d="M207 153 Q307 89 407 276" />
-                  <path d="M288 189 Q351 148 407 276" />
-                  <path d="M443 187 Q461 236 407 276" />
-                  <path d="M379 345 Q418 320 407 276" />
-                  <path d="M185 278 Q307 184 407 276" />
-                  <path d="M306 326 Q361 339 407 276" />
-                </g>
-                <g className="infra-network-traces-v2">
-                  <path d="M126 178 L207 153 L288 189 L407 276" />
-                  <path d="M185 278 L306 326 L379 345" />
-                  <path d="M443 187 L407 276" />
-                </g>
-                <g className="infra-network-points-v2">
-                  <circle cx="126" cy="178" r="2.4" />
-                  <circle cx="207" cy="153" r="2.2" />
-                  <circle cx="288" cy="189" r="2.2" />
-                  <circle cx="443" cy="187" r="2.4" />
-                  <circle cx="379" cy="345" r="2.2" />
-                  <circle cx="185" cy="278" r="2.1" />
-                  <circle cx="306" cy="326" r="2.1" />
-                </g>
-                <path className="infra-globe-shade-v2" d="M75 54 H481 V446 H75Z" />
-                <path className="infra-route-line-v2" d="M126 178 Q252 57 407 276" />
-                <circle className="infra-route-pulse-v2" r="3.6">
-                  <animateMotion dur="6.4s" repeatCount="indefinite" path="M126 178 Q252 57 407 276" />
-                </circle>
-                <circle className="infra-route-pulse-v2 infra-route-pulse-delay" r="2.6">
-                  <animateMotion dur="8.2s" begin="-4s" repeatCount="indefinite" path="M185 278 Q307 184 407 276" />
-                </circle>
-                <circle className="infra-singapore-halo-v2" cx="407" cy="276" r="18" />
-                <circle className="infra-singapore-core-v2" cx="407" cy="276" r="5.2" filter="url(#infraGlowV2)" />
-                <circle cx="407" cy="276" r="10" fill="none" stroke="#c1eeff" strokeWidth=".7" opacity=".7" />
-              </g>
-
-              <circle cx="278" cy="250" r="196" fill="none" stroke="rgba(101,192,255,.48)" strokeWidth="1.2" />
-              <path d="M407 276 L439 257 L486 257" fill="none" stroke="#8fcfff" strokeWidth="1.3" strokeDasharray="3 4" />
-              <rect x="435" y="237" width="111" height="42" rx="7" fill="#081329" stroke="#426ba8" />
-              <text x="445" y="253" fill="#9bdcff" fontSize="8" fontWeight="900" letterSpacing="1">SINGAPORE</text>
-              <text x="445" y="266" fill="#879cc8" fontSize="7">RENDER REGION</text>
-            </svg>
-            <div className="infra-globe-caption"><span className="infra-pulse-dot" /> SINGAPORE · PRIMARY HOSTING NODE</div>
-          </div>
-          <div className="infra-globe-legend">
-            <span><i className="infra-legend-server" /> Confirmed Render region</span>
-            <span><i className="infra-legend-path" /> Illustrative connectivity paths</span>
-            <span><i className="infra-legend-grid" /> Globe latitude / longitude grid</span>
-          </div>
-        </section>
-
-        <section className="infra-panel infra-service-panel">
-          <div className="infra-panel-heading">
-            <div><span className="infra-overline">DEPLOYMENT DETAILS</span><h3>Live service footprint</h3></div>
-            <Server size={17} />
-          </div>
-          <div className="infra-service-list">
-            <div><span>Platform</span><strong>Render</strong></div>
-            <div><span>Region</span><strong>Singapore</strong></div>
-            <div><span>Service type</span><strong>Docker web service</strong></div>
-            <div><span>Public protocol</span><strong>HTTPS</strong></div>
-            <div><span>Current browser host</span><strong className="infra-host-value">{currentHost}</strong></div>
-            <div><span>Health endpoint</span><strong className="infra-host-value">/api/health</strong></div>
-            <div><span>Last check</span><strong>{checkedLabel}</strong></div>
-          </div>
-          <div className={"infra-health-note " + measurement.status}>
-            {measurement.status === "healthy" ? <CheckCircle2 size={16} /> : <AlertTriangle size={16} />}
-            <span>
-              {measurement.status === "healthy"
-                ? "The API reports healthy and all required deployment assets are present."
-                : measurement.status === "degraded"
-                  ? "The API responded, but one or more required assets are unavailable."
-                  : measurement.status === "unreachable"
-                    ? measurement.error
-                    : "A live request is being made to the public API health endpoint."}
-            </span>
-          </div>
-        </section>
-      </div>
-
-      <section className="infra-panel infra-flow-panel">
-        <div className="infra-panel-heading">
-          <div><span className="infra-overline">REQUEST PATH</span><h3>How a visitor reaches FraudShield AI</h3></div>
-          <span className="infra-flow-caption">One deployment · one region</span>
-        </div>
-        <div className="infra-flow">
-          <article><span className="infra-flow-icon"><Globe size={17} /></span><b>01</b><strong>Visitor browser</strong><small>Opens the public HTTPS address</small></article>
-          <span className="infra-flow-arrow">→</span>
-          <article><span className="infra-flow-icon"><ShieldCheck size={17} /></span><b>02</b><strong>Public HTTPS</strong><small>Encrypted connection to the service</small></article>
-          <span className="infra-flow-arrow">→</span>
-          <article><span className="infra-flow-icon"><Server size={17} /></span><b>03</b><strong>Render · Singapore</strong><small>Single deployed Docker web service</small></article>
-          <span className="infra-flow-arrow">→</span>
-          <article><span className="infra-flow-icon"><Activity size={17} /></span><b>04</b><strong>React + FastAPI</strong><small>Dashboard and API in the application</small></article>
-          <span className="infra-flow-arrow">→</span>
-          <article><span className="infra-flow-icon"><Database size={17} /></span><b>05</b><strong>Model assets</strong><small>Packaged model, reports and graph data</small></article>
-        </div>
-      </section>
-
-      {assets.length > 0 && (
-        <section className="infra-panel infra-assets-panel">
-          <div className="infra-panel-heading">
-            <div><span className="infra-overline">BACKEND HEALTH RESPONSE</span><h3>Required model and data assets</h3></div>
-            <span className={"infra-asset-summary " + (readyAssets === assets.length ? "ready" : "degraded")}>{readyAssets}/{assets.length} READY</span>
-          </div>
-          <div className="infra-asset-grid">
-            {assets.map(([name, ready]) => (
-              <div className="infra-asset-row" key={name}>
-                <i className={ready ? "ready" : "missing"} />
-                <span>{name.replaceAll("_", " ")}</span>
-                <strong>{ready ? "AVAILABLE" : "MISSING"}</strong>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <div className="infra-footnotes">
-        <p><strong>Latency methodology:</strong> the number above is the elapsed time for this browser to send a request to <code>/api/health</code> and receive and parse the response. It includes network transit, browser overhead and server response time; it is not a one-way ping or a pure network measurement. A sleeping free instance may take longer to respond while waking.</p>
-        <p><strong>Geography and traffic:</strong> Singapore is the configured Render deployment region. The animated route is illustrative, not a live packet trace. This page does not collect visitor GPS coordinates, infer visitor locations, count worldwide users or claim globally distributed servers.</p>
-      </div>
-    </div>
-  );
-}
-
 export default function App() {
   const [page, setPage] = useState("overview");
   const [health, setHealth] = useState(null);
@@ -3109,7 +2776,7 @@ export default function App() {
         <main className="main-content fs-main-content soc-main-content">
           <div className={`page-heading fs-page-heading soc-page-heading ${page === "overview" ? "soc-overview-heading" : ""}`}>
             <div>
-              <span className="heading-kicker">RISK INTELLIGENCE / RETROSPECTIVE SANDBOX</span>
+              <span className="heading-kicker">{page === "global-intelligence" ? "GLOBAL PUBLIC DATA / DEPLOYMENT STATUS" : "SYNTHETIC PAYSIM DATA / RETROSPECTIVE MODEL WORKSPACE"}</span>
               <h1>{currentMeta.title}</h1>
               <p>{currentMeta.subtitle}</p>
             </div>
@@ -3154,7 +2821,7 @@ export default function App() {
           {page === "graph" && <GraphPage />}
           {page === "global-intelligence" && <GlobalFraudIntelligencePage />}
           {page === "model" && <ModelPage model={model} overview={overview} />}
-          {page === "infrastructure" && <InfrastructurePage />}
+          
         </main>
 
         <footer className="app-footer fs-footer soc-footer">

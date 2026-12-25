@@ -87,10 +87,13 @@ FraudShield-AI/
 │   ├── requirements-render.in      # Compact production dependency input
 │   └── requirements-render.lock    # Locked Render runtime dependencies
 ├── frontend/
-│   ├── src/App.jsx                 # Six-page React application
-│   ├── src/App.css                 # Component layout and base styles
-│   ├── src/design-system.css       # Shared visual system
-│   └── src/premium-redesign.css    # Premium interface refinements
+│   ├── src/App.jsx                 # Six-page React application and demo guide
+│   ├── src/App.css                 # Base component layout
+│   ├── src/design-system.css       # Shared component design tokens
+│   ├── src/premium-redesign.css    # Earlier premium visual layer
+│   ├── src/product-ui.css          # Intermediate visual refinements
+│   ├── src/soc-theme.css           # Dark SOC financial operations theme
+│   └── src/soc-interactions.css    # Insights, dialogs and responsive interactions
 ├── deployment/
 │   ├── assets/                     # Selected sanitized public demo assets
 │   └── assets-manifest.json        # Asset size/schema/row metadata

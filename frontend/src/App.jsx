@@ -731,8 +731,8 @@ function ExplainabilityPage({ shap, localShap }) {
               <div className="local-score">
                 <span>Predicted probability</span>
                 <strong>{probability(selected.predicted_probability)}</strong>
-                <span className={`label-pill ${selected.true_label === 1 ? "label-fraud" : "label-legit"}`}>
-                  Actual: {selected.true_label === 1 ? "Fraud" : "Legitimate"}
+                <span className="label-pill label-withheld">
+                  Outcome label withheld
                 </span>
               </div>
               <div className="contribution-section">

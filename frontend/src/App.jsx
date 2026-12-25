@@ -470,13 +470,7 @@ function TransactionsPage({ rows, loading, filters, setFilters, onApply, onSelec
                     <td><span className={`risk-pill ${riskClass(row.calibrated_probability)}`}>{probability(row.calibrated_probability)}</span></td>
                     <td className="mono">{probability(row.raw_probability)}</td>
                     <td>
-                      {row.actual_label === null || row.actual_label === undefined ? (
-                        <span className="label-pill label-withheld">Withheld</span>
-                      ) : (
-                        <span className={`label-pill ${row.actual_label === 1 ? "label-fraud" : "label-legit"}`}>
-                          {row.actual_label === 1 ? "Fraud" : "Legitimate"}
-                        </span>
-                      )}
+                      <span className="label-pill label-withheld">Withheld</span>
                     </td>
                     <td>
                       <span className={`decision-pill ${row.flagged ? "decision-flagged" : "decision-clear"}`}>
@@ -536,7 +530,7 @@ function TransactionModal({ transaction, onClose }) {
           <div><span>Raw probability</span><strong>{probability(transaction.raw_probability)}</strong></div>
           <div>
             <span>Ground-truth label</span>
-            <strong>{transaction.actual_label === null || transaction.actual_label === undefined ? "Withheld" : transaction.actual_label === 1 ? "Fraud" : "Legitimate"}</strong>
+            <strong>Withheld</strong>
           </div>
           <div><span>Model decision</span><strong>{transaction.flagged ? "Flagged" : "Not flagged"}</strong></div>
         </div>
@@ -839,7 +833,6 @@ function GraphPage() {
     min_score: "0",
     step_min: "",
     step_max: "",
-    center_node: "",
   });
 
   const [network, setNetwork] = useState(null);
@@ -1825,21 +1818,7 @@ function InvestigationWorkbenchPage({ threshold }) {
     }));
   };
 
-  let retrospectiveOutcome = "Withheld";
-
-  if (selected && selected.actual_label !== null && selected.actual_label !== undefined) {
-    const actualFraud = Number(selected.actual_label) === 1;
-
-    if (selected.flagged && actualFraud) {
-      retrospectiveOutcome = "True positive";
-    } else if (selected.flagged && !actualFraud) {
-      retrospectiveOutcome = "False positive";
-    } else if (!selected.flagged && actualFraud) {
-      retrospectiveOutcome = "False negative";
-    } else {
-      retrospectiveOutcome = "True negative";
-    }
-  }
+  const retrospectiveOutcome = "Withheld";
 
   return (
     <div className="page-content workbench-page">

@@ -27,6 +27,7 @@ from .public_intelligence import (
     get_coverage,
     get_global_map_data,
 )
+from .ecb_intelligence import ECBDataUnavailable, get_ecb_payment_fraud
 
 
 # Public graph identifiers: HMAC pseudonyms, never raw account IDs.
@@ -451,6 +452,15 @@ def public_intelligence_country(iso3: str):
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except PublicDataUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+@app.get("/api/v1/intelligence/ecb/payment-fraud", tags=["Global Intelligence"])
+def ecb_payment_fraud_map():
+    """Return ECB PAY half-yearly fraudulent credit-transfer values by EU country."""
+    try:
+        return get_ecb_payment_fraud()
+    except ECBDataUnavailable as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 

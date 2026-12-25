@@ -4,7 +4,6 @@ import ReactECharts from "echarts-for-react";
 import {
   Activity,
   AlertTriangle,
-  ArrowUpRight,
   BarChart3,
   CheckCircle2,
   Clock3,
@@ -623,7 +622,9 @@ export default function GlobalFraudIntelligencePage() {
       ? "Cyber-related fraud"
       : dataLayer === "ic3_complainants_2025"
         ? "IC3 foreign complainants"
-        : "IC3 wire destinations";
+        : dataLayer === "ecb_payment_fraud"
+          ? "ECB fraudulent credit transfers"
+          : "IC3 wire destinations";
   const valueUnit = isUnodcLayer
     ? (unit === "rate" ? "per 100,000 population" : "reported offences")
     : isEcbLayer
@@ -792,7 +793,7 @@ export default function GlobalFraudIntelligencePage() {
             <div>
               <span className="gfi-section-kicker">COUNTRY PROFILE</span>
               <h3>{selectedCountryName}</h3>
-              <p>{selectedIso} · UNODC + FBI IC3 country source profile</p>
+              <p>{selectedIso} · Multi-source public country profile</p>
             </div>
             <span className="gfi-country-icon"><MapPin size={18} /></span>
           </div>
@@ -828,8 +829,8 @@ export default function GlobalFraudIntelligencePage() {
           ) : (
             <div className="gfi-no-country-data">
               <Info size={19} />
-              <strong>Country data unavailable</strong>
-              <p>{countryProfile?.message || "No observation is currently available for this country in the selected public report."}</p>
+              <strong>UNODC observation unavailable</strong>
+              <p>{countryProfile?.message || "No UNODC observation is currently available for this country."}</p>
               <span>This does not mean that no fraud occurred.</span>
             </div>
           )}
@@ -858,7 +859,7 @@ export default function GlobalFraudIntelligencePage() {
           </div>
           <div className="gfi-country-foot">
             <span><Database size={12} /> Sources: UNODC · FBI IC3 · ECB PAY</span>
-            <span><Clock3 size={12} /> Retrieved: {lastRetrieved}</span>
+            <span><Clock3 size={12} /> {isUnodcLayer || isEcbLayer ? "Retrieved: " + lastRetrieved : "Report year: 2025"}</span>
             <a href={SOURCE_URL} target="_blank" rel="noreferrer">Open source report <ExternalLink size={11} /></a>
           </div>
         </aside>
@@ -867,7 +868,7 @@ export default function GlobalFraudIntelligencePage() {
       <section className="gfi-country-observations">
         <div className="gfi-data-section-head">
           <div>
-            <span className="gfi-section-kicker">GLOBAL COUNTRY DATA</span>
+            <span className="gfi-section-kicker">GLOBAL COUNTRY DATA · SELECTED SOURCE</span>
             <h3>{isUnodcLayer ? "Countries with UNODC observations" : isEcbLayer ? "European countries with ECB PAY observations" : "Countries in the selected FBI IC3 table"}</h3>
             <p>{isUnodcLayer
               ? "Every country returned by the selected UNODC indicator, unit and reporting-year filter."
@@ -891,7 +892,7 @@ export default function GlobalFraudIntelligencePage() {
                   <td className="gfi-table-country">{item.country || item.iso3}</td>
                   <td>{item.iso3}</td>
                   <td className="gfi-table-value">{item.value !== null && item.value !== undefined ? formatNumber(item.value, 2) : (item.value_str || "Not reported")}</td>
-                  <td>{item.year || "—"}</td>
+                  <td>{item.period || item.year || "—"}</td>
                   <td><span className={"gfi-status-pill " + (item.status === "reported" ? "reported" : "missing")}>{item.status === "reported" ? "Reported" : item.status === "suppressed" ? "Suppressed" : "Unavailable"}</span></td>
                   <td><button type="button" onClick={() => chooseCountry(item.iso3)}>View country</button></td>
                 </tr>
@@ -985,7 +986,7 @@ export default function GlobalFraudIntelligencePage() {
       <section className="gfi-information-grid">
         <article className="gfi-info-card">
           <span className="gfi-info-icon"><BarChart3 size={17} /></span>
-          <div><strong>What the map measures</strong><p>Recorded offences reported by national authorities. It is not a live count of fraud events or a prediction of the underlying risk in each country.</p></div>
+          <div><strong>What the map measures</strong><p>{isUnodcLayer ? "Recorded offences reported by national authorities. This is not a live count of fraud events." : isEcbLayer ? "The reported EUR value of fraudulent credit transfers in the ECB PAY dataset, limited to available European reference areas." : dataLayer === "ic3_complainants_2025" ? "Foreign complainant records published by FBI IC3 in 2025. Country of complainant does not establish where a crime occurred." : "Countries shown as destinations in the FBI IC3 2025 fraudulent wire-transactions chart. These are not transaction values or losses."}</p></div>
         </article>
         <article className="gfi-info-card">
           <span className="gfi-info-icon"><Info size={17} /></span>
@@ -1000,9 +1001,7 @@ export default function GlobalFraudIntelligencePage() {
       <section className="gfi-provenance">
         <div className="gfi-provenance-head"><CheckCircle2 size={15} /><strong>DATA PROVENANCE & LIMITATIONS</strong></div>
         <p>
-          Source: United Nations Office on Drugs and Crime, <a href={SOURCE_URL} target="_blank" rel="noreferrer">Other crimes (counts and rate per 100,000 population)</a>.
-          API retrieval time: {lastRetrieved}. Reported fraud and cyber-related fraud are preserved as separate indicators and are never added together.
-          National reporting practices, offence definitions and coverage differ. The data describes officially recorded offences, not all fraud that occurred.
+          UNODC: <a href={SOURCE_URL} target="_blank" rel="noreferrer">Other crimes (counts and rate per 100,000 population)</a>. FBI IC3: <a href="https://www.ic3.gov/annualreport/reports" target="_blank" rel="noreferrer">2025 annual report</a>. ECB: <a href={ECB_PAY_URL} target="_blank" rel="noreferrer">PAY dataset and payment-fraud series</a>. INTERPOL: <a href={INTERPOL_2026_URL} target="_blank" rel="noreferrer">2026 Global Financial Fraud Threat Assessment</a>. Reported fraud and cyber-related fraud are preserved as separate UNODC indicators and are never added together.
         </p>
         <p>
           This is the consolidated public-intelligence and deployment workspace. UNODC provides country-level recorded offences; FBI IC3 provides published international complainant and destination tables; ECB PAY provides European payment-system statistics; INTERPOL provides global threat context. These measures retain their own definitions and are not added into one fraud score.

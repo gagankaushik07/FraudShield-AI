@@ -6,12 +6,14 @@ on:
       - feat/premium-frontend-redesign
     paths:
       - "frontend/**"
+      - "backend/api/**"
       - ".github/workflows/frontend-validation.yml"
   pull_request:
     branches:
       - main
     paths:
       - "frontend/**"
+      - "backend/api/**"
       - ".github/workflows/frontend-validation.yml"
 
 permissions:
@@ -24,6 +26,14 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile backend API modules
+        run: python -m py_compile backend/api/main.py backend/api/public_intelligence.py
 
       - name: Set up Node.js
         uses: actions/setup-node@v4

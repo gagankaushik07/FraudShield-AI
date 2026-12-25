@@ -1248,7 +1248,6 @@ function GraphPage() {
                   min_score: "0",
                   step_min: "",
                   step_max: "",
-                  center_node: "",
                 };
                 setDraft(next);
                 setApplied(next);

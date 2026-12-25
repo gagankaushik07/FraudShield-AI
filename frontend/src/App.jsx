@@ -49,7 +49,7 @@ const NAVIGATION = [
   { id: "workbench", label: "Investigation studio", icon: ShieldAlert, group: "MONITOR" },
   { id: "explainability", label: "Explainable AI", icon: Brain, group: "INTELLIGENCE" },
   { id: "graph", label: "Network graph", icon: Network, group: "INTELLIGENCE" },
-  { id: "global-intelligence", label: "Global fraud intelligence", icon: Globe, group: "INTELLIGENCE" },
+  { id: "global-intelligence", label: "Global intelligence & infrastructure", icon: Globe, group: "INTELLIGENCE" },
   { id: "model", label: "Model governance", icon: Cpu, group: "SYSTEM" },
 ];
 

@@ -279,12 +279,16 @@ function OverviewPage({ overview, model, shap, health, graphPreview, topTransact
         symbol: "circle",
         edgeSymbol: ["none", "none"],
         label: { show: false },
+        roam: true,
+        draggable: true,
+        focusNodeAdjacency: true,
+        emphasis: { focus: "adjacency", lineStyle: { width: 3 } },
         force: {
           repulsion: 150,
           gravity: .12,
           edgeLength: [38, 94],
           friction: .72,
-          layoutAnimation: false,
+          layoutAnimation: true,
         },
         lineStyle: { opacity: .68, width: 1, curveness: .1 },
         emphasis: {
@@ -386,7 +390,35 @@ function OverviewPage({ overview, model, shap, health, graphPreview, topTransact
               </div>
             </div>
             {graphNodes.length ? (
-              <ReactECharts option={networkOption} style={{ height: 336, width: "100%" }} notMerge lazyUpdate />
+              <ReactECharts
+                option={networkOption}
+                style={{ height: 336, width: "100%" }}
+                notMerge
+                lazyUpdate
+                onEvents={{
+                  click: (params) => {
+                    if (params.dataType === "node") {
+                      onOpenInsight({
+                        title: "Pseudonymized account node",
+                        value: String(params.data?.name || "Account node"),
+                        summary: "This is an anonymized endpoint in the returned validation subgraph.",
+                        interpretation: "Select Network graph for the full Cytoscape workspace. Degree and flagged-edge counts are calculated only within the bounded graph returned by the current query.",
+                        scope: "Returned synthetic PaySim validation subgraph.",
+                        caution: "This identifier is not a bank account number or real customer's identity."
+                      });
+                    } else if (params.dataType === "edge") {
+                      onOpenInsight({
+                        title: "Validation transaction connection",
+                        value: probability(params.data?.value),
+                        summary: "This is the selected model score attached to a synthetic validation graph edge.",
+                        interpretation: "A score at or above the model-specific threshold is marked for review in the research graph. It does not establish a confirmed fraud event.",
+                        scope: "Precomputed XGBoost or GraphSAGE validation graph prediction.",
+                        caution: "GraphSAGE scores are not separately calibrated and should not be compared as calibrated probabilities."
+                      });
+                    }
+                  }
+                }}
+              />
             ) : (
               <div className="soc-network-empty">
                 <Network size={27} />

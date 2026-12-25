@@ -21,8 +21,8 @@ import "./global-intelligence.css";
 
 const MAP_DATA_URL = "/data/world-countries-110m.geojson";
 const SOURCE_URL = "https://data.unodc.org/datareport/other-crime";
-const GLOBE_TEXTURE_URL = "https://cdn.jsdelivr.net/npm/three-globe@2.45.0/example/img/earth-night.jpg";
-const SKY_TEXTURE_URL = "https://cdn.jsdelivr.net/npm/three-globe@2.45.0/example/img/night-sky.png";
+const GLOBE_TEXTURE_URL = "https://cdn.jsdelivr.net/npm/three-globe@2.45.7/example/img/earth-night.jpg";
+const SKY_TEXTURE_URL = "https://cdn.jsdelivr.net/npm/three-globe@2.45.7/example/img/night-sky.png";
 
 function formatNumber(value, digits = 1) {
   const parsed = Number(value);
@@ -260,6 +260,7 @@ export default function GlobalFraudIntelligencePage() {
         globe = new window.Globe(container)
         .backgroundColor("#050817")
         .globeImageUrl(GLOBE_TEXTURE_URL)
+        .bumpImageUrl("https://cdn.jsdelivr.net/npm/three-globe@2.45.7/example/img/earth-topology.png")
         .backgroundImageUrl(SKY_TEXTURE_URL)
         .showAtmosphere(true)
         .atmosphereColor("#438fff")

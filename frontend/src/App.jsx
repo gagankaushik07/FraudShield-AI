@@ -39,6 +39,7 @@ import "./design-system.css";
 import "./premium-redesign.css";
 import "./product-ui.css";
 import "./soc-theme.css";
+import "./soc-interactions.css";
 
 const api = axios.create({ baseURL: "/" });
 
@@ -2679,7 +2680,7 @@ export default function App() {
       <div className="main-shell fs-main-shell soc-main-shell">
         <header className="topbar fs-topbar soc-topbar">
           <div className="topbar-left">
-            <button className="mobile-menu icon-button" onClick={() => setSidebarOpen(true)}><Menu size={20} /></button>
+            <button className="mobile-menu icon-button" onClick={() => setSidebarOpen((open) => !open)} aria-label={sidebarOpen ? "Collapse navigation" : "Expand navigation"} title={sidebarOpen ? "Collapse navigation" : "Expand navigation"}><Menu size={20} /></button>
             <div className="breadcrumb">Workspace <ChevronRight size={13} /> <strong>{currentMeta.title}</strong></div>
           </div>
           <div className="topbar-right">

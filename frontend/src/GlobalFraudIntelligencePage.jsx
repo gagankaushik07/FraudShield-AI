@@ -47,6 +47,39 @@ function escapeTooltip(value) {
   })[character]);
 }
 
+function getCountryCenter(feature) {
+  const geometry = feature?.geometry;
+  if (!geometry?.coordinates) return null;
+  const polygons = geometry.type === "Polygon"
+    ? [geometry.coordinates]
+    : geometry.type === "MultiPolygon"
+      ? geometry.coordinates
+      : [];
+  const rings = polygons.map((polygon) => polygon?.[0] || []).filter((ring) => ring.length);
+  if (!rings.length) return null;
+  const ring = rings.reduce((best, candidate) => candidate.length > best.length ? candidate : best);
+  const referenceLongitude = Number(ring[0][0]);
+  let longitudeTotal = 0;
+  let latitudeTotal = 0;
+  let count = 0;
+  for (const point of ring) {
+    if (!Array.isArray(point) || point.length < 2) continue;
+    let longitude = Number(point[0]);
+    const latitude = Number(point[1]);
+    if (!Number.isFinite(longitude) || !Number.isFinite(latitude)) continue;
+    while (longitude - referenceLongitude > 180) longitude -= 360;
+    while (longitude - referenceLongitude < -180) longitude += 360;
+    longitudeTotal += longitude;
+    latitudeTotal += latitude;
+    count += 1;
+  }
+  if (!count) return null;
+  let longitude = longitudeTotal / count;
+  if (longitude > 180) longitude -= 360;
+  if (longitude < -180) longitude += 360;
+  return { lat: latitudeTotal / count, lng: longitude };
+}
+
 function buildCountryColor(value, maxValue) {
   if (value === null || value === undefined || !Number.isFinite(Number(value))) {
     return "rgba(29, 43, 70, 0.58)";
@@ -88,7 +121,7 @@ export default function GlobalFraudIntelligencePage() {
         iso3: feature?.properties?.iso_a3,
         name: feature?.properties?.name,
       }))
-      .filter((item) => item.iso3 && item.iso3 !== "-99" && item.name)
+      .filter((item) => /^[A-Z]{3}$/.test(item.iso3 || "") && item.name)
       .sort((a, b) => a.name.localeCompare(b.name))
   ), [countryFeatures]);
 
@@ -268,7 +301,7 @@ export default function GlobalFraudIntelligencePage() {
         })
         .onPolygonClick((feature, event, coordinates) => {
           const iso3 = feature?.properties?.iso_a3;
-          if (!iso3 || iso3 === "-99") return;
+          if (!/^[A-Z]{3}$/.test(iso3 || "")) return;
           setSelectedIso(iso3);
           setCountrySearch(feature?.properties?.name || iso3);
           if (coordinates) {
@@ -308,7 +341,7 @@ export default function GlobalFraudIntelligencePage() {
       controls.minDistance = 145;
       controls.maxDistance = 520;
 
-      globe.pointOfView({ lat: 18, lng: 20, altitude: 2.15 }, 0);
+      globe.pointOfView({ lat: 19, lng: 78, altitude: 2.15 }, 0);
       globeRef.current = globe;
 
       if (typeof ResizeObserver !== "undefined") {
@@ -371,11 +404,11 @@ export default function GlobalFraudIntelligencePage() {
     setCountrySearch(option.name);
     const feature = countryFeatures.find((item) => item?.properties?.iso_a3 === iso3);
     if (feature && globeRef.current) {
-      const bbox = feature.bbox;
-      if (bbox && bbox.length >= 4) {
+      const center = getCountryCenter(feature);
+      if (center) {
         globeRef.current.pointOfView({
-          lat: (bbox[1] + bbox[3]) / 2,
-          lng: (bbox[0] + bbox[2]) / 2,
+          lat: center.lat,
+          lng: center.lng,
           altitude: 1.8,
         }, 900);
       }

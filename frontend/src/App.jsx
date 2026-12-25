@@ -2830,7 +2830,92 @@ export default function App() {
           )}
 
           {page === "overview" && (
-            <OverviewPage overview={overview} model={model} shap={globalShap} health={health} graphPreview={graphPreview} topTransactions={topTransactions} navigate={setPage} onOpenInsight={setSelectedInsight} onSelectTransaction={setSelectedTransaction} />
+            <>
+              <OverviewPage overview={overview} model={model} shap={globalShap} health={health} graphPreview={graphPreview} topTransactions={topTransactions} navigate={setPage} onOpenInsight={setSelectedInsight} onSelectTransaction={setSelectedTransaction} />
+              <section className="seo-project-section" aria-labelledby="seo-project-title">
+              <div className="seo-project-intro">
+                <span className="soc-overline">ABOUT THE RESEARCH PLATFORM</span>
+                <h2 id="seo-project-title">
+                  FraudShield AI: Financial Fraud Detection with Machine Learning
+                </h2>
+                <p>
+                  FraudShield AI is a research-oriented financial fraud detection
+                  and intelligence platform. It combines transaction-level machine
+                  learning, graph-based relationship analysis and explainable AI
+                  to help users explore suspicious transaction patterns and
+                  understand model-generated risk signals.
+                </p>
+              </div>
+
+              <div className="seo-project-grid">
+                <article className="seo-project-card">
+                  <span className="seo-project-number">01 / DETECTION</span>
+                  <h3>Machine Learning Fraud Detection</h3>
+                  <p>
+                    The XGBoost detection model analyses transaction features
+                    and produces fraud-risk scores. Users can explore model
+                    predictions, risk thresholds and evaluation information
+                    through the dashboard.
+                  </p>
+                </article>
+
+                <article className="seo-project-card">
+                  <span className="seo-project-number">02 / GRAPH ANALYSIS</span>
+                  <h3>Graph Machine Learning</h3>
+                  <p>
+                    GraphSAGE-based analysis represents transaction relationships
+                    as a network. Network exploration helps investigate connections
+                    between pseudonymized accounts and examine graph-based
+                    risk signals.
+                  </p>
+                </article>
+
+                <article className="seo-project-card">
+                  <span className="seo-project-number">03 / EXPLAINABILITY</span>
+                  <h3>Explainable Artificial Intelligence</h3>
+                  <p>
+                    SHAP feature contributions help explain which input features
+                    influenced model predictions. These explanations describe
+                    model behaviour and do not establish causation.
+                  </p>
+                </article>
+
+                <article className="seo-project-card">
+                  <span className="seo-project-number">04 / INTELLIGENCE</span>
+                  <h3>Global Financial Intelligence</h3>
+                  <p>
+                    The intelligence workspace brings together public-source
+                    information, country-level views and financial indicators.
+                    Source coverage and update frequency depend on the
+                    individual data providers.
+                  </p>
+                </article>
+              </div>
+
+              <div className="seo-project-methodology">
+                <h3>Research Dataset, Evaluation and Limitations</h3>
+                <p>
+                  FraudShield AI uses synthetic PaySim financial transaction data
+                  for model development and evaluation. Its transaction records
+                  do not represent real bank customers or live banking activity.
+                  Account identifiers shown in graph analysis are pseudonymized.
+                </p>
+                <p>
+                  Model predictions are research risk scores, not confirmed
+                  findings of financial fraud. Graph model scores should not be
+                  interpreted as calibrated probabilities unless separately
+                  calibrated. SHAP explanations describe model behaviour rather
+                  than proving why a transaction occurred.
+                </p>
+                <p>
+                  This platform is intended for research, technical demonstration
+                  and educational exploration. It is not a replacement for
+                  institutional fraud investigation, compliance review or
+                  production financial decision-making systems.
+                </p>
+              </div>
+              </section>
+            </>
           )}
           {page === "transactions" && (
             <TransactionsPage

@@ -576,3 +576,91 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
+
+
+/* FRAUDSHIELD_SEO_CONTENT_BEGIN */
+.seo-project-section {
+  margin: 26px 0 40px;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid rgba(91, 117, 143, 0.22);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.82);
+  color: #203b42;
+}
+
+.seo-project-intro {
+  max-width: 900px;
+  margin-bottom: 24px;
+}
+
+.seo-project-intro h2 {
+  margin: 10px 0;
+  color: #1e1c44;
+  font-size: clamp(20px, 2.5vw, 29px);
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+}
+
+.seo-project-intro p,
+.seo-project-card p,
+.seo-project-methodology p {
+  color: #63777e;
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+.seo-project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.seo-project-card {
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid rgba(91, 117, 143, 0.17);
+  border-radius: 12px;
+  background: rgba(245, 248, 251, 0.8);
+}
+
+.seo-project-number {
+  color: #454ab0;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 0.13em;
+}
+
+.seo-project-card h3,
+.seo-project-methodology h3 {
+  margin: 9px 0 7px;
+  color: #203b42;
+  font-size: 14px;
+  font-weight: 760;
+}
+
+.seo-project-methodology {
+  margin-top: 16px;
+  padding: 20px;
+  border-left: 3px solid #454ab0;
+  border-radius: 8px;
+  background: rgba(239, 243, 248, 0.85);
+}
+
+.seo-project-methodology h3 {
+  margin-top: 0;
+}
+
+.seo-project-methodology p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .seo-project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .seo-project-section {
+    padding: 17px;
+  }
+}
+/* FRAUDSHIELD_SEO_CONTENT_END */

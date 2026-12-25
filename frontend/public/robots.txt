@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fraudshield-ai-dq52.onrender.com/sitemap.xml

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaySim Dataset and Fraud Detection Methodology | FraudShield AI</title>
+  <meta name="description" content="Explore the synthetic PaySim dataset, temporal data preparation, XGBoost, GraphSAGE and evaluation methodology used in FraudShield AI research." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#142d3c" />
+  <link rel="canonical" href="https://fraudshield-ai-dq52.onrender.com/paysim-research-methodology/" />
+  <link rel="stylesheet" href="/seo-pages.css" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="FraudShield AI" />
+  <meta property="og:title" content="PaySim Dataset and Fraud Detection Methodology | FraudShield AI" />
+  <meta property="og:description" content="Explore the synthetic PaySim dataset, temporal data preparation, XGBoost, GraphSAGE and evaluation methodology used in FraudShield AI research." />
+  <meta property="og:url" content="https://fraudshield-ai-dq52.onrender.com/paysim-research-methodology/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="PaySim Dataset and Fraud Detection Methodology | FraudShield AI" />
+  <meta name="twitter:description" content="Explore the synthetic PaySim dataset, temporal data preparation, XGBoost, GraphSAGE and evaluation methodology used in FraudShield AI research." />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "PaySim Dataset and Fraud Detection Methodology | FraudShield AI",
+  "description": "Explore the synthetic PaySim dataset, temporal data preparation, XGBoost, GraphSAGE and evaluation methodology used in FraudShield AI research.",
+  "url": "https://fraudshield-ai-dq52.onrender.com/paysim-research-methodology/",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "FraudShield AI",
+    "url": "https://fraudshield-ai-dq52.onrender.com/"
+  }
+}
+  </script>
+</head>
+<body class="seo-page">
+  <a class="seo-skip" href="#main">Skip to content</a>
+  <header class="seo-header">
+    <a class="seo-brand" href="/" aria-label="FraudShield AI homepage">
+      <span class="seo-brand-mark">FS</span>
+      <span class="seo-brand-copy">
+        <strong>FraudShield AI</strong>
+        <small>Financial fraud detection research</small>
+      </span>
+    </a>
+    <nav aria-label="Research pages">
+      <a href="/">Dashboard</a>
+      <a href="/financial-fraud-detection/">Financial Fraud Detection</a>
+<a href="/graph-fraud-detection/">GraphSAGE Fraud Detection</a>
+<a href="/explainable-fraud-detection/">Explainable AI</a>
+<a href="/paysim-research-methodology/">PaySim Research Methodology</a>
+    </nav>
+  </header>
+
+  <main id="main" class="seo-container">
+    <nav class="seo-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <span aria-current="page">PaySim Dataset and Fraud Detection Research Methodology</span>
+    </nav>
+
+    <section class="seo-hero">
+      <span class="seo-eyebrow">DATASET AND EXPERIMENTAL DESIGN</span>
+      <h1>PaySim Dataset and Fraud Detection Research Methodology</h1>
+      <p>FraudShield AI is a research implementation built around synthetic PaySim transaction data. This page explains the dataset scope, temporal preparation, machine learning components and limitations that shape the project&#x27;s experimental results.</p>
+      <a class="seo-return" href="/">Explore the FraudShield AI dashboard</a>
+    </section>
+
+    <div class="seo-layout">
+      <article class="seo-article">
+        <section class="seo-section">
+<h2>About the synthetic PaySim dataset</h2>
+<p>PaySim is a synthetic mobile-money transaction dataset generated through simulation. It provides transaction records for studying financial fraud detection methods without using real bank-customer transaction histories.</p>
+<p>Because the data is synthetic, model performance on PaySim should not be assumed to transfer directly to a real banking environment. Differences in customer behaviour, payment systems, fraud strategies and data collection can affect model performance.</p>
+
+</section><section class="seo-section">
+<h2>Temporal data preparation</h2>
+<p>FraudShield AI organises its research data using temporal training, validation and test partitions. Evaluating on later periods helps examine how a model performs on transaction data that follows its training period.</p>
+<p>The project also performs feature engineering to construct transaction and account-related signals for modelling. Feature preparation and data partitioning are important because information from a future period must not unintentionally leak into an earlier prediction.</p>
+
+</section><section class="seo-section">
+<h2>Machine learning and graph modelling</h2>
+<p>The primary transaction-level model is XGBoost, which uses gradient-boosted decision trees to estimate risk from engineered transaction features. Its outputs can be examined through the project&#x27;s transaction explorer and model-governance views.</p>
+<p>The graph research component uses GraphSAGE to learn representations from transaction-network neighbourhoods. This complements transaction-level analysis by providing a representation of relationships between pseudonymized entities.</p>
+
+</section><section class="seo-section">
+<h2>Evaluation, explainability and reproducibility</h2>
+<p>FraudShield AI includes evaluation and calibration artefacts for its supported model workflows, along with SHAP-based feature-contribution information. Researchers can use these outputs to inspect model performance and model behaviour within the defined experimental setup.</p>
+<p>Comparisons between models require attention to the dataset partition, operating threshold, class imbalance and calibration status. Scores from different models should not automatically be treated as directly comparable probabilities.</p>
+
+</section><section class="seo-section">
+<h2>Research boundaries</h2>
+<p>The project is a research and educational platform. It does not connect to live bank transaction networks, identify real account holders or provide a production financial institution&#x27;s fraud-control service.</p>
+<p>Results from synthetic data are useful for demonstrating methodology and experimentation, but they are not a guarantee of performance on real-world financial transactions.</p>
+
+</section>
+      </article>
+
+      <aside class="seo-aside">
+        <h2>Explore FraudShield AI</h2>
+        <p>Read the related technical pages covering the platform's machine learning and research methodology.</p>
+        <nav class="seo-topic-links" aria-label="Related research topics">
+          <a href="/financial-fraud-detection/">Financial Fraud Detection</a>
+<a href="/graph-fraud-detection/">GraphSAGE Fraud Detection</a>
+<a href="/explainable-fraud-detection/">Explainable AI</a>
+        </nav>
+        <div class="seo-callout">
+          Research note: FraudShield AI uses synthetic PaySim data. Model outputs are research signals, not confirmed fraud findings or live banking decisions.
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="seo-footer">
+    <strong>FraudShield AI</strong> · Financial fraud detection and graph machine learning research
+    <br />
+    <a href="/">Return to the public dashboard</a>
+  </footer>
+</body>
+</html>

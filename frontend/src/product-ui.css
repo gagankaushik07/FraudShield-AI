@@ -664,3 +664,38 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   }
 }
 /* FRAUDSHIELD_SEO_CONTENT_END */
+
+
+/* Crawlable links to FraudShield AI technical research pages */
+.seo-topic-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 4px 0 18px;
+}
+.seo-topic-nav a {
+  display: block;
+  padding: 13px 15px;
+  border: 1px solid rgba(91, 117, 143, 0.20);
+  border-radius: 10px;
+  background: rgba(245, 248, 251, 0.88);
+  color: #252b78;
+  font-size: 12px;
+  font-weight: 760;
+  text-decoration: none;
+}
+.seo-topic-nav a span {
+  display: block;
+  margin-top: 3px;
+  color: #71838a;
+  font-size: 10px;
+  font-weight: 500;
+}
+.seo-topic-nav a:hover {
+  border-color: rgba(53, 58, 158, .45);
+  background: #fff;
+  text-decoration: underline;
+}
+@media (max-width: 640px) {
+  .seo-topic-nav { grid-template-columns: 1fr; }
+}

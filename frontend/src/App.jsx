@@ -2898,6 +2898,13 @@ export default function App() {
                 </article>
               </div>
 
+              <nav className="seo-topic-nav" aria-label="FraudShield AI research topics">
+                <a href="/financial-fraud-detection/">Financial Fraud Detection <span>Machine learning and transaction risk</span></a>
+                <a href="/graph-fraud-detection/">GraphSAGE Fraud Detection <span>Transaction network analysis</span></a>
+                <a href="/explainable-fraud-detection/">Explainable AI <span>SHAP and model interpretation</span></a>
+                <a href="/paysim-research-methodology/">PaySim Research Methodology <span>Dataset and experimental design</span></a>
+              </nav>
+
               <div className="seo-project-methodology">
                 <h3>Research Dataset, Evaluation and Limitations</h3>
                 <p>

@@ -23,7 +23,9 @@ The web application provides six research workspaces:
 | **Investigation studio** | Review a bounded queue of model-flagged records; notes and statuses are browser-session only |
 | **Explainable AI** | Global and local XGBoost TreeSHAP explanations |
 | **Network graph** | Explore a bounded validation transaction graph with XGBoost and stored GraphSAGE scores |
-| **Model governance** | Inspect model configuration, evaluation policy, metrics and limitations |
+| **Model governance** | Understand the model pipeline, calibration, frozen threshold, test integrity and limitations |
+
+A public **How to use** guide explains the research workflow and identifies features that are not part of the current demo. The guest profile is informational only; there is no sign-in or personal bank-account connection.
 
 The interface distinguishes retrospective evaluation from scoring a newly supplied transaction. The scoring endpoint expects the complete set of **21 numeric, model-ready features** plus a transaction type; it does not derive account history or temporal features from raw banking events.
 
@@ -206,9 +208,14 @@ To publish a new version, push the approved changes to the configured branch and
 
 ## Responsible use and limitations
 
+### Suspected real-world cyber-financial fraud in India
+
+FraudShield AI is not a reporting service and cannot inspect a visitor's personal transactions. If someone suspects an actual cyber-financial fraud, they should contact their bank through its official channel and use the Government of India's National Cyber Crime Reporting Portal. The portal currently lists **1930** for financial cyber-fraud reporting: [cybercrime.gov.in](https://cybercrime.gov.in/).
+
 - This is a research demonstration built on synthetic PaySim data, not real customer records.
 - No bank, payment processor or live account is connected.
 - The public transaction and graph explorers withhold individual ground-truth labels.
+- The public demo has no visitor login, personal account dashboard, camera-based account scan or bank/payment integration.
 - Graph IDs are pseudonymized for the public demo; this is not a substitute for a production privacy architecture.
 - Investigation statuses and notes are temporary in-memory page state; they are cleared when leaving the page or reloading and are not saved to a backend.
 - The scoring endpoint requires model-ready engineered features; it does not transform raw transaction histories.

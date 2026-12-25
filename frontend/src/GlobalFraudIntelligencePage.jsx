@@ -21,8 +21,8 @@ import "./global-intelligence.css";
 
 const MAP_DATA_URL = "/data/world-countries-110m.geojson";
 const SOURCE_URL = "https://data.unodc.org/datareport/other-crime";
-const GLOBE_TEXTURE_URL = "https://unpkg.com/three-globe/example/img/earth-night.jpg";
-const SKY_TEXTURE_URL = "https://unpkg.com/three-globe/example/img/night-sky.png";
+const GLOBE_TEXTURE_URL = "https://cdn.jsdelivr.net/npm/three-globe@2.45.0/example/img/earth-night.jpg";
+const SKY_TEXTURE_URL = "https://cdn.jsdelivr.net/npm/three-globe@2.45.0/example/img/night-sky.png";
 
 function formatNumber(value, digits = 1) {
   const parsed = Number(value);
@@ -276,7 +276,7 @@ export default function GlobalFraudIntelligencePage() {
         .polygonAltitude((feature) => (
           feature?.properties?.iso_a3 === selectedIsoRef.current ? 0.018 : 0.0015
         ))
-        .polygonCapCurvatureResolution(0.7)
+        .polygonCapCurvatureResolution(1.5)
         .polygonsTransitionDuration(450)
         .polygonLabel((feature) => {
           const iso3 = feature?.properties?.iso_a3;

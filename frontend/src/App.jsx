@@ -35,6 +35,7 @@ import "./App.css";
 import "./design-system.css";
 import "./premium-redesign.css";
 import "./product-ui.css";
+import "./soc-theme.css";
 
 const api = axios.create({ baseURL: "/" });
 
@@ -156,304 +157,326 @@ function EmptyState({ title, detail }) {
   );
 }
 
-function OverviewPage({ overview, model, shap, navigate }) {
+function OverviewPage({ overview, model, shap, health, graphPreview, topTransactions, navigate }) {
   const metrics = overview?.test_metrics || {};
   const operating = metrics.primary_frozen_operating_point || {};
   const calibrated = metrics.platt_calibrated || {};
   const prevalence = metrics.fraud_prevalence;
-  const bins = calibrated.reliability_bins || [];
+  const assets = Object.entries(health?.assets || {});
+  const readyAssets = assets.filter(([, ready]) => Boolean(ready)).length;
+  const assetPercent = assets.length ? (readyAssets / assets.length) * 100 : 0;
+  const featureImportance = [...(shap?.feature_importance || [])]
+    .sort((a, b) => Number(b.mean_absolute_shap || 0) - Number(a.mean_absolute_shap || 0))
+    .slice(0, 6);
+  const maxFeatureImpact = Math.max(
+    1e-12,
+    ...featureImportance.map((item) => Number(item.mean_absolute_shap || 0))
+  );
+  const graphNodes = graphPreview?.nodes || [];
+  const graphEdges = graphPreview?.edges || [];
+  const flaggedPredictions = Number(operating.true_positives || 0) + Number(operating.false_positives || 0);
   const threshold = operating.threshold ?? model?.threshold_policy?.threshold;
   const thresholdLabel = Number.isFinite(Number(threshold))
     ? Number(threshold).toFixed(6)
     : "Not available";
 
-  const reliabilityOption = useMemo(() => ({
+  const readinessOption = useMemo(() => ({
     backgroundColor: "transparent",
-    tooltip: { trigger: "axis" },
-    legend: {
-      top: 0,
-      right: 4,
-      textStyle: { color: "#61747e", fontSize: 11 },
-    },
-    grid: { left: 48, right: 18, top: 42, bottom: 36 },
-    xAxis: {
-      type: "category",
-      data: bins.map((_, index) => "Bin " + (index + 1)),
-      axisLine: { lineStyle: { color: "#dce5e8" } },
-      axisLabel: { color: "#71848d", fontSize: 10 },
+    series: [{
+      type: "gauge",
+      startAngle: 210,
+      endAngle: -30,
+      min: 0,
+      max: 100,
+      radius: "94%",
+      center: ["50%", "61%"],
+      pointer: { show: true, length: "60%", width: 4, itemStyle: { color: "#63ddc3" } },
+      progress: {
+        show: true,
+        width: 9,
+        roundCap: true,
+        itemStyle: { color: "#25c9aa", shadowBlur: 10, shadowColor: "rgba(37,201,170,.3)" },
+      },
+      axisLine: { lineStyle: { width: 9, color: [[1, "#263a40"]] } },
       axisTick: { show: false },
-    },
-    yAxis: {
-      type: "value",
-      name: "Fraud rate (%)",
-      nameTextStyle: { color: "#71848d", fontSize: 10 },
-      axisLabel: {
-        color: "#71848d",
-        fontSize: 10,
+      splitLine: { show: false },
+      axisLabel: { show: false },
+      anchor: { show: true, size: 8, itemStyle: { color: "#d6fff4", borderColor: "#25c9aa", borderWidth: 2 } },
+      title: { show: true, offsetCenter: [0, "47%"], color: "#91aeb0", fontSize: 10 },
+      detail: {
+        valueAnimation: true,
+        offsetCenter: [0, "9%"],
+        color: "#f0faf8",
+        fontSize: 27,
+        fontWeight: 750,
         formatter: "{value}%",
       },
-      splitLine: { lineStyle: { color: "#e7edef", type: "dashed" } },
-    },
-    series: [
-      {
-        name: "Mean prediction",
-        type: "line",
-        smooth: true,
-        symbol: "circle",
-        symbolSize: 6,
-        data: bins.map((bin) => Number(bin.mean_prediction || 0) * 100),
-        lineStyle: { width: 3, color: "#087f76" },
-        itemStyle: { color: "#087f76" },
-      },
-      {
-        name: "Observed fraud rate",
-        type: "line",
-        smooth: true,
-        symbol: "circle",
-        symbolSize: 6,
-        data: bins.map((bin) => Number(bin.observed_fraud_rate || 0) * 100),
-        lineStyle: { width: 3, color: "#8876d8" },
-        itemStyle: { color: "#8876d8" },
-      },
-    ],
-  }), [bins]);
+      data: [{ value: assetPercent, name: assets.length ? "ASSET READINESS" : "AWAITING HEALTH CHECK" }],
+    }],
+  }), [assetPercent, assets.length]);
 
-  const classOption = useMemo(() => ({
+  const networkOption = useMemo(() => {
+    const nodes = graphNodes.map((entry) => {
+      const node = entry.data || entry;
+      const flagged = Number(node.flagged_incident_edges || 0) > 0;
+      return {
+        id: String(node.id),
+        name: String(node.label || node.id),
+        value: Number(node.degree || 1),
+        symbolSize: Math.max(9, Math.min(22, 7 + Math.sqrt(Number(node.degree || 1)) * 3)),
+        itemStyle: {
+          color: flagged ? "#ef6578" : "#26cbb0",
+          borderColor: flagged ? "#ff9ca9" : "#8bf4df",
+          borderWidth: 1.3,
+          shadowBlur: flagged ? 9 : 7,
+          shadowColor: flagged ? "rgba(239,101,120,.45)" : "rgba(38,203,176,.38)",
+        },
+        label: { show: false },
+      };
+    });
+    const links = graphEdges.map((entry) => {
+      const edge = entry.data || entry;
+      const flagged = Boolean(edge.flagged);
+      return {
+        source: String(edge.source),
+        target: String(edge.target),
+        value: Number(edge.selected_model_score || 0),
+        lineStyle: {
+          color: flagged ? "rgba(239,101,120,.72)" : "rgba(65,190,174,.55)",
+          width: flagged ? 1.8 : 1,
+          curveness: 0.12,
+          opacity: .88,
+        },
+      };
+    });
+    return {
+      backgroundColor: "transparent",
+      animationDuration: 900,
+      tooltip: {
+        trigger: "item",
+        backgroundColor: "#101c22",
+        borderColor: "#31515a",
+        textStyle: { color: "#e8f7f3", fontSize: 10 },
+        formatter: (params) => {
+          if (params.dataType === "edge") {
+            return "Transaction connection<br/>Selected model score: " +
+              (Number(params.data.value) * 100).toFixed(3) + "%";
+          }
+          return "Pseudonymized account<br/>Observed links: " + Number(params.data.value || 0);
+        },
+      },
+      series: [{
+        type: "graph",
+        layout: "force",
+        data: nodes,
+        links,
+        roam: true,
+        draggable: true,
+        symbol: "circle",
+        edgeSymbol: ["none", "none"],
+        label: { show: false },
+        force: {
+          repulsion: 150,
+          gravity: .12,
+          edgeLength: [38, 94],
+          friction: .72,
+          layoutAnimation: false,
+        },
+        lineStyle: { opacity: .68, width: 1, curveness: .1 },
+        emphasis: {
+          focus: "adjacency",
+          label: { show: true, color: "#eafff8", fontSize: 9, position: "right" },
+          lineStyle: { width: 2 },
+        },
+        blur: { itemStyle: { opacity: .16 }, lineStyle: { opacity: .08 } },
+      }],
+    };
+  }, [graphNodes, graphEdges]);
+
+  const compositionOption = useMemo(() => ({
     backgroundColor: "transparent",
     tooltip: { trigger: "item", formatter: "{b}: {c} ({d}%)" },
-    legend: {
-      bottom: 0,
-      left: "center",
-      textStyle: { color: "#61747e", fontSize: 11 },
-      itemWidth: 9,
-      itemHeight: 9,
-    },
     series: [{
       type: "pie",
-      radius: ["62%", "82%"],
-      center: ["50%", "43%"],
+      radius: ["66%", "84%"],
+      center: ["50%", "48%"],
       avoidLabelOverlap: true,
       label: { show: false },
+      itemStyle: { borderColor: "#101b20", borderWidth: 3 },
       data: [
-        { value: metrics.fraud_cases || 0, name: "Fraud", itemStyle: { color: "#d65b70" } },
-        { value: metrics.legitimate_cases || 0, name: "Legitimate", itemStyle: { color: "#0b987e" } },
+        { value: metrics.fraud_cases || 0, name: "Fraud cases", itemStyle: { color: "#ef6578" } },
+        { value: metrics.legitimate_cases || 0, name: "Legitimate", itemStyle: { color: "#26cbb0" } },
       ],
     }],
   }), [metrics.fraud_cases, metrics.legitimate_cases]);
 
   return (
-    <div className="page-content dashboard-page">
-      <section className="dashboard-hero">
-        <div className="dashboard-hero-copy">
-          <div className="dashboard-eyebrow">
-            <span className="dashboard-eyebrow-dot" />
-            FINANCIAL CRIME INTELLIGENCE
-            <span className="dashboard-eyebrow-separator">/</span>
-            PAYSIM RESEARCH SANDBOX
-          </div>
-          <h2>See the risk.<br /><span>Understand the signal.</span></h2>
-          <p>
-            A research workspace for retrospective transaction-risk analysis,
-            model explainability and financial network investigation.
-          </p>
-          <div className="dashboard-hero-actions">
-            <button className="dashboard-action-primary" onClick={() => navigate("transactions")}>
-              Explore transactions <ArrowLeftRight size={16} />
-            </button>
-            <button className="dashboard-action-secondary" onClick={() => navigate("graph")}>
-              Open network graph <Network size={16} />
-            </button>
-          </div>
-        </div>
-        <aside className="dashboard-model-card">
-          <div className="dashboard-model-card-top">
-            <span className="dashboard-model-icon"><ShieldCheck size={19} /></span>
-            <span className="dashboard-model-status"><i /> MODEL SELECTED</span>
-          </div>
-          <span className="dashboard-model-label">PRIMARY DETECTION MODEL</span>
-          <strong className="dashboard-model-name">XGBoost <span>η = 0.05</span></strong>
-          <div className="dashboard-model-divider" />
-          <div className="dashboard-model-stat">
-            <span>Frozen threshold</span>
-            <strong>{thresholdLabel}</strong>
-          </div>
-          <div className="dashboard-model-stat">
-            <span>Calibration</span>
-            <strong>Platt scaling</strong>
-          </div>
-          <div className="dashboard-model-foot">
-            <CheckCircle2 size={14} /> Threshold selected on validation data
-          </div>
-        </aside>
-      </section>
-
-      <section className="dashboard-provenance" aria-label="Dataset provenance">
+    <div className="page-content soc-dashboard">
+      <div className="soc-page-title">
         <div>
-          <span className="provenance-icon"><Database size={16} /></span>
-          <div><small>DATA SOURCE</small><strong>PaySim synthetic transactions</strong></div>
+          <div className="soc-kicker"><span /> FINANCIAL CRIME INTELLIGENCE <i /> PAYSIM RESEARCH ENVIRONMENT</div>
+          <h2>Fraud operations center</h2>
+          <p>Monitor held-out transaction risk, explore account relationships and inspect model evidence.</p>
         </div>
-        <div>
-          <span className="provenance-icon"><Target size={16} /></span>
-          <div><small>EVALUATION</small><strong>Chronological held-out test</strong></div>
+        <div className="soc-title-actions">
+          <span className="soc-env-chip"><i /> RETROSPECTIVE DATA</span>
+          <button className="soc-ghost-button" onClick={() => navigate("model")}>
+            Model governance <ChevronRight size={14} />
+          </button>
         </div>
-        <div>
-          <span className="provenance-icon"><Network size={16} /></span>
-          <div><small>GRAPH RESEARCH</small><strong>Temporal GraphSAGE predictions</strong></div>
-        </div>
-        <div>
-          <span className="provenance-icon"><LockKeyhole size={16} /></span>
-          <div><small>PUBLIC VIEW</small><strong>Individual labels withheld</strong></div>
-        </div>
-      </section>
-
-      <div className="dashboard-section-heading">
-        <div>
-          <span className="section-overline">HELD-OUT EVALUATION</span>
-          <h3>Model performance at a glance</h3>
-          <p>Aggregate test metrics from the frozen evaluation policy.</p>
-        </div>
-        <span className="dataset-size-chip">{number(metrics.test_rows)} TEST TRANSACTIONS</span>
       </div>
 
-      <div className="metric-grid dashboard-metric-grid">
-        <MetricCard
-          icon={Database}
-          label="Transactions evaluated"
-          value={number(metrics.test_rows)}
-          detail="Final chronological test split"
-          accent="cyan"
-        />
-        <MetricCard
-          icon={ShieldAlert}
-          label="Fraud cases in test set"
-          value={number(metrics.fraud_cases)}
-          detail={"Aggregate prevalence " + percent(prevalence, 4)}
-          accent="rose"
-        />
-        <MetricCard
-          icon={Target}
-          label="Precision"
-          value={percent(operating.precision)}
-          detail={number(operating.true_positives) + " true alerts at frozen threshold"}
-          accent="violet"
-        />
-        <MetricCard
-          icon={Activity}
-          label="Recall"
-          value={percent(operating.recall)}
-          detail={number(operating.false_negatives) + " missed cases in held-out evaluation"}
-          accent="amber"
-        />
-      </div>
-
-      <div className="content-grid content-grid-main dashboard-chart-grid">
-        <Panel
-          title="Calibration reliability"
-          subtitle="Mean predicted probability compared with observed fraud rate across 15 test-set bins."
-          action={<span className="panel-tag">15 CALIBRATION BINS</span>}
-          className="dashboard-chart-panel"
-        >
-          {bins.length > 0 ? (
-            <ReactECharts
-              option={reliabilityOption}
-              style={{ height: 310, width: "100%" }}
-              notMerge
-            />
-          ) : (
-            <EmptyState title="No reliability data" detail="The evaluation API did not return calibration bins." />
-          )}
-          <div className="chart-footnote">
-            <span><i className="legend-dot cyan" /> Mean prediction</span>
-            <span><i className="legend-dot violet" /> Observed fraud rate</span>
-          </div>
-        </Panel>
-
-        <Panel
-          title="Test-set composition"
-          subtitle="Aggregate evaluation labels; individual labels are not exposed in the public explorer."
-          action={<span className="panel-tag">CLASS BALANCE</span>}
-          className="dashboard-chart-panel composition-panel"
-        >
-          <div className="donut-wrap">
-            {metrics.test_rows ? (
-              <>
-                <ReactECharts option={classOption} style={{ height: 250, width: "100%" }} notMerge />
-                <div className="donut-center">
-                  <strong>{percent(prevalence, 3)}</strong>
-                  <span>fraud prevalence</span>
-                </div>
-              </>
-            ) : (
-              <EmptyState title="No dataset metrics" detail="Waiting for the evaluation API." />
-            )}
-          </div>
-          <div className="class-legend">
-            <div><span className="legend-dot rose" /> Fraud cases <strong>{number(metrics.fraud_cases)}</strong></div>
-            <div><span className="legend-dot green" /> Legitimate <strong>{number(metrics.legitimate_cases)}</strong></div>
-          </div>
-        </Panel>
-      </div>
-
-      <div className="content-grid content-grid-lower dashboard-lower-grid">
-        <Panel
-          title="Frozen decision policy"
-          subtitle="The operating threshold was selected on validation steps 351–377 and frozen before test evaluation."
-          action={<span className="status-chip status-frozen"><CheckCircle2 size={13} /> FROZEN</span>}
-        >
-          <div className="threshold-row dashboard-threshold-row">
-            <div>
-              <span className="small-label">Platt-calibrated threshold</span>
-              <strong className="threshold-value">{thresholdLabel}</strong>
+      <div className="soc-ops-grid">
+        <aside className="soc-left-column">
+          <section className="soc-panel soc-health-panel">
+            <div className="soc-panel-heading">
+              <div><span className="soc-overline">SYSTEM STATUS</span><h3>Model asset health</h3></div>
+              <span className="soc-live-mark"><i /> {health?.status === "healthy" ? "HEALTHY" : "CHECK"}</span>
             </div>
-            <span className="policy-lock"><LockKeyhole size={17} /></span>
-          </div>
-          <div className="operating-grid">
-            <div><span>F1 score</span><strong>{percent(operating.f1)}</strong></div>
-            <div><span>True positives</span><strong>{number(operating.true_positives)}</strong></div>
-            <div><span>False positives</span><strong>{number(operating.false_positives)}</strong></div>
-            <div><span>True negatives</span><strong>{number(operating.true_negatives)}</strong></div>
-            <div><span>False negatives</span><strong>{number(operating.false_negatives)}</strong></div>
-            <div><span>PR-AUC</span><strong>{Number(calibrated.average_precision_pr_auc || 0).toFixed(5)}</strong></div>
-          </div>
-        </Panel>
+            <ReactECharts option={readinessOption} style={{ height: 178, width: "100%" }} notMerge />
+            <div className="soc-health-count">
+              <strong>{readyAssets}/{assets.length || 7}</strong>
+              <span>required assets available</span>
+            </div>
+            <div className="soc-asset-list">
+              {assets.map(([name, ready]) => (
+                <div key={name}>
+                  <span className={ready ? "asset-dot ready" : "asset-dot missing"} />
+                  <span>{name.replaceAll("_", " ")}</span>
+                  <strong>{ready ? "READY" : "MISSING"}</strong>
+                </div>
+              ))}
+            </div>
+          </section>
 
-        <Panel
-          title="Detection model quality"
-          subtitle="Ranking and probability-quality metrics on the final held-out test split."
-          action={<span className="panel-tag">XGBOOST + PLATT</span>}
-        >
-          <div className="performance-item">
-            <div><span>ROC-AUC</span><strong>{Number(calibrated.roc_auc || 0).toFixed(5)}</strong></div>
-            <div className="performance-track"><i style={{ width: (Number(calibrated.roc_auc || 0) * 100) + "%" }} /></div>
-          </div>
-          <div className="performance-item">
-            <div><span>PR-AUC</span><strong>{Number(calibrated.average_precision_pr_auc || 0).toFixed(5)}</strong></div>
-            <div className="performance-track"><i className="violet-fill" style={{ width: (Number(calibrated.average_precision_pr_auc || 0) * 100) + "%" }} /></div>
-          </div>
-          <div className="performance-item">
-            <div><span>Brier score</span><strong>{Number(calibrated.brier_score || 0).toFixed(6)}</strong></div>
-            <div className="performance-track"><i className="green-fill" style={{ width: (Math.min((1 - Number(calibrated.brier_score || 0)) * 100, 100)) + "%" }} /></div>
-          </div>
-          <div className="model-mini-footer">
-            <span><Cpu size={14} /> XGBoost eta 0.05</span>
-            <span>{model?.boosted_rounds || 175} boosting rounds</span>
-          </div>
-        </Panel>
-      </div>
+          <section className="soc-panel soc-signals-panel">
+            <div className="soc-panel-heading">
+              <div><span className="soc-overline">TREE SHAP</span><h3>Leading model signals</h3></div>
+              <button className="soc-text-button" onClick={() => navigate("explainability")}>DETAILS <ArrowUpRight size={12} /></button>
+            </div>
+            <p className="soc-panel-caption">Global mean absolute feature contribution.</p>
+            {featureImportance.length ? featureImportance.map((item, index) => (
+              <div className="soc-signal-row" key={item.feature}>
+                <div className="soc-signal-top">
+                  <span>{String(index + 1).padStart(2, "0")} <b>{item.feature}</b></span>
+                  <strong>{Number(item.mean_absolute_shap || 0).toFixed(4)}</strong>
+                </div>
+                <div className="soc-signal-track"><i style={{ width: (Number(item.mean_absolute_shap || 0) / maxFeatureImpact * 100) + "%" }} /></div>
+              </div>
+            )) : <EmptyState title="SHAP data unavailable" detail="Global feature importance has not loaded." />}
+            <div className="soc-panel-footnote">SHAP describes model behaviour; it does not establish causality.</div>
+          </section>
+        </aside>
 
-      <div className="research-disclaimer">
-        <span className="research-disclaimer-icon"><AlertTriangle size={18} /></span>
-        <div>
-          <strong>Research results — not a live banking risk feed</strong>
-          <p>
-            FraudShield AI uses synthetic PaySim data and retrospective test predictions.
-            Individual ground-truth labels are withheld from this public interface.
-            Metrics describe this held-out experiment and are not a guarantee of real-world performance.
-          </p>
-        </div>
-        <button className="research-disclaimer-link" onClick={() => navigate("model")}>
-          Evaluation policy <ChevronRight size={15} />
-        </button>
+        <main className="soc-center-column">
+          <section className="soc-panel soc-network-panel">
+            <div className="soc-panel-heading soc-network-heading">
+              <div>
+                <span className="soc-overline">TEMPORAL ACCOUNT GRAPH</span>
+                <h3>Transaction network topology</h3>
+                <p>Risk-ranked validation connections · pseudonymized account identifiers</p>
+              </div>
+              <div className="soc-graph-legend">
+                <span><i className="legend-risk" /> Model-flagged edge</span>
+                <span><i className="legend-normal" /> Other edge</span>
+              </div>
+            </div>
+            {graphNodes.length ? (
+              <ReactECharts option={networkOption} style={{ height: 336, width: "100%" }} notMerge lazyUpdate />
+            ) : (
+              <div className="soc-network-empty">
+                <Network size={27} />
+                <strong>Network preview unavailable</strong>
+                <span>The graph API has not returned a validation subgraph.</span>
+              </div>
+            )}
+            <div className="soc-network-footer">
+              <span><i className="legend-risk" /> Flagged connections: {number(graphPreview?.count?.flagged_edges ?? 0)}</span>
+              <span><i className="legend-normal" /> Accounts: {number(graphPreview?.count?.nodes ?? 0)}</span>
+              <span>Transactions: {number(graphPreview?.count?.edges ?? 0)}</span>
+              <button className="soc-text-button" onClick={() => navigate("graph")}>OPEN GRAPH <ArrowUpRight size={12} /></button>
+            </div>
+          </section>
+
+          <section className="soc-kpi-strip">
+            <div><span className="kpi-mark teal"><Activity size={15} /></span><small>TEST TRANSACTIONS</small><strong>{number(metrics.test_rows)}</strong><em>Held-out records</em></div>
+            <div><span className="kpi-mark rose"><ShieldAlert size={15} /></span><small>MODEL-FLAGGED</small><strong>{number(flaggedPredictions)}</strong><em>At frozen threshold</em></div>
+            <div><span className="kpi-mark violet"><Target size={15} /></span><small>PRECISION</small><strong>{percent(operating.precision)}</strong><em>Held-out evaluation</em></div>
+            <div><span className="kpi-mark amber"><Gauge size={15} /></span><small>RECALL</small><strong>{percent(operating.recall)}</strong><em>Held-out evaluation</em></div>
+          </section>
+
+          <section className="soc-panel soc-records-panel">
+            <div className="soc-panel-heading">
+              <div><span className="soc-overline">MODEL OUTPUT</span><h3>Highest-risk test records</h3></div>
+              <button className="soc-text-button" onClick={() => navigate("transactions")}>VIEW EXPLORER <ArrowUpRight size={12} /></button>
+            </div>
+            <div className="soc-table-wrap">
+              <table className="soc-table">
+                <thead><tr><th>TEST RECORD</th><th>STEP</th><th>CALIBRATED RISK</th><th>MODEL DECISION</th></tr></thead>
+                <tbody>
+                  {topTransactions.map((row) => (
+                    <tr key={row.test_row_index}>
+                      <td><span className="soc-record-id">#{number(row.test_row_index)}</span></td>
+                      <td>{number(row.step)}</td>
+                      <td><span className={"soc-risk-value " + (row.flagged ? "high" : "normal")}>{probability(row.calibrated_probability)}</span></td>
+                      <td><span className={"soc-decision " + (row.flagged ? "flagged" : "clear")}>{row.flagged ? "FLAGGED" : "NOT FLAGGED"}</span></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {!topTransactions.length && <div className="soc-table-empty">Awaiting ranked transaction records…</div>}
+            </div>
+            <div className="soc-table-disclaimer">Synthetic PaySim test predictions · individual outcome labels are withheld.</div>
+          </section>
+        </main>
+
+        <aside className="soc-right-column">
+          <section className="soc-panel soc-composition-panel">
+            <div className="soc-panel-heading">
+              <div><span className="soc-overline">HELD-OUT DATASET</span><h3>Class distribution</h3></div>
+              <span className="soc-mini-tag">TEST SPLIT</span>
+            </div>
+            <div className="soc-composition-chart">
+              {metrics.test_rows ? (
+                <>
+                  <ReactECharts option={compositionOption} style={{ height: 176, width: "100%" }} notMerge />
+                  <div className="soc-composition-center"><strong>{percent(prevalence, 3)}</strong><span>FRAUD PREVALENCE</span></div>
+                </>
+              ) : <EmptyState title="No evaluation data" detail="Waiting for test metrics." />}
+            </div>
+            <div className="soc-composition-legend">
+              <div><span><i className="legend-risk" /> Fraud cases</span><strong>{number(metrics.fraud_cases)}</strong></div>
+              <div><span><i className="legend-normal" /> Legitimate</span><strong>{number(metrics.legitimate_cases)}</strong></div>
+            </div>
+          </section>
+
+          <section className="soc-panel soc-quality-panel">
+            <div className="soc-panel-heading">
+              <div><span className="soc-overline">MODEL EVALUATION</span><h3>Detection quality</h3></div>
+              <span className="soc-mini-tag">XGBOOST</span>
+            </div>
+            {[
+              ["PR-AUC", calibrated.average_precision_pr_auc, 5],
+              ["ROC-AUC", calibrated.roc_auc, 5],
+              ["Brier score", calibrated.brier_score, 6],
+              ["F1 score", operating.f1, 4],
+            ].map(([label, value, digits]) => (
+              <div className="soc-quality-row" key={label}>
+                <span>{label}</span><strong>{Number(value || 0).toFixed(digits)}</strong>
+              </div>
+            ))}
+            <div className="soc-quality-foot">
+              <span>FROZEN THRESHOLD</span><strong>{thresholdLabel}</strong>
+              <small>Validation steps 351–377 · Platt calibrated</small>
+            </div>
+            <button className="soc-full-button" onClick={() => navigate("model")}>OPEN MODEL GOVERNANCE <ChevronRight size={13} /></button>
+          </section>
+
+          <section className="soc-research-note">
+            <AlertTriangle size={16} />
+            <div><strong>Research environment</strong><p>Synthetic PaySim data and retrospective validation/test predictions. Not a live bank or payment-network feed.</p></div>
+          </section>
+        </aside>
       </div>
     </div>
   );
@@ -2266,6 +2289,8 @@ export default function App() {
   const [model, setModel] = useState(null);
   const [globalShap, setGlobalShap] = useState(null);
   const [localShap, setLocalShap] = useState(null);
+  const [graphPreview, setGraphPreview] = useState(null);
+  const [topTransactions, setTopTransactions] = useState([]);
   const [transactions, setTransactions] = useState([]);
   const [transactionLoading, setTransactionLoading] = useState(false);
   const [selectedTransaction, setSelectedTransaction] = useState(null);
@@ -2289,6 +2314,8 @@ export default function App() {
       ["/api/v1/model", setModel],
       ["/api/v1/explainability/global", setGlobalShap],
       ["/api/v1/explainability/local?limit=20", setLocalShap],
+      ["/api/v1/graph/network?model=xgboost&limit=80&min_score=0", setGraphPreview],
+      ["/api/v1/transactions?limit=8", (data) => setTopTransactions(data.records || [])],
     ];
 
     const results = await Promise.allSettled(
@@ -2337,10 +2364,10 @@ export default function App() {
   const apiHealthy = health?.status === "healthy";
 
   return (
-    <div className="app-shell fs-app-shell">
+    <div className="app-shell fs-app-shell soc-app-shell">
       {sidebarOpen && <button className="mobile-backdrop" onClick={() => setSidebarOpen(false)} aria-label="Close menu" />}
 
-      <aside className={`sidebar fs-sidebar ${sidebarOpen ? "sidebar-open" : ""}`}>
+      <aside className={`sidebar fs-sidebar soc-sidebar ${sidebarOpen ? "sidebar-open" : ""}`}>
         <div className="brand">
           <div className="brand-mark"><Shield size={22} /></div>
           <div className="brand-copy">
@@ -2365,7 +2392,7 @@ export default function App() {
               return (
                 <button
                   key={item.id}
-                  className={`nav-item ${page === item.id ? "active" : ""}`} aria-current={page === item.id ? "page" : undefined}
+                  className={`nav-item ${page === item.id ? "active" : ""}`} aria-current={page === item.id ? "page" : undefined} title={item.label} aria-label={item.label}
                   onClick={() => {
                     setPage(item.id);
                     setSidebarOpen(false);
@@ -2390,8 +2417,8 @@ export default function App() {
         </div>
       </aside>
 
-      <div className="main-shell fs-main-shell">
-        <header className="topbar fs-topbar">
+      <div className="main-shell fs-main-shell soc-main-shell">
+        <header className="topbar fs-topbar soc-topbar">
           <div className="topbar-left">
             <button className="mobile-menu icon-button" onClick={() => setSidebarOpen(true)}><Menu size={20} /></button>
             <div className="breadcrumb">Workspace <ChevronRight size={13} /> <strong>{currentMeta.title}</strong></div>
@@ -2409,8 +2436,8 @@ export default function App() {
           </div>
         </header>
 
-        <main className="main-content fs-main-content">
-          <div className="page-heading fs-page-heading">
+        <main className="main-content fs-main-content soc-main-content">
+          <div className={`page-heading fs-page-heading soc-page-heading ${page === "overview" ? "soc-overview-heading" : ""}`}>
             <div>
               <span className="heading-kicker">RISK INTELLIGENCE / RETROSPECTIVE SANDBOX</span>
               <h1>{currentMeta.title}</h1>
@@ -2431,7 +2458,7 @@ export default function App() {
           )}
 
           {page === "overview" && (
-            <OverviewPage overview={overview} model={model} shap={globalShap} navigate={setPage} />
+            <OverviewPage overview={overview} model={model} shap={globalShap} health={health} graphPreview={graphPreview} topTransactions={topTransactions} navigate={setPage} />
           )}
           {page === "transactions" && (
             <TransactionsPage

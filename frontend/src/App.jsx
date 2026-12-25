@@ -10,7 +10,9 @@ import {
   ArrowLeftRight,
   ArrowUpRight,
   Brain,
+  BookOpen,
   CheckCircle2,
+  CircleHelp,
   ChevronDown,
   ChevronRight,
   Clock3,
@@ -157,7 +159,7 @@ function EmptyState({ title, detail }) {
   );
 }
 
-function OverviewPage({ overview, model, shap, health, graphPreview, topTransactions, navigate }) {
+function OverviewPage({ overview, model, shap, health, graphPreview, topTransactions, navigate, onOpenInsight }) {
   const metrics = overview?.test_metrics || {};
   const operating = metrics.primary_frozen_operating_point || {};
   const calibrated = metrics.platt_calibrated || {};
@@ -398,11 +400,19 @@ function OverviewPage({ overview, model, shap, health, graphPreview, topTransact
             </div>
           </section>
 
-          <section className="soc-kpi-strip">
-            <div><span className="kpi-mark teal"><Activity size={15} /></span><small>TEST TRANSACTIONS</small><strong>{number(metrics.test_rows)}</strong><em>Held-out records</em></div>
-            <div><span className="kpi-mark rose"><ShieldAlert size={15} /></span><small>MODEL-FLAGGED</small><strong>{number(flaggedPredictions)}</strong><em>At frozen threshold</em></div>
-            <div><span className="kpi-mark violet"><Target size={15} /></span><small>PRECISION</small><strong>{percent(operating.precision)}</strong><em>Held-out evaluation</em></div>
-            <div><span className="kpi-mark amber"><Gauge size={15} /></span><small>RECALL</small><strong>{percent(operating.recall)}</strong><em>Held-out evaluation</em></div>
+          <section className="soc-kpi-strip" aria-label="Interactive evaluation insights">
+            <button type="button" onClick={() => onOpenInsight({title:"Test transactions",value:number(metrics.test_rows),summary:"This is the number of rows in the final chronological held-out PaySim test split.",interpretation:"The test set is used to report the selected model's final evaluation. It is not a live transaction stream and does not represent visitors' personal accounts.",scope:"Final held-out synthetic PaySim test set.",caution:"Do not interpret this count as transactions processed by a real bank or by visitors of this website."})}>
+              <span className="kpi-mark teal"><Activity size={15} /></span><small>TEST TRANSACTIONS</small><strong>{number(metrics.test_rows)}</strong><em>Held-out records</em><i>VIEW INSIGHT</i>
+            </button>
+            <button type="button" onClick={() => onOpenInsight({title:"Model-flagged predictions",value:number(flaggedPredictions),summary:"The aggregate number of true-positive plus false-positive predictions at the frozen operating threshold.",interpretation:"A flagged result means the model score met or exceeded the chosen threshold. It does not prove that a transaction is fraudulent. Individual test labels remain withheld in the public interface.",scope:"Aggregate XGBoost held-out evaluation report.",caution:"A production investigator would need independent evidence and a governed review process before taking action."})}>
+              <span className="kpi-mark rose"><ShieldAlert size={15} /></span><small>MODEL-FLAGGED</small><strong>{number(flaggedPredictions)}</strong><em>At frozen threshold</em><i>VIEW INSIGHT</i>
+            </button>
+            <button type="button" onClick={() => onOpenInsight({title:"Precision",value:percent(operating.precision),summary:"Of the model's flagged predictions in the held-out evaluation, the proportion that corresponded to positive labels in the research test report.",interpretation:"Precision is a retrospective evaluation metric. It estimates how often alerts were correct in this labelled test experiment; it is not a guarantee for future or real-world transactions.",scope:"Final held-out PaySim test set at the frozen threshold.",caution:"Precision may change when fraud prevalence, customer behaviour or data quality changes."})}>
+              <span className="kpi-mark violet"><Target size={15} /></span><small>PRECISION</small><strong>{percent(operating.precision)}</strong><em>Held-out evaluation</em><i>VIEW INSIGHT</i>
+            </button>
+            <button type="button" onClick={() => onOpenInsight({title:"Recall",value:percent(operating.recall),summary:"The proportion of labelled fraud cases in the held-out research test set that the model flagged at the frozen threshold.",interpretation:"Recall measures coverage of positive cases in the retrospective test. A lower recall means some positive cases were missed at this operating point.",scope:"Final held-out PaySim test set at the frozen threshold.",caution:"Recall alone does not describe false-alarm burden, cost, fairness or real-world effectiveness."})}>
+              <span className="kpi-mark amber"><Gauge size={15} /></span><small>RECALL</small><strong>{percent(operating.recall)}</strong><em>Held-out evaluation</em><i>VIEW INSIGHT</i>
+            </button>
           </section>
 
           <section className="soc-panel soc-records-panel">
@@ -605,6 +615,114 @@ function TransactionsPage({ rows, loading, filters, setFilters, onApply, onSelec
   );
 }
 
+function ClickableMetricCard({ icon: Icon, label, value, detail, accent = "cyan", onClick }) {
+  return (
+    <button type="button" className={`metric-card interactive-metric-card accent-${accent}`} onClick={onClick}>
+      <span className="metric-top">
+        <span className="metric-label">{label}</span>
+        <span className="metric-icon"><Icon size={18} /></span>
+      </span>
+      <strong className="metric-value">{value}</strong>
+      <span className="metric-detail">{detail}</span>
+      <span className="interactive-card-hint">OPEN INSIGHT <ChevronRight size={11} /></span>
+    </button>
+  );
+}
+
+function InsightDialog({ insight, onClose }) {
+  if (!insight) return null;
+  return (
+    <div className="soc-dialog-backdrop" onMouseDown={onClose}>
+      <motion.section
+        className="soc-insight-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="soc-insight-title"
+        initial={{ opacity: 0, y: 18, scale: .98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        onMouseDown={(event) => event.stopPropagation()}
+      >
+        <div className="soc-dialog-header">
+          <div><span className="soc-overline">METRIC INSIGHT</span><h2 id="soc-insight-title">{insight.title}</h2></div>
+          <button className="icon-button" onClick={onClose} aria-label="Close insight"><X size={17} /></button>
+        </div>
+        <div className="soc-dialog-value">{insight.value}</div>
+        <p className="soc-dialog-summary">{insight.summary}</p>
+        <div className="soc-dialog-block"><strong>How to interpret it</strong><p>{insight.interpretation}</p></div>
+        <div className="soc-dialog-block"><strong>Data scope</strong><p>{insight.scope}</p></div>
+        <div className="soc-dialog-caution"><AlertTriangle size={15} /><span>{insight.caution}</span></div>
+        <button className="soc-dialog-close" onClick={onClose}>Close insight</button>
+      </motion.section>
+    </div>
+  );
+}
+
+function ProductGuideDialog({ onClose }) {
+  return (
+    <div className="soc-dialog-backdrop soc-guide-backdrop" onMouseDown={onClose}>
+      <motion.section
+        className="soc-guide-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="soc-guide-title"
+        initial={{ opacity: 0, x: 24 }}
+        animate={{ opacity: 1, x: 0 }}
+        onMouseDown={(event) => event.stopPropagation()}
+      >
+        <div className="soc-dialog-header">
+          <div><span className="soc-overline">PUBLIC DEMO · QUICK START</span><h2 id="soc-guide-title">How to use FraudShield AI</h2></div>
+          <button className="icon-button" onClick={onClose} aria-label="Close guide"><X size={17} /></button>
+        </div>
+        <div className="soc-guide-intro">
+          FraudShield AI is a research workspace for learning how transaction-risk models, explainability and network analysis fit together.
+        </div>
+        <div className="soc-guide-step">
+          <b>01</b><div><strong>Start at Risk intelligence</strong><p>Check the model asset status, dataset coverage, held-out performance and frozen decision threshold. This is the evaluation summary, not a live bank account status.</p></div>
+        </div>
+        <div className="soc-guide-step">
+          <b>02</b><div><strong>Explore a test prediction</strong><p>Open Transaction explorer, filter by simulation step or risk probability, then select a row. Review its raw score, calibrated score and threshold decision. Individual ground-truth labels are withheld.</p></div>
+        </div>
+        <div className="soc-guide-step">
+          <b>03</b><div><strong>Investigate a synthetic network</strong><p>Open Network graph, choose XGBoost or GraphSAGE, adjust the score and step filters, then hover or select an account or transaction connection for details.</p></div>
+        </div>
+        <div className="soc-guide-step">
+          <b>04</b><div><strong>Understand the model</strong><p>Explainable AI shows global feature influence and local SHAP examples. Model governance explains calibration, test policy and known limitations.</p></div>
+        </div>
+        <div className="soc-guide-section">
+          <span className="soc-overline">WHO IS THIS FOR?</span>
+          <p>Students, researchers, data-science learners and practitioners exploring a reproducible fraud-detection experiment.</p>
+        </div>
+        <div className="soc-guide-section soc-guide-limits">
+          <span className="soc-overline">WHAT THIS PUBLIC DEMO DOES NOT DO</span>
+          <ul>
+            <li>It does not connect to a visitor's bank, UPI, card or payment account.</li>
+            <li>It cannot show personal balances, real-time transfers or confirmed live fraud alerts.</li>
+            <li>It has no user authentication or persistent case-management account.</li>
+            <li>Its PaySim data is synthetic; model flags are predictions, not confirmed fraud findings.</li>
+          </ul>
+        </div>
+        <div className="soc-guide-footer">
+          <strong>Illustrative workflow</strong>
+          <span>Synthetic transaction data → engineered model features → XGBoost score → Platt calibration → frozen threshold → review prediction.</span>
+        </div>
+        <button className="soc-dialog-close" onClick={onClose}>Got it</button>
+      </motion.section>
+    </div>
+  );
+}
+
+function DemoProfilePopover({ onClose, onOpenGuide }) {
+  return (
+    <div className="soc-profile-popover">
+      <div className="soc-profile-head"><span className="soc-profile-avatar">GD</span><div><strong>Guest demo</strong><small>Public research workspace</small></div></div>
+      <div className="soc-profile-status"><i /> No bank account connected</div>
+      <p>This site does not collect or display your personal financial account information.</p>
+      <button onClick={onOpenGuide}><BookOpen size={14} /> How to use this demo</button>
+      <button onClick={onClose}>Close</button>
+    </div>
+  );
+}
+
 function TransactionModal({ transaction, onClose }) {
   if (!transaction) return null;
 
@@ -630,18 +748,32 @@ function TransactionModal({ transaction, onClose }) {
             {Number(transaction.calibrated_probability) >= 0.3937314151 ? "Above frozen threshold" : "Below frozen threshold"}
           </span>
         </div>
+        <div className="soc-transaction-score-bars">
+          <div><span>Raw XGBoost score</span><strong>{probability(transaction.raw_probability)}</strong><i><b style={{width:scoreWidth(transaction.raw_probability)}} /></i></div>
+          <div><span>Platt-calibrated score</span><strong>{probability(transaction.calibrated_probability)}</strong><i><b style={{width:scoreWidth(transaction.calibrated_probability)}} /></i></div>
+          <div><span>Frozen decision threshold</span><strong>39.3731%</strong><i><b className="threshold-line" style={{width:"39.3731%"}} /></i></div>
+        </div>
         <div className="modal-grid">
+          <div><span>Test record ID</span><strong>#{number(transaction.test_row_index)}</strong></div>
           <div><span>Simulation step</span><strong>{number(transaction.step)}</strong></div>
-          <div><span>Raw probability</span><strong>{probability(transaction.raw_probability)}</strong></div>
-          <div>
-            <span>Ground-truth label</span>
-            <strong>Withheld</strong>
-          </div>
-          <div><span>Model decision</span><strong>{transaction.flagged ? "Flagged" : "Not flagged"}</strong></div>
+          <div><span>Ground-truth label</span><strong>Withheld</strong></div>
+          <div><span>Model decision</span><strong>{transaction.flagged ? "Flagged for review" : "Below threshold"}</strong></div>
+        </div>
+        <div className="soc-transaction-interpretation">
+          <span className="soc-overline">WHAT THIS RESULT MEANS</span>
+          <strong>{transaction.flagged ? "The model score crossed its frozen review threshold." : "The model score stayed below its frozen review threshold."}</strong>
+          <p>{transaction.flagged
+            ? "This is a model-generated review signal from the synthetic test set. It is not a confirmed fraud case."
+            : "This record was not flagged at the selected operating point. A low score does not prove that an event is legitimate."}</p>
+        </div>
+        <div className="soc-transaction-meta">
+          <span>Dataset <b>PaySim synthetic · final held-out test</b></span>
+          <span>Model <b>XGBoost eta 0.05 + Platt scaling</b></span>
+          <span>Record detail availability <b>Prediction fields only</b></span>
         </div>
         <p className="modal-note">
-          This is a retrospective synthetic test record. Individual ground-truth labels are withheld
-          from the public interface; the displayed probability is model output, not a confirmed outcome.
+          The public test prediction artifact contains the record index, simulation step and model probabilities.
+          It does not expose customer identities, raw account details, transaction amount or individual outcome labels.
         </p>
       </motion.div>
     </div>
@@ -1702,95 +1834,114 @@ function ModelPage({ model, overview }) {
   const operating = metrics.primary_frozen_operating_point || {};
   const policy = overview?.test_data_policy || {};
   const limitations = overview?.limitations || [];
-  const parameters = model?.calibration_parameters || {};
-
+  const calibrated = metrics.platt_calibrated || {};
+  const threshold = operating.threshold ?? model?.threshold_policy?.threshold;
   const policyRows = [
-    ["Test used for model training", policy.test_used_for_training],
-    ["Test used for calibration", policy.test_used_for_calibration],
-    ["Test used for threshold selection", policy.test_used_for_threshold_selection],
-    ["Test used for model selection", policy.test_used_for_model_selection],
-    ["Threshold changed after test evaluation", policy.threshold_changed_after_test],
+    ["Final test used to train the model", policy.test_used_for_training],
+    ["Final test used to fit calibration", policy.test_used_for_calibration],
+    ["Final test used to choose threshold", policy.test_used_for_threshold_selection],
+    ["Final test used for model selection", policy.test_used_for_model_selection],
+    ["Threshold modified after final test", policy.threshold_changed_after_test],
   ];
 
   return (
-    <div className="page-content">
+    <div className="page-content soc-governance-page">
       <div className="page-intro">
         <div>
-          <div className="eyebrow"><span className="eyebrow-dot" /> MODEL GOVERNANCE</div>
-          <h2>Model & evaluation</h2>
-          <p>Inspect the selected model, calibration parameters and test-data policy.</p>
+          <div className="eyebrow"><span className="eyebrow-dot" /> MODEL TRUST & EVALUATION</div>
+          <h2>How the risk model works</h2>
+          <p>A readable view of the selected model, probability calibration, decision policy and research evidence.</p>
         </div>
-        <span className="status-chip status-frozen"><CheckCircle2 size={13} /> FINAL EVALUATION</span>
+        <span className="status-chip status-frozen"><CheckCircle2 size={13} /> FINAL TEST EVALUATED</span>
       </div>
 
-      <div className="model-identity panel">
-        <div className="model-symbol"><Cpu size={27} /></div>
-        <div className="model-identity-copy">
-          <span className="eyebrow">SELECTED FRAUD CLASSIFIER</span>
+      <section className="soc-governance-hero">
+        <div className="soc-governance-mark"><Cpu size={25} /></div>
+        <div className="soc-governance-title">
+          <span className="soc-overline">PRIMARY TABULAR CLASSIFIER</span>
           <h3>{model?.selected_model || "XGBoost eta 0.05"}</h3>
-          <p>{model?.model_checkpoint || "artifacts/checkpoints/xgboost_eta_005.json"}</p>
+          <p>Gradient-boosted decision trees with Platt probability calibration.</p>
         </div>
-        <div className="model-rounds">
-          <strong>{number(model?.boosted_rounds || 175)}</strong>
-          <span>Boosted rounds</span>
+        <div className="soc-governance-stat"><strong>{number(model?.boosted_rounds || 175)}</strong><span>Boosting rounds</span></div>
+        <div className="soc-governance-stat"><strong>{number(model?.feature_count || 26)}</strong><span>Model features</span></div>
+      </section>
+
+      <section className="soc-pipeline">
+        <div className="soc-section-heading"><span className="soc-overline">DECISION PIPELINE</span><h3>From model input to review signal</h3><p>Each stage has a distinct role; the model output is not a confirmed fraud verdict.</p></div>
+        <div className="soc-pipeline-steps">
+          <article><b>01</b><span className="soc-pipeline-icon"><Database size={18}/></span><strong>Engineered inputs</strong><p>21 numeric features already prepared using the research preprocessing contract, plus transaction type.</p></article>
+          <i className="soc-pipeline-link" />
+          <article><b>02</b><span className="soc-pipeline-icon"><Brain size={18}/></span><strong>XGBoost model</strong><p>175 boosting rounds estimate a raw transaction fraud score from the supplied features.</p></article>
+          <i className="soc-pipeline-link" />
+          <article><b>03</b><span className="soc-pipeline-icon"><SlidersHorizontal size={18}/></span><strong>Platt calibration</strong><p>A validation-fitted calibration model maps the raw score to a calibrated probability.</p></article>
+          <i className="soc-pipeline-link" />
+          <article><b>04</b><span className="soc-pipeline-icon"><ShieldCheck size={18}/></span><strong>Frozen threshold</strong><p>A validation-selected threshold produces a review flag. A human must assess any real-world case independently.</p></article>
         </div>
+      </section>
+
+      <div className="metric-grid soc-governance-metrics">
+        <MetricCard icon={Target} label="PR-AUC" value={Number(calibrated.average_precision_pr_auc || 0).toFixed(4)} detail="Precision-recall ranking quality" accent="violet" />
+        <MetricCard icon={Activity} label="ROC-AUC" value={Number(calibrated.roc_auc || 0).toFixed(4)} detail="Ranking discrimination" accent="cyan" />
+        <MetricCard icon={CheckCircle2} label="Precision" value={percent(operating.precision)} detail="At the frozen threshold" accent="green" />
+        <MetricCard icon={Gauge} label="Recall" value={percent(operating.recall)} detail="At the frozen threshold" accent="amber" />
       </div>
 
       <div className="content-grid content-grid-main">
-        <Panel title="Calibration configuration" subtitle="Platt scaling fitted using validation data.">
-          <div className="config-list">
-            <div><span>Calibration method</span><strong>{parameters.method || "Platt scaling"}</strong></div>
-            <div><span>Coefficient</span><strong className="mono">{Number(parameters.coefficient || 0).toFixed(8)}</strong></div>
-            <div><span>Intercept</span><strong className="mono">{Number(parameters.intercept || 0).toFixed(8)}</strong></div>
-            <div><span>Frozen threshold</span><strong className="mono">{Number(operating.threshold ?? model?.threshold_policy?.threshold ?? 0).toFixed(8)}</strong></div>
-            <div><span>Threshold source</span><strong>{model?.threshold_policy?.source || "Validation steps 351–377"}</strong></div>
+        <Panel title="Operating policy" subtitle="The decision threshold was selected on validation steps 351–377, then frozen before the final test.">
+          <div className="soc-governance-threshold">
+            <div><span>FROZEN REVIEW THRESHOLD</span><strong>{Number(threshold || 0).toFixed(6)}</strong><small>{percent(threshold)} calibrated probability</small></div>
+            <span className="status-chip status-frozen"><LockKeyhole size={13}/> LOCKED FOR TEST</span>
+          </div>
+          <div className="operating-grid">
+            <div><span>F1 score</span><strong>{Number(operating.f1 || 0).toFixed(4)}</strong></div>
+            <div><span>True positives</span><strong>{number(operating.true_positives)}</strong></div>
+            <div><span>False positives</span><strong>{number(operating.false_positives)}</strong></div>
+            <div><span>True negatives</span><strong>{number(operating.true_negatives)}</strong></div>
+            <div><span>False negatives</span><strong>{number(operating.false_negatives)}</strong></div>
+            <div><span>Brier score</span><strong>{Number(calibrated.brier_score || 0).toFixed(5)}</strong></div>
           </div>
         </Panel>
 
-        <Panel title="Final test metrics" subtitle="Held-out evaluation; no test-based retuning.">
-          <div className="config-list">
-            <div><span>Test transactions</span><strong>{number(metrics.test_rows)}</strong></div>
-            <div><span>Average precision / PR-AUC</span><strong>{Number(metrics.platt_calibrated?.average_precision_pr_auc || 0).toFixed(6)}</strong></div>
-            <div><span>ROC-AUC</span><strong>{Number(metrics.platt_calibrated?.roc_auc || 0).toFixed(6)}</strong></div>
-            <div><span>Precision</span><strong>{percent(operating.precision)}</strong></div>
-            <div><span>Recall</span><strong>{percent(operating.recall)}</strong></div>
-            <div><span>F1 score</span><strong>{Number(operating.f1 || 0).toFixed(6)}</strong></div>
+        <Panel title="Calibration" subtitle="Why the displayed probability differs from the raw model output.">
+          <div className="soc-calibration-explainer">
+            <div className="soc-calibration-step"><span>RAW MODEL OUTPUT</span><strong>Uncalibrated score</strong></div>
+            <div className="soc-calibration-arrow"><ChevronRight size={16}/></div>
+            <div className="soc-calibration-step"><span>PLATT SCALING</span><strong>Validation-fitted mapping</strong></div>
+            <div className="soc-calibration-arrow"><ChevronRight size={16}/></div>
+            <div className="soc-calibration-step"><span>PUBLIC RESULT</span><strong>Calibrated probability</strong></div>
+          </div>
+          <p className="soc-governance-explainer">Calibration improves the interpretability of probability estimates on data similar to the calibration set. It does not guarantee calibration under changing fraud patterns or prevalence.</p>
+          <div className="soc-governance-facts">
+            <span>Calibration method <b>{model?.calibration_parameters?.method || "Platt scaling"}</b></span>
+            <span>Final test rows <b>{number(metrics.test_rows)}</b></span>
+            <span>Test fraud prevalence <b>{percent(metrics.fraud_prevalence, 4)}</b></span>
           </div>
         </Panel>
       </div>
 
-      <Panel title="Test-data integrity policy" subtitle="These checks protect the independence of the final held-out assessment.">
-        <div className="policy-list">
+      <Panel title="Evaluation independence" subtitle="These checks document how the final held-out test set was protected during model selection.">
+        <div className="soc-policy-checks">
           {policyRows.map(([label, value]) => (
-            <div className="policy-row" key={label}>
+            <div className="soc-policy-check" key={label}>
               <span>{label}</span>
-              <strong className={value === false ? "policy-pass" : "policy-fail"}>
-                {value === false ? <><CheckCircle2 size={14} /> No</> : <><AlertTriangle size={14} /> Yes</>}
+              <strong className={value === false ? "passed" : "review"}>
+                {value === false ? <><CheckCircle2 size={14}/> No</> : <><AlertTriangle size={14}/> Yes / review</>}
               </strong>
             </div>
           ))}
         </div>
       </Panel>
 
-      <Panel title="Evaluation limitations" subtitle="Important interpretation notes from the final experiment report.">
-        <div className="limitations-list">
-          {limitations.map((item, index) => (
-            <div key={index}><AlertTriangle size={15} /><span>{item}</span></div>
-          ))}
-        </div>
-      </Panel>
-
-      <Panel title="Feature contract" subtitle={`The scoring API expects ${model?.feature_count || 26} model features in the exact trained order.`}>
-        <div className="feature-contract">
-          {(model?.feature_names || []).map((feature, index) => (
-            <span key={feature}><small>{String(index + 1).padStart(2, "0")}</small>{feature}</span>
-          ))}
+      <Panel title="Known limitations" subtitle="Read these before using or presenting any model output.">
+        <div className="soc-limitation-list">
+          {limitations.map((item, index) => <div key={index}><AlertTriangle size={14}/><span>{item}</span></div>)}
+          <div><Info size={14}/><span>The public score endpoint requires fully engineered model inputs. It does not calculate account history from raw transaction records.</span></div>
+          <div><Info size={14}/><span>There is no live-bank integration, customer login, account balance feed or persistent analyst case database in this public demo.</span></div>
         </div>
       </Panel>
     </div>
   );
 }
-
 
 function InvestigationWorkbenchPage({ threshold }) {
   const [draft, setDraft] = useState({

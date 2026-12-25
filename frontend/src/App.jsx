@@ -831,7 +831,6 @@ function GraphPage() {
     min_score: "0",
     step_min: "",
     step_max: "",
-    center_node: "",
   });
 
   const [applied, setApplied] = useState({
@@ -876,10 +875,6 @@ function GraphPage() {
 
       if (params.step_max !== "") {
         query.step_max = Number(params.step_max);
-      }
-
-      if (params.center_node !== "") {
-        query.center_node = Number(params.center_node);
       }
 
       const response = await api.get("/api/v1/graph/network", {
@@ -1105,33 +1100,7 @@ function GraphPage() {
       return;
     }
 
-    if (
-      draft.center_node !== "" &&
-      (!/^\d+$/.test(draft.center_node))
-    ) {
-      setError("Enter a valid non-negative internal node ID.");
-      return;
-    }
-
     setApplied({ ...draft });
-  };
-
-  const exploreSelectedNode = () => {
-    if (selected?.kind !== "node") return;
-
-    const next = {
-      ...draft,
-      center_node: selected.data.id,
-    };
-
-    setDraft(next);
-    setApplied(next);
-  };
-
-  const clearCenterNode = () => {
-    const next = { ...draft, center_node: "" };
-    setDraft(next);
-    setApplied(next);
   };
 
   const selectedModelInfo = summary?.models?.[applied.model];
@@ -1262,19 +1231,6 @@ function GraphPage() {
             />
           </label>
 
-          <label className="filter-field">
-            <span>Center account node ID</span>
-            <input
-              type="text"
-              inputMode="numeric"
-              placeholder="Optional node ID"
-              value={draft.center_node}
-              onChange={(event) =>
-                setDraft({ ...draft, center_node: event.target.value })
-              }
-            />
-          </label>
-
           <div className="graph-filter-actions">
             <button
               type="submit"
@@ -1331,10 +1287,8 @@ function GraphPage() {
           </strong>
         </div>
         <div>
-          <span className="context-label">GLOBAL ACCOUNT MAPPING</span>
-          <strong>
-            {number(summary?.global_account_nodes || 9073900)}
-          </strong>
+          <span className="context-label">NETWORK IDENTITY</span>
+          <strong>Pseudonymized entities</strong>
         </div>
       </div>
 
@@ -1462,13 +1416,10 @@ function GraphPage() {
                 returned subgraph. They are not global account statistics.
               </p>
 
-              <button
-                className="button-primary graph-expand-button"
-                onClick={exploreSelectedNode}
-                disabled={loading}
-              >
-                <Search size={15} /> Explore this account
-              </button>
+              <div className="graph-pseudonym-note">
+                <Shield size={14} />
+                <span>Entity IDs are pseudonymized. Select a node to inspect its relationships in this network.</span>
+              </div>
             </div>
           )}
 

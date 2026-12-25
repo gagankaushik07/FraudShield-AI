@@ -33,7 +33,7 @@ jobs:
           python-version: "3.12"
 
       - name: Compile backend API modules
-        run: python -m py_compile backend/api/main.py backend/api/public_intelligence.py
+        run: python -m py_compile backend/api/main.py backend/api/public_intelligence.py backend/api/ecb_intelligence.py
 
       - name: Set up Node.js
         uses: actions/setup-node@v4

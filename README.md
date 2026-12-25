@@ -14,7 +14,7 @@ FraudShield AI is an academic AI and Data Science research project that brings t
 
 ## What the application does
 
-The web application provides eight workspaces:
+The web application provides seven workspaces:
 
 | Workspace | Purpose |
 |---|---|
@@ -24,8 +24,7 @@ The web application provides eight workspaces:
 | **Explainable AI** | Global and local XGBoost TreeSHAP explanations |
 | **Network graph** | Explore a bounded validation transaction graph with XGBoost and stored GraphSAGE scores |
 | **Model governance** | Understand the model pipeline, calibration, frozen threshold, test integrity and limitations |
-| **Global fraud intelligence** | Explore official public country-level reported fraud statistics, reporting periods and data provenance |
-| **Global infrastructure** | Inspect the actual Render hosting region and browser-measured API response time |
+| **Global intelligence & infrastructure** | One interactive world globe, selectable country profiles, UNODC/FBI IC3/ECB source layers, INTERPOL threat context, deployment health and browser-measured API response time |
 
 A public **How to use** guide explains the research workflow and identifies features that are not part of the current demo. The guest profile is informational only; there is no sign-in or personal bank-account connection.
 
@@ -80,15 +79,19 @@ Global and local TreeSHAP outputs describe the selected XGBoost model's behaviou
 
 ### Global public intelligence
 
-The Global Fraud Intelligence workspace uses a 3D globe with Natural Earth 1:110m Admin-0 country boundaries and overlays published UNODC observations for:
-- Fraud offences
-- Fraud: cyber-related offences
-- Counts and rates per 100,000 population
-- Country-level historical reporting years and source footnotes
+The consolidated **Global intelligence & infrastructure** workspace uses one interactive 3D globe and Natural Earth 1:110m Admin-0 boundaries (177 country/territory features). Its country selector is populated from the full geographic boundary file, independently of whether a selected source has observations for that country.
 
-The backend retrieves data from the read-only UNODC Other Crimes dataset API, which does not require an API key. Responses are cached in memory for six hours. The map's latest-available mode can use a different reference year for each country; the year is shown in the country tooltip and profile. An exact-year filter is also available. Missing and suppressed observations remain unavailable rather than being converted to zero.
+**Selectable map layers:**
+- **UNODC:** recorded fraud and cyber-related fraud, counts and rates per 100,000 population, historical country series and source footnotes. The read-only Other Crimes API requires no API key; responses are cached in memory for six hours. Latest-available mode can select a different reporting year per country. Missing and suppressed observations are not converted to zero.
+- **FBI IC3 (2025):** the published top 20 foreign complainant countries and top 10 reported international wire destinations. Complainant country does not necessarily identify where a crime occurred; the destination table is limited to the countries shown in the report.
+- **ECB PAY:** a half-yearly series for value of fraudulent credit transfers sent by the payer's PSP, in EUR millions, for available European country reference areas. It is a payment-system value measure, not an offence count or per-capita rate. The API is exposed at `GET /api/v1/intelligence/ecb/payment-fraud`.
+- **INTERPOL:** global financial-fraud threat-assessment context. It is qualitative/global intelligence, not a standardized country-level incident dataset.
 
-**Interpretation:** These are officially recorded offences reported by national authorities, not every fraud event that occurred and not real-time transaction activity. Country definitions, under-reporting and recording practices differ. Fraud and cyber-related fraud remain separate categories and are not added together. The Singapore marker identifies the Render hosting region only; it is not a fraud location. The current PaySim model remains a separate synthetic research experiment.
+The same page contains the actual Render hosting region, API health, required model-asset status and browser-measured API response time. There is no second infrastructure globe.
+
+**Interpretation:** These source layers retain their own meanings, geographic coverage and reporting periods; they are not added into one score. UNODC observations describe offences recorded by national authorities, not every fraud event or real-time transactions. IC3 complainant country is not necessarily the crime location. ECB figures apply only to the selected payment series and available European reference areas. INTERPOL threat findings are not per-country counts. Singapore identifies the Render hosting region only.
+
+The Fraud Operations Center, transaction explorer, explainability and graph/model workspaces remain based on the existing synthetic PaySim model research outputs. Public country-level aggregates do not contain the 21 model-ready transaction features and labels needed to evaluate or execute the trained XGBoost/GraphSAGE models. They are not substituted into those transaction-level pages. No authorized live bank, card-network or payment-provider feed is connected.
 
 ---
 
@@ -126,7 +129,7 @@ FraudShield-AI/
 - **Interface direction:** Dark SOC-style financial fraud operations workspace with account-network topology, model-signal monitoring and risk-ranked test records
 - **Visualization:** Apache ECharts, Cytoscape.js, globe.gl (pinned CDN build)
 - **Geographic data:** Natural Earth 1:110m Admin-0 country boundaries (public domain)
-- **Public intelligence:** UNODC Other Crimes dataset API (read-only, no API key)
+- **Public intelligence:** UNODC Other Crimes API, FBI IC3 2025 report tables, ECB PAY API and INTERPOL 2026 threat-assessment context
 - **API:** FastAPI, Uvicorn, Pydantic
 - **Data/query:** DuckDB, PyArrow/Parquet
 - **ML:** XGBoost, scikit-learn, NumPy, SHAP

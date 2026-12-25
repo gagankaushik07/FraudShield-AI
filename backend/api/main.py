@@ -21,6 +21,12 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field, model_validator
+from .public_intelligence import (
+    PublicDataUnavailable,
+    get_country_profile,
+    get_coverage,
+    get_global_map_data,
+)
 
 
 # Public graph identifiers: HMAC pseudonyms, never raw account IDs.
@@ -407,6 +413,45 @@ def health_check():
         "project": "FraudShield AI",
         "assets": asset_status,
     }
+
+
+# ============================================================
+# GLOBAL PUBLIC FRAUD INTELLIGENCE (UNODC)
+# ============================================================
+
+@app.get("/api/v1/intelligence/coverage", tags=["Global Intelligence"])
+def public_intelligence_coverage():
+    """Return country and year coverage in the public UNODC fraud report."""
+    try:
+        return get_coverage()
+    except PublicDataUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+@app.get("/api/v1/intelligence/countries", tags=["Global Intelligence"])
+def public_intelligence_map(
+    indicator: Literal["fraud", "cyber_fraud"] = Query(default="fraud"),
+    unit: Literal["rate", "count"] = Query(default="rate"),
+    year: str = Query(default="latest"),
+):
+    """Return country-level published observations for the global map."""
+    try:
+        return get_global_map_data(indicator=indicator, unit=unit, year=year)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except PublicDataUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+@app.get("/api/v1/intelligence/countries/{iso3}", tags=["Global Intelligence"])
+def public_intelligence_country(iso3: str):
+    """Return published count and rate time series for one ISO-3 country."""
+    try:
+        return get_country_profile(iso3)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except PublicDataUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 
 # ============================================================

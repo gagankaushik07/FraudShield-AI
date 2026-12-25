@@ -19,6 +19,7 @@ import {
   Cpu,
   Database,
   Gauge,
+  Info,
   LayoutDashboard,
   LockKeyhole,
   Menu,
@@ -1165,7 +1166,9 @@ function GraphPage() {
         }
       : {
           name: "cose",
-          animate: false,
+          animate: true,
+          animationDuration: 1250,
+          animationEasing: "ease-out",
           fit: true,
           padding: 38,
           nodeRepulsion: 6500,
@@ -1266,6 +1269,27 @@ function GraphPage() {
             "z-index": 999,
           },
         },
+        {
+          selector: "node.context-neighbor",
+          style: {
+            "border-color": "#72f0d5",
+            "border-width": 3,
+            "overlay-color": "#43d6bb",
+            "overlay-opacity": 0.10,
+            "overlay-padding": 10,
+            "z-index": 900,
+          },
+        },
+        {
+          selector: "edge.hovered-edge, edge.context-edge",
+          style: {
+            "line-color": "#9bffe8",
+            "target-arrow-color": "#9bffe8",
+            width: 4,
+            opacity: 1,
+            "z-index": 1000,
+          },
+        },
       ],
 
       layout: graphLayout,
@@ -1296,11 +1320,27 @@ function GraphPage() {
     });
 
     cy.on("mouseover", "node", (event) => {
-      event.target.addClass("hovered");
+      const node = event.target;
+      node.addClass("hovered");
+      node.neighborhood("node").addClass("context-neighbor");
+      node.connectedEdges().addClass("context-edge");
     });
 
     cy.on("mouseout", "node", (event) => {
-      event.target.removeClass("hovered");
+      const node = event.target;
+      node.removeClass("hovered");
+      node.neighborhood("node").removeClass("context-neighbor");
+      node.connectedEdges().removeClass("context-edge");
+    });
+
+    cy.on("mouseover", "edge", (event) => {
+      event.target.addClass("hovered-edge");
+      event.target.connectedNodes().addClass("context-neighbor");
+    });
+
+    cy.on("mouseout", "edge", (event) => {
+      event.target.removeClass("hovered-edge");
+      event.target.connectedNodes().removeClass("context-neighbor");
     });
 
     cy.on("tap", (event) => {
@@ -1944,6 +1984,8 @@ function ModelPage({ model, overview }) {
 }
 
 function InvestigationWorkbenchPage({ threshold }) {
+  const [activeTab, setActiveTab] = useState("queue");
+  const [activeInsight, setActiveInsight] = useState("flagged");
   const [draft, setDraft] = useState({
     flagged_only: true,
     min_probability: "",
@@ -2021,6 +2063,44 @@ function InvestigationWorkbenchPage({ threshold }) {
   );
 
   const flaggedCount = rows.filter((row) => row.flagged).length;
+  const averageRisk = rows.length
+    ? rows.reduce((sum, row) => sum + Number(row.calibrated_probability || 0), 0) / rows.length
+    : 0;
+  const aboveThresholdCount = Number.isFinite(thresholdValue)
+    ? rows.filter((row) => Number(row.calibrated_probability) >= thresholdValue).length
+    : flaggedCount;
+  const flaggedShare = rows.length ? flaggedCount / rows.length : 0;
+  const insightDetails = {
+    records: {
+      title: "Records in this queue",
+      value: number(rows.length),
+      summary: "The number of rows returned by the current transaction API filter.",
+      interpretation: "This is a bounded view (up to 100 rows), not a count of all open cases or transactions in the dataset.",
+      scope: "Current queue response and active filters.",
+    },
+    flagged: {
+      title: "Model-flagged records",
+      value: number(flaggedCount),
+      summary: "Rows in the loaded queue whose calibrated score meets the model's frozen operating threshold.",
+      interpretation: "A model flag is a review signal. It is not proof of fraud, a confirmed incident, or an instruction to block an account.",
+      scope: "Loaded queue only; filter settings can change this number.",
+    },
+    average: {
+      title: "Average calibrated risk",
+      value: percent(averageRisk, 3),
+      summary: "The arithmetic mean of calibrated XGBoost probabilities across the currently loaded rows.",
+      interpretation: "This summarizes the risk scores in this bounded queue. It is not a population-wide fraud rate or probability that the entire dataset is fraudulent.",
+      scope: "Current queue response only.",
+    },
+    threshold: {
+      title: "Frozen review threshold",
+      value: thresholdLabel,
+      summary: "The probability threshold selected on validation steps 351–377 before final test evaluation.",
+      interpretation: "Rows at or above this value are flagged by the frozen policy. The threshold is an experimental operating point, not a universal safe/unsafe boundary.",
+      scope: "Selected XGBoost evaluation policy.",
+    },
+  };
+  const activeInsightData = insightDetails[activeInsight] || insightDetails.flagged;
 
   const handleApply = (event) => {
     event.preventDefault();
@@ -2117,36 +2197,18 @@ function InvestigationWorkbenchPage({ threshold }) {
       )}
 
       <div className="metric-grid workbench-metrics">
-        <MetricCard
-          icon={Database}
-          label="Records loaded"
-          value={number(rows.length)}
-          detail="Returned by the transaction API"
-          accent="cyan"
-        />
-        <MetricCard
-          icon={ShieldAlert}
-          label="Model flagged"
-          value={number(flaggedCount)}
-          detail="Within the currently loaded queue"
-          accent="rose"
-        />
-        <MetricCard
-          icon={Gauge}
-          label="Highest calibrated score"
-          value={rows.length ? probability(rows[0].calibrated_probability) : "—"}
-          detail="First record in API risk ordering"
-          accent="violet"
-        />
-        <MetricCard
-          icon={Target}
-          label="Frozen threshold"
-          value={thresholdLabel}
-          detail="Selected model operating policy"
-          accent="amber"
-        />
+        <ClickableMetricCard icon={Database} label="Records loaded" value={number(rows.length)} detail="Current bounded queue" accent="cyan" onClick={() => { setActiveInsight("records"); setActiveTab("insights"); }} />
+        <ClickableMetricCard icon={ShieldAlert} label="Model flagged" value={number(flaggedCount)} detail="Within the loaded queue" accent="rose" onClick={() => { setActiveInsight("flagged"); setActiveTab("insights"); }} />
+        <ClickableMetricCard icon={Gauge} label="Average queue risk" value={percent(averageRisk, 2)} detail="Mean calibrated probability" accent="violet" onClick={() => { setActiveInsight("average"); setActiveTab("insights"); }} />
+        <ClickableMetricCard icon={Target} label="Frozen threshold" value={thresholdLabel} detail="Validation-selected policy" accent="amber" onClick={() => { setActiveInsight("threshold"); setActiveTab("insights"); }} />
       </div>
-
+      <div className="soc-workbench-tabs" role="tablist" aria-label="Investigation workspace sections">
+        <button role="tab" aria-selected={activeTab === "queue"} className={activeTab === "queue" ? "active" : ""} onClick={() => setActiveTab("queue")}><Search size={14}/> Queue</button>
+        <button role="tab" aria-selected={activeTab === "insights"} className={activeTab === "insights" ? "active" : ""} onClick={() => setActiveTab("insights")}><Activity size={14}/> Insights</button>
+        <button role="tab" aria-selected={activeTab === "guide"} className={activeTab === "guide" ? "active" : ""} onClick={() => setActiveTab("guide")}><BookOpen size={14}/> How to use</button>
+      </div>
+      {activeTab === "queue" && (
+        <div className="soc-workbench-queue-view">
       <Panel
         title="Queue filters"
         subtitle="The API returns up to 100 records, ordered by calibrated probability descending."
@@ -2429,6 +2491,49 @@ function InvestigationWorkbenchPage({ threshold }) {
         </Panel>
 
       </div>
+        </div>
+      )}
+      {activeTab === "insights" && (
+        <div className="soc-investigation-insights">
+          <div className="soc-insight-card-grid">
+            <ClickableMetricCard icon={Database} label="Records loaded" value={number(rows.length)} detail="Current API response" accent="cyan" onClick={() => setActiveInsight("records")} />
+            <ClickableMetricCard icon={ShieldAlert} label="Model flagged" value={number(flaggedCount)} detail={percent(flaggedShare)} accent="rose" onClick={() => setActiveInsight("flagged")} />
+            <ClickableMetricCard icon={Gauge} label="Average risk score" value={percent(averageRisk, 2)} detail="Loaded rows only" accent="violet" onClick={() => setActiveInsight("average")} />
+            <ClickableMetricCard icon={Target} label="Frozen threshold" value={thresholdLabel} detail="Validation-selected" accent="amber" onClick={() => setActiveInsight("threshold")} />
+          </div>
+          <div className="content-grid content-grid-main soc-insight-detail-grid">
+            <Panel title={activeInsightData.title} subtitle="Select any insight card to change this explanation.">
+              <div className="soc-insight-detail-value">{activeInsightData.value}</div>
+              <p>{activeInsightData.summary}</p>
+              <div className="soc-insight-explanation"><strong>Interpretation</strong><span>{activeInsightData.interpretation}</span></div>
+              <div className="soc-insight-explanation"><strong>Scope</strong><span>{activeInsightData.scope}</span></div>
+              <button className="button-secondary" onClick={() => setActiveTab("queue")}><Search size={14}/> Return to queue</button>
+            </Panel>
+            <Panel title="Queue snapshot" subtitle="Descriptive statistics calculated from the current bounded API response.">
+              <div className="soc-queue-stats">
+                <div><span>Rows loaded</span><strong>{number(rows.length)}</strong></div>
+                <div><span>Flagged share</span><strong>{percent(flaggedShare)}</strong></div>
+                <div><span>Above threshold</span><strong>{number(aboveThresholdCount)}</strong></div>
+                <div><span>Mean calibrated score</span><strong>{percent(averageRisk, 3)}</strong></div>
+              </div>
+              <p className="soc-scope-note">These summaries describe only the current queue response. They are not global dataset counts, live monitoring statistics or confirmed incident totals.</p>
+            </Panel>
+          </div>
+        </div>
+      )}
+      {activeTab === "guide" && (
+        <div className="soc-workbench-guide">
+          <Panel title="A safe investigation workflow" subtitle="Use the workbench to learn how a model-review queue can be structured.">
+            <div className="soc-guide-flow">
+              <article><b>01</b><strong>Filter the sample queue</strong><p>Use minimum score and simulation step filters to narrow the held-out synthetic records.</p></article>
+              <article><b>02</b><strong>Select a record</strong><p>Review raw and calibrated model scores, threshold distance and the model's flag.</p></article>
+              <article><b>03</b><strong>Record a temporary review note</strong><p>Change the status or add a note for the current browser session. It is not saved to a server.</p></article>
+              <article><b>04</b><strong>Escalate only with independent evidence</strong><p>A model score is not a verdict. Real investigations require verified records, proper authority and human review.</p></article>
+            </div>
+            <div className="soc-research-note"><AlertTriangle size={16}/><div><strong>Demo limitation</strong><p>This is not a live bank alert queue. The interface does not connect to customer accounts or persist analyst cases.</p></div></div>
+          </Panel>
+        </div>
+      )}
     </div>
   );
 }
@@ -2448,6 +2553,9 @@ export default function App() {
   const [refreshing, setRefreshing] = useState(false);
   const [apiError, setApiError] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [selectedInsight, setSelectedInsight] = useState(null);
   const [filters, setFilters] = useState({
     step: "",
     min_probability: "",
@@ -2580,10 +2688,14 @@ export default function App() {
             </div>
             <span className="topbar-divider" />
             <span className="topbar-date">{new Intl.DateTimeFormat("en-IN", { day: "2-digit", month: "short", year: "numeric" }).format(new Date())}</span>
+            <button className="soc-help-trigger" onClick={() => setGuideOpen(true)} title="How to use FraudShield AI"><CircleHelp size={15}/><span>GUIDE</span></button>
             <button className="icon-button refresh-button" onClick={loadDashboard} disabled={refreshing} title="Refresh dashboard">
               <RefreshCw size={17} className={refreshing ? "spin" : ""} />
             </button>
-            <div className="user-avatar">FS</div>
+            <div className="soc-profile-wrap">
+              <button className="user-avatar soc-profile-trigger" onClick={() => setProfileOpen((open) => !open)} aria-expanded={profileOpen} aria-label="Open guest demo information">GD</button>
+              {profileOpen && <DemoProfilePopover onClose={() => setProfileOpen(false)} onOpenGuide={() => { setProfileOpen(false); setGuideOpen(true); }} />}
+            </div>
           </div>
         </header>
 
@@ -2609,7 +2721,7 @@ export default function App() {
           )}
 
           {page === "overview" && (
-            <OverviewPage overview={overview} model={model} shap={globalShap} health={health} graphPreview={graphPreview} topTransactions={topTransactions} navigate={setPage} />
+            <OverviewPage overview={overview} model={model} shap={globalShap} health={health} graphPreview={graphPreview} topTransactions={topTransactions} navigate={setPage} onOpenInsight={setSelectedInsight} />
           )}
           {page === "transactions" && (
             <TransactionsPage
@@ -2646,6 +2758,8 @@ export default function App() {
         transaction={selectedTransaction}
         onClose={() => setSelectedTransaction(null)}
       />
+      <InsightDialog insight={selectedInsight} onClose={() => setSelectedInsight(null)} />
+      {guideOpen && <ProductGuideDialog onClose={() => setGuideOpen(false)} />}
     </div>
   );
 }

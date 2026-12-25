@@ -1,0 +1,658 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import axios from "axios";
+import ReactECharts from "echarts-for-react";
+import {
+  Activity,
+  AlertTriangle,
+  ArrowUpRight,
+  BarChart3,
+  CheckCircle2,
+  Clock3,
+  Database,
+  ExternalLink,
+  Globe,
+  Info,
+  MapPin,
+  RefreshCw,
+  Search,
+  ShieldCheck,
+} from "lucide-react";
+import "./global-intelligence.css";
+
+const MAP_DATA_URL = "/data/world-countries-110m.geojson";
+const SOURCE_URL = "https://data.unodc.org/datareport/other-crime";
+const GLOBE_TEXTURE_URL = "https://unpkg.com/three-globe/example/img/earth-night.jpg";
+const SKY_TEXTURE_URL = "https://unpkg.com/three-globe/example/img/night-sky.png";
+
+function formatNumber(value, digits = 1) {
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed)) return "Not reported";
+  return parsed.toLocaleString("en-IN", { maximumFractionDigits: digits });
+}
+
+function observationValue(item) {
+  if (!item) return "Not reported";
+  if (item.value !== null && item.value !== undefined) return formatNumber(item.value, 2);
+  if (item.value_str) return item.value_str + " (suppressed)";
+  return "Not reported";
+}
+
+function escapeTooltip(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[character]);
+}
+
+function buildCountryColor(value, maxValue) {
+  if (value === null || value === undefined || !Number.isFinite(Number(value))) {
+    return "rgba(29, 43, 70, 0.58)";
+  }
+  const ratio = maxValue > 0
+    ? Math.log1p(Math.max(0, Number(value))) / Math.log1p(maxValue)
+    : 0;
+  if (ratio < 0.34) return "rgba(35, 88, 159, 0.82)";
+  if (ratio < 0.68) return "rgba(35, 151, 211, 0.86)";
+  if (ratio < 0.88) return "rgba(47, 201, 235, 0.88)";
+  return "rgba(151, 125, 255, 0.9)";
+}
+
+export default function GlobalFraudIntelligencePage() {
+  const mountRef = useRef(null);
+  const globeRef = useRef(null);
+  const mapStatsRef = useRef({});
+  const selectedIsoRef = useRef("IND");
+  const [countryFeatures, setCountryFeatures] = useState([]);
+  const [coverage, setCoverage] = useState(null);
+  const [mapData, setMapData] = useState(null);
+  const [selectedIso, setSelectedIso] = useState("IND");
+  const [countryProfile, setCountryProfile] = useState(null);
+  const [indicator, setIndicator] = useState("fraud");
+  const [unit, setUnit] = useState("rate");
+  const [year, setYear] = useState("latest");
+  const [countrySearch, setCountrySearch] = useState("India");
+  const [loadingMap, setLoadingMap] = useState(true);
+  const [loadingProfile, setLoadingProfile] = useState(false);
+  const [sourceError, setSourceError] = useState("");
+  const [mapError, setMapError] = useState("");
+  const [globeStatus, setGlobeStatus] = useState("loading");
+  const [hoveredCountry, setHoveredCountry] = useState(null);
+  const [sourceTimestamp, setSourceTimestamp] = useState(null);
+
+  const countryOptions = useMemo(() => (
+    [...countryFeatures]
+      .map((feature) => ({
+        iso3: feature?.properties?.iso_a3,
+        name: feature?.properties?.name,
+      }))
+      .filter((item) => item.iso3 && item.iso3 !== "-99" && item.name)
+      .sort((a, b) => a.name.localeCompare(b.name))
+  ), [countryFeatures]);
+
+  const mapStats = useMemo(() => {
+    const result = {};
+    for (const item of mapData?.countries || []) result[item.iso3] = item;
+    return result;
+  }, [mapData]);
+
+  const reportedValues = useMemo(() => (
+    (mapData?.countries || [])
+      .map((item) => Number(item.value))
+      .filter((value) => Number.isFinite(value) && value >= 0)
+  ), [mapData]);
+
+  const maxMapValue = useMemo(
+    () => (reportedValues.length ? Math.max(...reportedValues) : 0),
+    [reportedValues]
+  );
+
+  const selectedFeature = countryFeatures.find(
+    (feature) => feature?.properties?.iso_a3 === selectedIso
+  );
+  const selectedCountryName = countryProfile?.country
+    || selectedFeature?.properties?.name
+    || countryOptions.find((item) => item.iso3 === selectedIso)?.name
+    || selectedIso;
+
+  const loadMapData = useCallback(async (signal) => {
+    setLoadingMap(true);
+    setSourceError("");
+    try {
+      const response = await axios.get("/api/v1/intelligence/countries", {
+        params: { indicator, unit, year },
+        timeout: 45000,
+        signal,
+      });
+      setMapData(response.data);
+      setSourceTimestamp(response.data.retrieved_at || null);
+    } catch (error) {
+      if (axios.isCancel(error) || error.name === "CanceledError") return;
+      const detail = error.response?.data?.detail;
+      setSourceError(detail || "The UNODC public data source is temporarily unavailable.");
+      setMapData(null);
+    } finally {
+      if (!signal?.aborted) setLoadingMap(false);
+    }
+  }, [indicator, unit, year]);
+
+  useEffect(() => {
+    let active = true;
+    fetch(MAP_DATA_URL, { cache: "force-cache" })
+      .then((response) => {
+        if (!response.ok) throw new Error("Country boundary data could not be loaded.");
+        return response.json();
+      })
+      .then((geojson) => {
+        if (active) setCountryFeatures(Array.isArray(geojson.features) ? geojson.features : []);
+      })
+      .catch((error) => {
+        if (active) setMapError(error.message || "Unable to load world country boundaries.");
+      });
+
+    axios.get("/api/v1/intelligence/coverage", { timeout: 45000 })
+      .then((response) => {
+        if (active) setCoverage(response.data);
+      })
+      .catch(() => {
+        if (active) setCoverage(null);
+      });
+
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    loadMapData(controller.signal);
+    return () => controller.abort();
+  }, [loadMapData]);
+
+  useEffect(() => {
+    selectedIsoRef.current = selectedIso;
+    setLoadingProfile(true);
+    setCountryProfile(null);
+    const controller = new AbortController();
+
+    axios.get("/api/v1/intelligence/countries/" + encodeURIComponent(selectedIso), {
+      timeout: 45000,
+      signal: controller.signal,
+    })
+      .then((response) => setCountryProfile(response.data))
+      .catch((error) => {
+        if (!axios.isCancel(error) && error.name !== "CanceledError") {
+          setCountryProfile({
+            available: false,
+            message: error.response?.data?.detail || "Country detail data is temporarily unavailable.",
+          });
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoadingProfile(false);
+      });
+
+    return () => controller.abort();
+  }, [selectedIso]);
+
+  useEffect(() => {
+    mapStatsRef.current = mapStats;
+    const globe = globeRef.current;
+    if (!globe || !countryFeatures.length) return;
+    globe
+      .polygonCapColor((feature) => {
+        const stat = mapStatsRef.current[feature?.properties?.iso_a3];
+        return buildCountryColor(stat?.value, maxMapValue);
+      })
+      .polygonAltitude((feature) => (
+        feature?.properties?.iso_a3 === selectedIsoRef.current ? 0.018 : 0.0015
+      ));
+  }, [mapStats, maxMapValue, countryFeatures.length, selectedIso]);
+
+  useEffect(() => {
+    if (!countryFeatures.length || !mountRef.current) return undefined;
+    if (typeof window.Globe !== "function") {
+      setGlobeStatus("unavailable");
+      return undefined;
+    }
+
+    let globe;
+    let resizeObserver;
+    const container = mountRef.current;
+
+    try {
+      globe = new window.Globe(container)
+        .backgroundColor("#050817")
+        .globeImageUrl(GLOBE_TEXTURE_URL)
+        .backgroundImageUrl(SKY_TEXTURE_URL)
+        .showAtmosphere(true)
+        .atmosphereColor("#438fff")
+        .atmosphereAltitude(0.19)
+        .showGraticules(true)
+        .polygonsData(countryFeatures)
+        .polygonGeoJsonGeometry((feature) => feature.geometry)
+        .polygonCapColor((feature) => {
+          const stat = mapStatsRef.current[feature?.properties?.iso_a3];
+          return buildCountryColor(stat?.value, maxMapValue);
+        })
+        .polygonSideColor(() => "rgba(17, 35, 68, 0.56)")
+        .polygonStrokeColor(() => "rgba(95, 176, 255, 0.62)")
+        .polygonAltitude((feature) => (
+          feature?.properties?.iso_a3 === selectedIsoRef.current ? 0.018 : 0.0015
+        ))
+        .polygonCapCurvatureResolution(0.7)
+        .polygonsTransitionDuration(450)
+        .polygonLabel((feature) => {
+          const iso3 = feature?.properties?.iso_a3;
+          const stat = mapStatsRef.current[iso3];
+          const label = stat
+            ? stat.value !== null && stat.value !== undefined
+              ? formatNumber(stat.value, 2) + " " + (stat.unit || "")
+              : stat.value_str || "Not reported / suppressed"
+            : "No UNODC observation in this map selection";
+          const yearLabel = stat?.year ? " · " + stat.year : "";
+          return '<div class="gfi-globe-tooltip"><strong>' +
+            escapeTooltip(feature?.properties?.name || "Country") +
+            '</strong><span>' + escapeTooltip(iso3 || "—") +
+            '</span><em>' + escapeTooltip(label + yearLabel) + "</em></div>";
+        })
+        .onPolygonHover((feature) => {
+          const iso3 = feature?.properties?.iso_a3;
+          setHoveredCountry(iso3 ? {
+            iso3,
+            name: feature?.properties?.name || iso3,
+          } : null);
+        })
+        .onPolygonClick((feature, event, coordinates) => {
+          const iso3 = feature?.properties?.iso_a3;
+          if (!iso3 || iso3 === "-99") return;
+          setSelectedIso(iso3);
+          setCountrySearch(feature?.properties?.name || iso3);
+          if (coordinates) {
+            globe.pointOfView({
+              lat: coordinates.lat,
+              lng: coordinates.lng,
+              altitude: 1.85,
+            }, 900);
+          }
+        })
+        .pointsData([{
+          lat: 1.3521,
+          lng: 103.8198,
+          name: "Render web service",
+          label: "Actual application hosting region · Singapore",
+        }])
+        .pointLat("lat")
+        .pointLng("lng")
+        .pointColor(() => "#b8a5ff")
+        .pointAltitude(0.025)
+        .pointRadius(0.17)
+        .pointResolution(12)
+        .pointLabel((point) => (
+          '<div class="gfi-globe-tooltip"><strong>' +
+          escapeTooltip(point.name) + '</strong><em>' +
+          escapeTooltip(point.label) + "</em></div>"
+        ))
+        .width(container.clientWidth || 720)
+        .height(container.clientHeight || 540)
+        .onGlobeReady(() => setGlobeStatus("ready"));
+
+      const controls = globe.controls();
+      controls.autoRotate = true;
+      controls.autoRotateSpeed = 0.34;
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.08;
+      controls.minDistance = 145;
+      controls.maxDistance = 520;
+
+      globe.pointOfView({ lat: 18, lng: 20, altitude: 2.15 }, 0);
+      globeRef.current = globe;
+
+      if (typeof ResizeObserver !== "undefined") {
+        resizeObserver = new ResizeObserver(() => {
+          if (!globe || !container.clientWidth) return;
+          globe.width(container.clientWidth).height(container.clientHeight || 540);
+        });
+        resizeObserver.observe(container);
+      } else {
+        const handleResize = () => {
+          if (globe && container.clientWidth) {
+            globe.width(container.clientWidth).height(container.clientHeight || 540);
+          }
+        };
+        window.addEventListener("resize", handleResize);
+        resizeObserver = { disconnect: () => window.removeEventListener("resize", handleResize) };
+      }
+      setGlobeStatus("loading");
+    } catch (error) {
+      setGlobeStatus("unavailable");
+      setMapError(error.message || "The 3D globe could not be initialized.");
+    }
+
+    return () => {
+      resizeObserver?.disconnect();
+      if (globe) {
+        globe.pauseAnimation();
+        globeRef.current = null;
+      }
+      if (container) container.innerHTML = "";
+    };
+  }, [countryFeatures]);
+
+  const chooseCountry = (iso3) => {
+    const option = countryOptions.find((item) => item.iso3 === iso3);
+    if (!option) return;
+    setSelectedIso(option.iso3);
+    setCountrySearch(option.name);
+    const feature = countryFeatures.find((item) => item?.properties?.iso_a3 === iso3);
+    if (feature && globeRef.current) {
+      const bbox = feature.bbox;
+      if (bbox && bbox.length >= 4) {
+        globeRef.current.pointOfView({
+          lat: (bbox[1] + bbox[3]) / 2,
+          lng: (bbox[0] + bbox[2]) / 2,
+          altitude: 1.8,
+        }, 900);
+      }
+    }
+  };
+
+  const selectedFraud = countryProfile?.indicators?.fraud;
+  const selectedCyber = countryProfile?.indicators?.cyber_fraud;
+  const fraudRateSeries = countryProfile?.history?.fraud?.rate_per_100k || [];
+  const cyberRateSeries = countryProfile?.history?.cyber_fraud?.rate_per_100k || [];
+  const chartYears = [...new Set([
+    ...fraudRateSeries.map((item) => item.year),
+    ...cyberRateSeries.map((item) => item.year),
+  ])].sort((a, b) => a - b);
+
+  const historyOption = useMemo(() => ({
+    backgroundColor: "transparent",
+    animationDuration: 550,
+    color: ["#54c8ff", "#a99af2"],
+    tooltip: {
+      trigger: "axis",
+      backgroundColor: "#0b1730",
+      borderColor: "#34527f",
+      textStyle: { color: "#e7f1ff", fontSize: 10 },
+      valueFormatter: (value) => value === null || value === undefined
+        ? "Not reported"
+        : Number(value).toFixed(2),
+    },
+    legend: {
+      top: 0,
+      right: 0,
+      textStyle: { color: "#92a9cc", fontSize: 9 },
+    },
+    grid: { left: 44, right: 12, top: 36, bottom: 32 },
+    xAxis: {
+      type: "category",
+      data: chartYears,
+      axisLine: { lineStyle: { color: "#2c4369" } },
+      axisLabel: { color: "#7f96bb", fontSize: 8 },
+      axisTick: { show: false },
+    },
+    yAxis: {
+      type: "value",
+      name: "Per 100,000",
+      nameTextStyle: { color: "#7890b7", fontSize: 8 },
+      splitLine: { lineStyle: { color: "rgba(75,111,166,.16)" } },
+      axisLabel: { color: "#7f96bb", fontSize: 8 },
+    },
+    series: [
+      {
+        name: "Fraud",
+        type: "line",
+        smooth: true,
+        connectNulls: false,
+        showSymbol: false,
+        lineStyle: { width: 2.4 },
+        areaStyle: { opacity: 0.08 },
+        data: chartYears.map((yearValue) =>
+          fraudRateSeries.find((item) => item.year === yearValue)?.value ?? null
+        ),
+      },
+      {
+        name: "Cyber-related",
+        type: "line",
+        smooth: true,
+        connectNulls: false,
+        showSymbol: false,
+        lineStyle: { width: 2, type: "dashed" },
+        data: chartYears.map((yearValue) =>
+          cyberRateSeries.find((item) => item.year === yearValue)?.value ?? null
+        ),
+      },
+    ],
+  }), [chartYears.join(","), fraudRateSeries, cyberRateSeries]);
+
+  const lastRetrieved = sourceTimestamp
+    ? new Intl.DateTimeFormat("en-IN", {
+        dateStyle: "medium",
+        timeStyle: "short",
+      }).format(new Date(sourceTimestamp))
+    : "Not available";
+
+  const metricLabel = indicator === "fraud" ? "Reported fraud" : "Cyber-related fraud";
+  const valueUnit = unit === "rate" ? "per 100,000 population" : "reported offences";
+  const numericCoverage = mapData?.countries_with_numeric_values ?? 0;
+  const totalGeoCountries = countryFeatures.length;
+
+  return (
+    <div className="page-content gfi-page">
+      <section className="gfi-hero">
+        <div className="gfi-hero-copy">
+          <div className="gfi-kicker"><span /> GLOBAL PUBLIC DATA <i /> COUNTRY-LEVEL INTELLIGENCE</div>
+          <h2>Global fraud intelligence</h2>
+          <p>Explore officially reported fraud statistics by country, inspect reporting periods and compare recorded trends from public sources.</p>
+          <div className="gfi-hero-badges">
+            <span><Database size={12} /> UNODC public statistics</span>
+            <span><Globe size={12} /> {totalGeoCountries || "—"} mapped country areas</span>
+            <span><ShieldCheck size={12} /> Source-attributed data</span>
+          </div>
+        </div>
+        <div className="gfi-source-chip">
+          <span className="gfi-source-chip-dot" />
+          <div><strong>PUBLIC REPORTS</strong><small>Not a live bank feed</small></div>
+        </div>
+      </section>
+
+      <section className="gfi-toolbar">
+        <div className="gfi-control-group gfi-search-control">
+          <label htmlFor="gfi-country-search">SELECT A COUNTRY</label>
+          <div className="gfi-search-wrap">
+            <Search size={15} />
+            <input
+              id="gfi-country-search"
+              list="gfi-country-options"
+              value={countrySearch}
+              onChange={(event) => {
+                const value = event.target.value;
+                setCountrySearch(value);
+                const match = countryOptions.find(
+                  (item) => item.name.toLowerCase() === value.trim().toLowerCase()
+                    || item.iso3.toLowerCase() === value.trim().toLowerCase()
+                );
+                if (match) chooseCountry(match.iso3);
+              }}
+              placeholder="Search country or ISO-3 code"
+            />
+            <datalist id="gfi-country-options">
+              {countryOptions.map((item) => (
+                <option key={item.iso3} value={item.name}>{item.iso3}</option>
+              ))}
+            </datalist>
+          </div>
+        </div>
+        <div className="gfi-control-group">
+          <label htmlFor="gfi-indicator">PUBLIC INDICATOR</label>
+          <select id="gfi-indicator" value={indicator} onChange={(event) => setIndicator(event.target.value)}>
+            <option value="fraud">Fraud (all reported)</option>
+            <option value="cyber_fraud">Fraud: cyber-related</option>
+          </select>
+        </div>
+        <div className="gfi-control-group">
+          <label htmlFor="gfi-unit">MEASUREMENT</label>
+          <select id="gfi-unit" value={unit} onChange={(event) => setUnit(event.target.value)}>
+            <option value="rate">Rate per 100,000</option>
+            <option value="count">Reported count</option>
+          </select>
+        </div>
+        <div className="gfi-control-group">
+          <label htmlFor="gfi-year">REPORTING YEAR</label>
+          <select id="gfi-year" value={year} onChange={(event) => setYear(event.target.value)}>
+            <option value="latest">Latest available per country</option>
+            {Array.from({ length: 22 }, (_, index) => 2024 - index).map((yearValue) => (
+              <option key={yearValue} value={String(yearValue)}>{yearValue}</option>
+            ))}
+          </select>
+        </div>
+      </section>
+
+      <section className="gfi-globe-layout">
+        <div className="gfi-globe-card">
+          <div className="gfi-globe-card-head">
+            <div>
+              <span className="gfi-section-kicker">INTERACTIVE COUNTRY MAP</span>
+              <h3>World reporting coverage</h3>
+              <p>Drag to rotate · Scroll to zoom · Select a country for its published profile</p>
+            </div>
+            <div className="gfi-globe-live-indicator">
+              <i className={globeStatus === "ready" ? "ready" : ""} />
+              {globeStatus === "ready" ? "3D GLOBE READY" : globeStatus === "unavailable" ? "GLOBE UNAVAILABLE" : "LOADING GLOBE"}
+            </div>
+          </div>
+          <div className="gfi-globe-viewport">
+            <div className="gfi-globe-stars" aria-hidden="true" />
+            <div ref={mountRef} className="gfi-globe-mount" aria-label="Interactive 3D globe with country boundaries" />
+            {(globeStatus === "loading" || countryFeatures.length === 0) && (
+              <div className="gfi-globe-loading">
+                <Globe size={25} />
+                <strong>Preparing geographic world map</strong>
+                <span>Loading country boundaries and the 3D globe renderer.</span>
+              </div>
+            )}
+            {globeStatus === "unavailable" && (
+              <div className="gfi-globe-loading gfi-globe-failure">
+                <AlertTriangle size={25} />
+                <strong>3D renderer unavailable</strong>
+                <span>Check the external globe library connection and reload this page.</span>
+              </div>
+            )}
+            {hoveredCountry && (
+              <div className="gfi-hover-country">
+                <strong>{hoveredCountry.name}</strong><span>{hoveredCountry.iso3}</span>
+              </div>
+            )}
+            <div className="gfi-globe-host-tag"><span /> RENDER HOST · SINGAPORE</div>
+            <div className="gfi-globe-map-tag">{metricLabel.toUpperCase()} · {valueUnit.toUpperCase()}</div>
+          </div>
+          <div className="gfi-map-legend">
+            <span><i className="gfi-legend-low" /> Lower reported value</span>
+            <span><i className="gfi-legend-mid" /> Mid-range reported value</span>
+            <span><i className="gfi-legend-high" /> Higher reported value</span>
+            <span><i className="gfi-legend-missing" /> No numeric observation</span>
+          </div>
+          <div className="gfi-map-summary">
+            <div><strong>{numericCoverage.toLocaleString("en-IN")}</strong><span>countries with numeric values</span></div>
+            <div><strong>{mapData?.countries_with_observations ?? "—"}</strong><span>countries with an observation</span></div>
+            <div><strong>{mapData?.latest_year_in_result ?? "—"}</strong><span>latest year in this selection</span></div>
+            <div><strong>{loadingMap ? "Updating" : "Loaded"}</strong><span>public source snapshot</span></div>
+          </div>
+          {(sourceError || mapError) && (
+            <div className="gfi-error-banner">
+              <AlertTriangle size={15} />
+              <span>{sourceError || mapError}</span>
+              <button type="button" onClick={() => loadMapData()}>Retry</button>
+            </div>
+          )}
+        </div>
+
+        <aside className="gfi-country-card">
+          <div className="gfi-country-head">
+            <div>
+              <span className="gfi-section-kicker">COUNTRY PROFILE</span>
+              <h3>{selectedCountryName}</h3>
+              <p>{selectedIso} · UNODC reported observations</p>
+            </div>
+            <span className="gfi-country-icon"><MapPin size={18} /></span>
+          </div>
+
+          {loadingProfile ? (
+            <div className="gfi-profile-loading"><RefreshCw size={17} className="spin" /> Loading country profile…</div>
+          ) : countryProfile?.available ? (
+            <>
+              <div className="gfi-country-indicator">
+                <div className="gfi-country-indicator-title"><span>REPORTED FRAUD</span><small>UNODC category</small></div>
+                <div className="gfi-country-metric-grid">
+                  <div><strong>{observationValue(selectedFraud?.count)}</strong><span>Latest count · {selectedFraud?.count?.year ?? "—"}</span></div>
+                  <div><strong>{observationValue(selectedFraud?.rate_per_100k)}</strong><span>Rate per 100,000 · {selectedFraud?.rate_per_100k?.year ?? "—"}</span></div>
+                </div>
+              </div>
+              <div className="gfi-country-indicator violet">
+                <div className="gfi-country-indicator-title"><span>CYBER-RELATED FRAUD</span><small>Separate UNODC category</small></div>
+                <div className="gfi-country-metric-grid">
+                  <div><strong>{observationValue(selectedCyber?.count)}</strong><span>Latest count · {selectedCyber?.count?.year ?? "—"}</span></div>
+                  <div><strong>{observationValue(selectedCyber?.rate_per_100k)}</strong><span>Rate per 100,000 · {selectedCyber?.rate_per_100k?.year ?? "—"}</span></div>
+                </div>
+              </div>
+              <div className="gfi-history-heading">
+                <div><span className="gfi-section-kicker">HISTORICAL SERIES</span><strong>Reported offence rates</strong></div>
+                <span>Per 100,000</span>
+              </div>
+              {chartYears.length ? (
+                <ReactECharts option={historyOption} style={{ height: 205, width: "100%" }} notMerge lazyUpdate />
+              ) : (
+                <div className="gfi-no-history">No numeric historical series is available for this country.</div>
+              )}
+            </>
+          ) : (
+            <div className="gfi-no-country-data">
+              <Info size={19} />
+              <strong>Country data unavailable</strong>
+              <p>{countryProfile?.message || "No observation is currently available for this country in the selected public report."}</p>
+              <span>This does not mean that no fraud occurred.</span>
+            </div>
+          )}
+
+          <div className="gfi-country-foot">
+            <span><Database size={12} /> Source: UNODC</span>
+            <span><Clock3 size={12} /> Retrieved: {lastRetrieved}</span>
+            <a href={SOURCE_URL} target="_blank" rel="noreferrer">Open source report <ExternalLink size={11} /></a>
+          </div>
+        </aside>
+      </section>
+
+      <section className="gfi-information-grid">
+        <article className="gfi-info-card">
+          <span className="gfi-info-icon"><BarChart3 size={17} /></span>
+          <div><strong>What the map measures</strong><p>Recorded offences reported by national authorities. It is not a live count of fraud events or a prediction of the underlying risk in each country.</p></div>
+        </article>
+        <article className="gfi-info-card">
+          <span className="gfi-info-icon"><Info size={17} /></span>
+          <div><strong>How to interpret missing data</strong><p>Countries without an observation, or with suppressed values, are not colored as zero. Reporting definitions and completeness vary between jurisdictions.</p></div>
+        </article>
+        <article className="gfi-info-card">
+          <span className="gfi-info-icon"><Activity size={17} /></span>
+          <div><strong>Data freshness</strong><p>The endpoint retrieves a public statistical series and caches it for six hours. Reporting years are historical and can differ by country. This is not real-time financial monitoring.</p></div>
+        </article>
+      </section>
+
+      <section className="gfi-provenance">
+        <div className="gfi-provenance-head"><CheckCircle2 size={15} /><strong>DATA PROVENANCE & LIMITATIONS</strong></div>
+        <p>
+          Source: United Nations Office on Drugs and Crime, <a href={SOURCE_URL} target="_blank" rel="noreferrer">Other crimes (counts and rate per 100,000 population)</a>.
+          API retrieval time: {lastRetrieved}. Reported fraud and cyber-related fraud are preserved as separate indicators and are never added together.
+          National reporting practices, offence definitions and coverage differ. The data describes officially recorded offences, not all fraud that occurred.
+        </p>
+        <p>
+          This public-intelligence workspace is separate from FraudShield AI's synthetic PaySim model evaluation. The Singapore marker identifies the actual Render hosting region only; it does not identify where fraud occurred.
+          No authorized live bank, card-network or payment-provider transactions are connected.
+        </p>
+        {coverage?.country_count ? (
+          <div className="gfi-coverage-foot">UNODC report coverage currently contains {coverage.country_count} country / territory entries with rate observations. {coverage.note}</div>
+        ) : null}
+      </section>
+    </div>
+  );
+}

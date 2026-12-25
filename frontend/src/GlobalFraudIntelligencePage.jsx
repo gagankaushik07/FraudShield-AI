@@ -21,6 +21,27 @@ import "./global-intelligence.css";
 
 const MAP_DATA_URL = "/data/world-countries-110m.geojson";
 const SOURCE_URL = "https://data.unodc.org/datareport/other-crime";
+
+const IC3_2025_COMPLAINANTS = [
+  ["Canada", "CAN", 7479], ["India", "IND", 5879], ["Japan", "JPN", 5764],
+  ["United Kingdom", "GBR", 4106], ["Germany", "DEU", 3056], ["Philippines", "PHL", 2725],
+  ["Brazil", "BRA", 2686], ["France", "FRA", 2326], ["Colombia", "COL", 2222],
+  ["Australia", "AUS", 2069], ["Mexico", "MEX", 1654], ["South Africa", "ZAF", 1532],
+  ["Pakistan", "PAK", 1514], ["Nigeria", "NGA", 1219], ["Greece", "GRC", 1205],
+  ["Iran", "IRN", 1101], ["China", "CHN", 1030], ["Spain", "ESP", 993],
+  ["Türkiye", "TUR", 944], ["Italy", "ITA", 918],
+];
+
+const IC3_2025_WIRE_DESTINATIONS = [
+  ["Hong Kong", "HKG", 1858], ["Mexico", "MEX", 1782], ["Indonesia", "IDN", 1685],
+  ["Vietnam", "VNM", 1583], ["Philippines", "PHL", 1538], ["China", "CHN", 1301],
+  ["India", "IND", 918], ["Costa Rica", "CRI", 831],
+  ["United Kingdom", "GBR", 767], ["United Arab Emirates", "ARE", 550],
+];
+
+const ECB_PAY_URL = "https://data.ecb.europa.eu/data/datasets/PAY";
+const INTERPOL_2026_URL = "https://www.interpol.int/News-and-Events/News/2026/INTERPOL-report-warns-of-increasingly-sophisticated-global-financial-fraud-threat";
+const INTERPOL_2026_PDF_URL = "https://www.interpol.int/content/download/24291/file/INTERPOL%2BGlobal%2BFinancial%2BFraud%2BThreat%2BAssessment%2B2026.pdf";
 const GLOBE_TEXTURE_URL = "https://cdn.jsdelivr.net/npm/three-globe@2.45.7/example/img/earth-night.jpg";
 const SKY_TEXTURE_URL = "https://cdn.jsdelivr.net/npm/three-globe@2.45.7/example/img/night-sky.png";
 
@@ -130,6 +151,14 @@ export default function GlobalFraudIntelligencePage() {
     for (const item of mapData?.countries || []) result[item.iso3] = item;
     return result;
   }, [mapData]);
+
+  const rankedCountries = useMemo(() => (
+    [...(mapData?.countries || [])].sort((a, b) => {
+      const aValue = a.value === null || a.value === undefined ? -Infinity : Number(a.value);
+      const bValue = b.value === null || b.value === undefined ? -Infinity : Number(b.value);
+      return bValue - aValue || String(a.country || "").localeCompare(String(b.country || ""));
+    })
+  ), [mapData]);
 
   const reportedValues = useMemo(() => (
     (mapData?.countries || [])
@@ -342,7 +371,7 @@ export default function GlobalFraudIntelligencePage() {
       controls.minDistance = 145;
       controls.maxDistance = 520;
 
-      globe.pointOfView({ lat: 19, lng: 78, altitude: 2.15 }, 0);
+      globe.pointOfView({ lat: 18, lng: 8, altitude: 2.35 }, 0);
       globeRef.current = globe;
 
       if (typeof ResizeObserver !== "undefined") {
@@ -680,6 +709,114 @@ export default function GlobalFraudIntelligencePage() {
             <a href={SOURCE_URL} target="_blank" rel="noreferrer">Open source report <ExternalLink size={11} /></a>
           </div>
         </aside>
+      </section>
+
+      <section className="gfi-country-observations">
+        <div className="gfi-data-section-head">
+          <div>
+            <span className="gfi-section-kicker">GLOBAL COUNTRY DATA</span>
+            <h3>Countries with UNODC observations</h3>
+            <p>Every country returned by the selected UNODC indicator, unit and reporting-year filter. Select a row to open its country profile and focus the globe.</p>
+          </div>
+          <span className="gfi-data-count">{rankedCountries.length} country / territory records</span>
+        </div>
+        <div className="gfi-country-table-wrap">
+          <table className="gfi-country-table">
+            <thead>
+              <tr><th>Rank</th><th>Country</th><th>ISO-3</th><th>{unit === "rate" ? "Rate per 100,000" : "Reported count"}</th><th>Year</th><th>Data status</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              {rankedCountries.map((item, index) => (
+                <tr key={item.iso3} className={selectedIso === item.iso3 ? "selected" : ""}>
+                  <td>{index + 1}</td>
+                  <td className="gfi-table-country">{item.country || item.iso3}</td>
+                  <td>{item.iso3}</td>
+                  <td className="gfi-table-value">{item.value !== null && item.value !== undefined ? formatNumber(item.value, 2) : (item.value_str || "Not reported")}</td>
+                  <td>{item.year || "—"}</td>
+                  <td><span className={"gfi-status-pill " + (item.status === "reported" ? "reported" : "missing")}>{item.status === "reported" ? "Reported" : item.status === "suppressed" ? "Suppressed" : "Unavailable"}</span></td>
+                  <td><button type="button" onClick={() => chooseCountry(item.iso3)}>View country</button></td>
+                </tr>
+              ))}
+              {!rankedCountries.length && (
+                <tr><td colSpan="7" className="gfi-empty-row">{loadingMap ? "Loading country observations…" : "No country observations are available for this selection."}</td></tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+        <p className="gfi-table-note">Values are not a like-for-like ranking when the year filter is “Latest available per country”, because reporting years may differ. Missing and suppressed values are not zero.</p>
+      </section>
+
+      <section className="gfi-evidence-grid">
+        <article className="gfi-evidence-card gfi-evidence-card-wide">
+          <div className="gfi-data-section-head">
+            <div>
+              <span className="gfi-section-kicker">FBI INTERNET CRIME COMPLAINT CENTER · 2025</span>
+              <h3>International complaint signals</h3>
+              <p>IC3 reported complaints from more than 200 countries. The country list below is its published top 20 foreign complainant countries, not a measure of where crimes occurred.</p>
+            </div>
+            <a href="https://www.ic3.gov/annualreport/reports" target="_blank" rel="noreferrer">Official IC3 reports <ExternalLink size={11} /></a>
+          </div>
+          <div className="gfi-ic3-columns">
+            <div>
+              <h4>Top 20 foreign complainant countries</h4>
+              <div className="gfi-ic3-table-wrap">
+                <table className="gfi-country-table gfi-compact-table">
+                  <thead><tr><th>Country</th><th>Complaints</th><th></th></tr></thead>
+                  <tbody>
+                    {IC3_2025_COMPLAINANTS.map(([name, iso3, value], index) => (
+                      <tr key={iso3}>
+                        <td><span className="gfi-ic3-rank">{index + 1}</span>{name}</td>
+                        <td className="gfi-table-value">{formatNumber(value, 0)}</td>
+                        <td><button type="button" onClick={() => chooseCountry(iso3)}>Focus</button></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <h4>Reported fraudulent wire destinations</h4>
+              <div className="gfi-ic3-table-wrap">
+                <table className="gfi-country-table gfi-compact-table">
+                  <thead><tr><th>Destination</th><th>Report value</th><th></th></tr></thead>
+                  <tbody>
+                    {IC3_2025_WIRE_DESTINATIONS.map(([name, iso3, value]) => (
+                      <tr key={iso3}>
+                        <td>{name}</td>
+                        <td className="gfi-table-value">{formatNumber(value, 0)}</td>
+                        <td><button type="button" onClick={() => chooseCountry(iso3)}>Focus</button></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="gfi-table-note">Destination values are reproduced from the report's 2025 chart; they are not complainant counts or monetary losses.</p>
+            </div>
+          </div>
+        </article>
+
+        <article className="gfi-evidence-card">
+          <span className="gfi-section-kicker">EUROPEAN CENTRAL BANK · PAY</span>
+          <h3>Payment-fraud statistics</h3>
+          <p>The ECB PAY dataset contains fraudulent and total payment-transaction statistics collected through EU national central banks. It covers annual data since 2000 and quarterly / half-yearly series since 2022.</p>
+          <p>These are payment-system indicators for European reference areas, not the same measure as UNODC-recorded criminal offences. Currency, transaction type and reporting period must be preserved.</p>
+          <a href={ECB_PAY_URL} target="_blank" rel="noreferrer">Explore ECB PAY data <ExternalLink size={11} /></a>
+        </article>
+
+        <article className="gfi-evidence-card">
+          <span className="gfi-section-kicker">INTERPOL · 2026 THREAT ASSESSMENT</span>
+          <h3>Global financial-fraud threat context</h3>
+          <div className="gfi-interpol-stat-grid">
+            <div><strong>54%</strong><span>increase in fraud-related Notices and Diffusions since 2024</span></div>
+            <div><strong>1,500+</strong><span>transnational fraud cases supported by INTERPOL since 2024</span></div>
+            <div><strong>US$442B</strong><span>estimated global financial-fraud losses in 2025</span></div>
+          </div>
+          <p>These are global threat-assessment findings, not per-country reported offence counts. They provide context and must not be painted as country-level incident values.</p>
+          <div className="gfi-source-links">
+            <a href={INTERPOL_2026_URL} target="_blank" rel="noreferrer">Read INTERPOL summary <ExternalLink size={11} /></a>
+            <a href={INTERPOL_2026_PDF_URL} target="_blank" rel="noreferrer">Open 2026 assessment <ExternalLink size={11} /></a>
+          </div>
+        </article>
       </section>
 
       <section className="gfi-information-grid">

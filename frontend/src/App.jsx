@@ -1,8 +1,19 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import axios from "axios";
-import ReactECharts from "echarts-for-react";
+const LazyReactECharts = lazy(() => import("echarts-for-react"));
+
+function ReactECharts(props) {
+  return (
+    <Suspense fallback={
+      <div className="chart-loading" role="status">
+        Loading visualization...
+      </div>
+    }>
+      <LazyReactECharts {...props} />
+    </Suspense>
+  );
+}
 import { motion } from "framer-motion";
-import cytoscape from "cytoscape";
 import {
   Activity,
   AlertTriangle,
@@ -39,7 +50,12 @@ import "./premium-redesign.css";
 import "./product-ui.css";
 import "./soc-theme.css";
 import "./soc-interactions.css";
-import GlobalFraudIntelligencePage from "./GlobalFraudIntelligencePage.jsx";
+
+const GlobalFraudIntelligencePage = lazy(
+  () => import("./GlobalFraudIntelligencePage.jsx")
+);
+
+
 
 const api = axios.create({ baseURL: "/" });
 
@@ -1202,229 +1218,249 @@ function GraphPage() {
   useEffect(() => {
     if (!containerRef.current || !network) return;
 
-    if (cyRef.current) {
-      cyRef.current.destroy();
-      cyRef.current = null;
-    }
+    let cancelled = false;
+    let activeCy = null;
 
-    const nodes = (network.nodes || []).map((node) => ({
-      data: node.data,
-      classes:
-        Number(node.data.flagged_incident_edges) > 0
-          ? "flagged-node"
-          : "normal-node",
-    }));
+    const initializeGraph = async () => {
+      const { default: cytoscape } = await import("cytoscape");
+      if (cancelled || !containerRef.current) return;
 
-    const edges = (network.edges || []).map((edge) => ({
-      data: edge.data,
-      classes: edge.data.flagged ? "flagged-edge" : "normal-edge",
-    }));
 
-    const componentPositions = buildComponentGridPositions(
-      nodes,
-      edges,
-      containerRef.current.clientWidth,
-      containerRef.current.clientHeight
-    );
+      if (cyRef.current) {
+        cyRef.current.destroy();
+        cyRef.current = null;
+      }
 
-    const graphLayout = componentPositions
-      ? {
-          name: "preset",
-          positions: (node) => componentPositions.get(node.id()),
-          fit: true,
-          padding: 34,
-        }
-      : {
-          name: "cose",
-          animate: true,
-          animationDuration: 1250,
-          animationEasing: "ease-out",
-          fit: true,
-          padding: 38,
-          nodeRepulsion: 6500,
-          idealEdgeLength: 78,
-          componentSpacing: 115,
-          gravity: 0.25,
-          numIter: 650,
-          randomize: true,
-        };
+      const nodes = (network.nodes || []).map((node) => ({
+        data: node.data,
+        classes:
+          Number(node.data.flagged_incident_edges) > 0
+            ? "flagged-node"
+            : "normal-node",
+      }));
 
-    const cy = cytoscape({
-      container: containerRef.current,
+      const edges = (network.edges || []).map((edge) => ({
+        data: edge.data,
+        classes: edge.data.flagged ? "flagged-edge" : "normal-edge",
+      }));
 
-      elements: [...nodes, ...edges],
+      const componentPositions = buildComponentGridPositions(
+        nodes,
+        edges,
+        containerRef.current.clientWidth,
+        containerRef.current.clientHeight
+      );
 
-      style: [
-        {
-          selector: "node",
-          style: {
-            "background-color": "#2387a5",
-            "border-width": 1,
-            "border-color": "#61cbe0",
-            "width": "mapData(degree, 1, 12, 19, 43)",
-            "height": "mapData(degree, 1, 12, 19, 43)",
-            label: "",
-            color: "#c9deeb",
-            "font-size": 8,
-            "font-weight": 600,
-            "text-valign": "bottom",
-            "text-halign": "center",
-            "text-margin-y": 6,
-            "text-outline-color": "#091522",
-            "text-outline-width": 2,
-            "min-zoomed-font-size": 7,
+      const graphLayout = componentPositions
+        ? {
+            name: "preset",
+            positions: (node) => componentPositions.get(node.id()),
+            fit: true,
+            padding: 34,
+          }
+        : {
+            name: "cose",
+            animate: true,
+            animationDuration: 1250,
+            animationEasing: "ease-out",
+            fit: true,
+            padding: 38,
+            nodeRepulsion: 6500,
+            idealEdgeLength: 78,
+            componentSpacing: 115,
+            gravity: 0.25,
+            numIter: 650,
+            randomize: true,
+          };
+
+      const cy = cytoscape({
+        container: containerRef.current,
+
+        elements: [...nodes, ...edges],
+
+        style: [
+          {
+            selector: "node",
+            style: {
+              "background-color": "#2387a5",
+              "border-width": 1,
+              "border-color": "#61cbe0",
+              "width": "mapData(degree, 1, 12, 19, 43)",
+              "height": "mapData(degree, 1, 12, 19, 43)",
+              label: "",
+              color: "#c9deeb",
+              "font-size": 8,
+              "font-weight": 600,
+              "text-valign": "bottom",
+              "text-halign": "center",
+              "text-margin-y": 6,
+              "text-outline-color": "#091522",
+              "text-outline-width": 2,
+              "min-zoomed-font-size": 7,
+            },
           },
-        },
-        {
-          selector: "node.flagged-node",
-          style: {
-            "background-color": "#b94c6c",
-            "border-color": "#ff8ca5",
-            "border-width": 2,
+          {
+            selector: "node.flagged-node",
+            style: {
+              "background-color": "#b94c6c",
+              "border-color": "#ff8ca5",
+              "border-width": 2,
+            },
           },
-        },
-        {
-          selector: "node:selected",
-          style: {
-            "border-color": "#ffffff",
-            "border-width": 4,
-            "overlay-color": "#28c7e5",
-            "overlay-opacity": 0.16,
-            "overlay-padding": 7,
+          {
+            selector: "node:selected",
+            style: {
+              "border-color": "#ffffff",
+              "border-width": 4,
+              "overlay-color": "#28c7e5",
+              "overlay-opacity": 0.16,
+              "overlay-padding": 7,
+            },
           },
-        },
-        {
-          selector: "node.hovered, node.inspected",
-          style: {
-            label: "data(label)",
-            width: 25,
-            height: 25,
-            "font-size": 9,
-            "font-weight": 700,
-            "border-color": "#e9fbff",
-            "border-width": 3,
-            "text-outline-color": "#07131e",
-            "text-outline-width": 3,
-            "z-index": 999,
+          {
+            selector: "node.hovered, node.inspected",
+            style: {
+              label: "data(label)",
+              width: 25,
+              height: 25,
+              "font-size": 9,
+              "font-weight": 700,
+              "border-color": "#e9fbff",
+              "border-width": 3,
+              "text-outline-color": "#07131e",
+              "text-outline-width": 3,
+              "z-index": 999,
+            },
           },
-        },
-        {
-          selector: "edge",
-          style: {
-            width: 2,
-            "curve-style": "straight",
-            "line-color": "#6194a8",
-            "target-arrow-color": "#6194a8",
-            "target-arrow-shape": "triangle",
-            "arrow-scale": 0.9,
-            opacity: 0.88,
+          {
+            selector: "edge",
+            style: {
+              width: 2,
+              "curve-style": "straight",
+              "line-color": "#6194a8",
+              "target-arrow-color": "#6194a8",
+              "target-arrow-shape": "triangle",
+              "arrow-scale": 0.9,
+              opacity: 0.88,
+            },
           },
-        },
-        {
-          selector: "edge.flagged-edge",
-          style: {
-            "line-color": "#e96c88",
-            "target-arrow-color": "#e96c88",
-            width: 3,
-            opacity: 1,
+          {
+            selector: "edge.flagged-edge",
+            style: {
+              "line-color": "#e96c88",
+              "target-arrow-color": "#e96c88",
+              width: 3,
+              opacity: 1,
+            },
           },
-        },
-        {
-          selector: "edge:selected",
-          style: {
-            "line-color": "#ffffff",
-            "target-arrow-color": "#ffffff",
-            width: 4,
-            opacity: 1,
-            "z-index": 999,
+          {
+            selector: "edge:selected",
+            style: {
+              "line-color": "#ffffff",
+              "target-arrow-color": "#ffffff",
+              width: 4,
+              opacity: 1,
+              "z-index": 999,
+            },
           },
-        },
-        {
-          selector: "node.context-neighbor",
-          style: {
-            "border-color": "#91baff",
-            "border-width": 3,
-            "overlay-color": "#739dff",
-            "overlay-opacity": 0.10,
-            "overlay-padding": 10,
-            "z-index": 900,
+          {
+            selector: "node.context-neighbor",
+            style: {
+              "border-color": "#91baff",
+              "border-width": 3,
+              "overlay-color": "#739dff",
+              "overlay-opacity": 0.10,
+              "overlay-padding": 10,
+              "z-index": 900,
+            },
           },
-        },
-        {
-          selector: "edge.hovered-edge, edge.context-edge",
-          style: {
-            "line-color": "#c6d8ff",
-            "target-arrow-color": "#c6d8ff",
-            width: 4,
-            opacity: 1,
-            "z-index": 1000,
+          {
+            selector: "edge.hovered-edge, edge.context-edge",
+            style: {
+              "line-color": "#c6d8ff",
+              "target-arrow-color": "#c6d8ff",
+              width: 4,
+              opacity: 1,
+              "z-index": 1000,
+            },
           },
-        },
-      ],
+        ],
 
-      layout: graphLayout,
+        layout: graphLayout,
 
-      minZoom: 0.1,
-      maxZoom: 3,
-      wheelSensitivity: 0.18,
-      boxSelectionEnabled: true,
-    });
-
-    cy.on("tap", "node", (event) => {
-      cy.nodes().removeClass("inspected");
-      event.target.addClass("inspected");
-
-      setSelected({
-        kind: "node",
-        data: { ...event.target.data() },
+        minZoom: 0.1,
+        maxZoom: 3,
+        wheelSensitivity: 0.18,
+        boxSelectionEnabled: true,
       });
-    });
 
-    cy.on("tap", "edge", (event) => {
-      cy.nodes().removeClass("inspected");
-
-      setSelected({
-        kind: "edge",
-        data: { ...event.target.data() },
-      });
-    });
-
-    cy.on("mouseover", "node", (event) => {
-      const node = event.target;
-      node.addClass("hovered");
-      node.neighborhood("node").addClass("context-neighbor");
-      node.connectedEdges().addClass("context-edge");
-    });
-
-    cy.on("mouseout", "node", (event) => {
-      const node = event.target;
-      node.removeClass("hovered");
-      node.neighborhood("node").removeClass("context-neighbor");
-      node.connectedEdges().removeClass("context-edge");
-    });
-
-    cy.on("mouseover", "edge", (event) => {
-      event.target.addClass("hovered-edge");
-      event.target.connectedNodes().addClass("context-neighbor");
-    });
-
-    cy.on("mouseout", "edge", (event) => {
-      event.target.removeClass("hovered-edge");
-      event.target.connectedNodes().removeClass("context-neighbor");
-    });
-
-    cy.on("tap", (event) => {
-      if (event.target === cy) {
+      cy.on("tap", "node", (event) => {
         cy.nodes().removeClass("inspected");
-        setSelected(null);
+        event.target.addClass("inspected");
+
+        setSelected({
+          kind: "node",
+          data: { ...event.target.data() },
+        });
+      });
+
+      cy.on("tap", "edge", (event) => {
+        cy.nodes().removeClass("inspected");
+
+        setSelected({
+          kind: "edge",
+          data: { ...event.target.data() },
+        });
+      });
+
+      cy.on("mouseover", "node", (event) => {
+        const node = event.target;
+        node.addClass("hovered");
+        node.neighborhood("node").addClass("context-neighbor");
+        node.connectedEdges().addClass("context-edge");
+      });
+
+      cy.on("mouseout", "node", (event) => {
+        const node = event.target;
+        node.removeClass("hovered");
+        node.neighborhood("node").removeClass("context-neighbor");
+        node.connectedEdges().removeClass("context-edge");
+      });
+
+      cy.on("mouseover", "edge", (event) => {
+        event.target.addClass("hovered-edge");
+        event.target.connectedNodes().addClass("context-neighbor");
+      });
+
+      cy.on("mouseout", "edge", (event) => {
+        event.target.removeClass("hovered-edge");
+        event.target.connectedNodes().removeClass("context-neighbor");
+      });
+
+      cy.on("tap", (event) => {
+        if (event.target === cy) {
+          cy.nodes().removeClass("inspected");
+          setSelected(null);
+        }
+      });
+
+      cyRef.current = cy;
+      activeCy = cy;
+    };
+
+    initializeGraph().catch((error) => {
+      if (!cancelled) {
+        console.error('Cytoscape initialization failed:', error);
+        setError('Unable to initialize the network visualization.');
       }
     });
 
-    cyRef.current = cy;
-
     return () => {
-      cy.destroy();
-      if (cyRef.current === cy) cyRef.current = null;
+      cancelled = true;
+      if (activeCy) {
+        activeCy.destroy();
+        if (cyRef.current === activeCy) cyRef.current = null;
+      }
     };
   }, [network]);
 
@@ -2818,7 +2854,15 @@ export default function App() {
             />
           )}
           {page === "graph" && <GraphPage />}
-          {page === "global-intelligence" && <GlobalFraudIntelligencePage />}
+          {page === "global-intelligence" && (
+            <Suspense fallback={
+              <div className="empty-state" role="status">
+                Loading Global Intelligence...
+              </div>
+            }>
+              <GlobalFraudIntelligencePage />
+            </Suspense>
+          )}
           {page === "model" && <ModelPage model={model} overview={overview} />}
           
         </main>

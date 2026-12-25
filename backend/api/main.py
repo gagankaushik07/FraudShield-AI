@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import ipaddress
+import logging
 from collections import OrderedDict, deque
 from time import monotonic
 import math
@@ -20,6 +22,7 @@ from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from .public_intelligence import (
     PublicDataUnavailable,
@@ -138,6 +141,32 @@ app = FastAPI(
 )
 
 
+logger = logging.getLogger("fraudshield.api")
+ALLOWED_HOSTS = ["localhost", "127.0.0.1", "testserver"]
+
+render_hostname = os.getenv("RENDER_EXTERNAL_HOSTNAME", "").strip()
+if render_hostname:
+    ALLOWED_HOSTS.append(render_hostname)
+
+extra_hosts = os.getenv("FRAUDSHIELD_ALLOWED_HOSTS", "")
+ALLOWED_HOSTS.extend(
+    host.strip()
+    for host in extra_hosts.split(",")
+    if host.strip() and host.strip() not in ALLOWED_HOSTS
+)
+
+
+def get_rate_limit_client_ip(request: Request) -> str:
+    if os.getenv("RENDER_EXTERNAL_HOSTNAME"):
+        forwarded_ip = request.headers.get("cf-connecting-ip", "").strip()
+        try:
+            if forwarded_ip:
+                return str(ipaddress.ip_address(forwarded_ip))
+        except ValueError:
+            logger.warning("Invalid CF-Connecting-IP header.")
+
+    return request.client.host if request.client else "unknown"
+
 
 # Lightweight single-worker request limits for the public research demo.
 _RATE_LIMIT_RULES = {
@@ -167,7 +196,7 @@ async def public_api_rate_limit(request: Request, call_next):
         return await call_next(request)
 
     limit, window = rule
-    client_ip = request.client.host if request.client else "unknown"
+    client_ip = get_rate_limit_client_ip(request)
     key = (client_ip, path)
     now = monotonic()
 
@@ -211,6 +240,24 @@ app.add_middleware(
     allow_headers=["Content-Type", "Authorization"],
     max_age=600,
 )
+
+app.add_middleware(
+    TrustedHostMiddleware,
+    allowed_hosts=ALLOWED_HOSTS,
+)
+
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault(
+        "Referrer-Policy", "strict-origin-when-cross-origin"
+    )
+    response.headers.setdefault(
+        "Permissions-Policy", "camera=(), microphone=(), geolocation=()"
+    )
+    return response
 
 
 # ============================================================
@@ -720,11 +767,12 @@ def score_transaction(request: TransactionScoreRequest):
 
     except HTTPException:
         raise
-    except Exception as exc:
+    except Exception:
+        logger.exception("Transaction scoring failed")
         raise HTTPException(
             status_code=500,
-            detail=f"Transaction scoring failed: {type(exc).__name__}: {exc}",
-        ) from exc
+            detail="Transaction scoring failed. Please try again.",
+        ) from None
 
     flagged = calibrated_probability >= threshold
 
@@ -904,11 +952,12 @@ def graph_network(
 
     try:
         rows = connection.execute(sql, parameters).fetchall()
-    except Exception as exc:
+    except Exception:
+        logger.exception("Graph query failed")
         raise HTTPException(
             status_code=500,
-            detail=f"Graph query failed: {type(exc).__name__}: {exc}",
-        ) from exc
+            detail="Graph query failed. Please try again.",
+        ) from None
     finally:
         connection.close()
 

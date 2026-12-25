@@ -52,4 +52,4 @@ USER appuser
 
 EXPOSE 10000
 
-CMD ["sh", "-c", "uvicorn backend.api.main:app --host 0.0.0.0 --port ${PORT:-10000} --workers 1 --proxy-headers --forwarded-allow-ips=* --limit-concurrency 32 --timeout-keep-alive 5 --no-access-log"]
+CMD ["sh", "-c", "uvicorn backend.api.main:app --host 0.0.0.0 --port ${PORT:-10000} --workers 1 --proxy-headers --forwarded-allow-ips=127.0.0.1,::1 --limit-concurrency 32 --timeout-keep-alive 5 --no-access-log"]

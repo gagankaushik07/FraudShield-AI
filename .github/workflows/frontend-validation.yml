@@ -7,6 +7,11 @@ on:
     paths:
       - "frontend/**"
       - "backend/api/**"
+      - "Dockerfile"
+      - "render.yaml"
+      - "backend/requirements-render.lock"
+      - "deployment/assets/**"
+      - "deployment/assets-manifest.json"
       - ".github/workflows/frontend-validation.yml"
   pull_request:
     branches:
@@ -14,6 +19,11 @@ on:
     paths:
       - "frontend/**"
       - "backend/api/**"
+      - "Dockerfile"
+      - "render.yaml"
+      - "backend/requirements-render.lock"
+      - "deployment/assets/**"
+      - "deployment/assets-manifest.json"
       - ".github/workflows/frontend-validation.yml"
 
 permissions:
@@ -53,3 +63,6 @@ jobs:
       - name: Lint frontend
         working-directory: frontend
         run: npm run lint
+
+      - name: Build production Docker image
+        run: docker build --pull -t fraudshield-ai:ci .

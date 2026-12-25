@@ -123,6 +123,7 @@ export default function GlobalFraudIntelligencePage() {
   const [countryFeatures, setCountryFeatures] = useState([]);
   const [coverage, setCoverage] = useState(null);
   const [mapData, setMapData] = useState(null);
+  const [ecbData, setEcbData] = useState(null);
   const [selectedIso, setSelectedIso] = useState("IND");
   const [countryProfile, setCountryProfile] = useState(null);
   const [dataLayer, setDataLayer] = useState("unodc_fraud");
@@ -156,8 +157,10 @@ export default function GlobalFraudIntelligencePage() {
   ), [countryFeatures]);
 
   const isUnodcLayer = dataLayer.startsWith("unodc_");
+  const isEcbLayer = dataLayer === "ecb_payment_fraud";
   const activeMapCountries = useMemo(() => {
     if (isUnodcLayer) return mapData?.countries || [];
+    if (isEcbLayer) return ecbData?.countries || [];
     const rows = dataLayer === "ic3_complainants_2025"
       ? IC3_2025_COMPLAINANTS
       : IC3_2025_WIRE_DESTINATIONS;
@@ -167,7 +170,7 @@ export default function GlobalFraudIntelligencePage() {
     return rows.map(([country, iso3, value]) => ({
       country, iso3, value, value_str: null, status: "reported", year: 2025, unit: unitLabel,
     }));
-  }, [dataLayer, isUnodcLayer, mapData]);
+  }, [dataLayer, isUnodcLayer, isEcbLayer, mapData, ecbData]);
 
   const mapStats = useMemo(() => {
     const result = {};
@@ -233,12 +236,31 @@ export default function GlobalFraudIntelligencePage() {
   const loadMapData = useCallback(async (signal) => {
     setLoadingMap(true);
     setSourceError("");
+    if (isEcbLayer) {
+      try {
+        const response = await axios.get("/api/v1/intelligence/ecb/payment-fraud", { timeout: 45000, signal });
+        setEcbData(response.data);
+        setMapData(null);
+        setSourceTimestamp(response.data.retrieved_at || null);
+        setSourceError("");
+      } catch (error) {
+        if (!axios.isCancel(error) && error.name !== "CanceledError") {
+          setEcbData(null);
+          setSourceError(error.response?.data?.detail || "The ECB PAY public data source is temporarily unavailable.");
+        }
+      } finally {
+        if (!signal?.aborted) setLoadingMap(false);
+      }
+      return;
+    }
     if (!isUnodcLayer) {
       setMapData(null);
+      setEcbData(null);
       setSourceTimestamp(null);
       setLoadingMap(false);
       return;
     }
+    setEcbData(null);
     try {
       const response = await axios.get("/api/v1/intelligence/countries", {
         params: { indicator, unit, year },
@@ -255,7 +277,7 @@ export default function GlobalFraudIntelligencePage() {
     } finally {
       if (!signal?.aborted) setLoadingMap(false);
     }
-  }, [indicator, unit, year, isUnodcLayer]);
+  }, [indicator, unit, year, isUnodcLayer, isEcbLayer]);
 
   useEffect(() => {
     let active = true;
@@ -374,7 +396,9 @@ export default function GlobalFraudIntelligencePage() {
               : stat.value_str || "Not reported / suppressed"
             : isUnodcLayer
               ? "No UNODC observation in this selection"
-              : "Not included in this published IC3 top-country table";
+              : isEcbLayer
+                ? "No ECB PAY observation for this reference area"
+                : "Not included in this published IC3 top-country table";
           const yearLabel = stat?.year ? " · " + stat.year : "";
           return '<div class="gfi-globe-tooltip"><strong>' +
             escapeTooltip(feature?.properties?.name || "Country") +
@@ -392,7 +416,6 @@ export default function GlobalFraudIntelligencePage() {
           const iso3 = feature?.properties?.iso_a3;
           if (!/^[A-Z]{3}$/.test(iso3 || "")) return;
           setSelectedIso(iso3);
-          setCountrySearch(feature?.properties?.name || iso3);
           if (coordinates) {
             globe.pointOfView({
               lat: coordinates.lat,
@@ -517,6 +540,7 @@ export default function GlobalFraudIntelligencePage() {
 
   const selectedIc3Complainant = IC3_2025_COMPLAINANTS.find((item) => item[1] === selectedIso);
   const selectedIc3WireDestination = IC3_2025_WIRE_DESTINATIONS.find((item) => item[1] === selectedIso);
+  const selectedEcbRecord = ecbData?.countries?.find((item) => item.iso3 === selectedIso);
   const selectedFraud = countryProfile?.indicators?.fraud;
   const selectedCyber = countryProfile?.indicators?.cyber_fraud;
   const fraudRateSeries = countryProfile?.history?.fraud?.rate_per_100k || [];
@@ -602,10 +626,16 @@ export default function GlobalFraudIntelligencePage() {
         : "IC3 wire destinations";
   const valueUnit = isUnodcLayer
     ? (unit === "rate" ? "per 100,000 population" : "reported offences")
-    : "reported records · 2025";
+    : isEcbLayer
+      ? "EUR million · half-yearly"
+      : "reported records · 2025";
   const numericCoverage = activeMapCountries.filter((item) => item.value !== null && item.value !== undefined).length;
   const observationCoverage = activeMapCountries.length;
-  const latestYear = isUnodcLayer ? mapData?.latest_year_in_result : 2025;
+  const latestYear = isUnodcLayer
+    ? mapData?.latest_year_in_result
+    : isEcbLayer
+      ? (ecbData?.countries || []).map((item) => item.period).sort().at(-1) || "No observation"
+      : 2025;
   const totalGeoCountries = countryOptions.length;
 
   return (
@@ -677,6 +707,7 @@ export default function GlobalFraudIntelligencePage() {
             <option value="unodc_cyber_fraud">UNODC · Cyber-related fraud</option>
             <option value="ic3_complainants_2025">FBI IC3 · Foreign complainants (2025)</option>
             <option value="ic3_wire_destinations_2025">FBI IC3 · Wire destinations (2025)</option>
+            <option value="ecb_payment_fraud">ECB PAY · Fraudulent credit-transfer value</option>
           </select>
         </div>
         <div className="gfi-control-group">
@@ -815,15 +846,21 @@ export default function GlobalFraudIntelligencePage() {
         <div className="gfi-data-section-head">
           <div>
             <span className="gfi-section-kicker">GLOBAL COUNTRY DATA</span>
-            <h3>Countries with UNODC observations</h3>
-            <p>Every country returned by the selected UNODC indicator, unit and reporting-year filter. Select a row to open its country profile and focus the globe.</p>
+            <h3>{isUnodcLayer ? "Countries with UNODC observations" : isEcbLayer ? "European countries with ECB PAY observations" : "Countries in the selected FBI IC3 table"}</h3>
+            <p>{isUnodcLayer
+              ? "Every country returned by the selected UNODC indicator, unit and reporting-year filter."
+              : isEcbLayer
+                ? "Available EU national reference areas for fraudulent credit transfers sent by the payer's payment service provider."
+                : dataLayer === "ic3_complainants_2025"
+                  ? "The published top 20 foreign complainant countries in the FBI IC3 2025 report."
+                  : "The published top 10 international destinations for reported fraudulent wire transactions in the FBI IC3 2025 report."} Select a row to open its country profile and focus the globe.</p>
           </div>
           <span className="gfi-data-count">{rankedCountries.length} country / territory records</span>
         </div>
         <div className="gfi-country-table-wrap">
           <table className="gfi-country-table">
             <thead>
-              <tr><th>Rank</th><th>Country</th><th>ISO-3</th><th>{unit === "rate" ? "Rate per 100,000" : "Reported count"}</th><th>Year</th><th>Data status</th><th>Action</th></tr>
+              <tr><th>Rank</th><th>Country</th><th>ISO-3</th><th>{isUnodcLayer ? (unit === "rate" ? "Rate per 100,000" : "Reported count") : isEcbLayer ? "Fraudulent transfer value · EUR million" : "Published report records"}</th><th>Year</th><th>Data status</th><th>Action</th></tr>
             </thead>
             <tbody>
               {rankedCountries.map((item, index) => (
@@ -843,7 +880,11 @@ export default function GlobalFraudIntelligencePage() {
             </tbody>
           </table>
         </div>
-        <p className="gfi-table-note">Values are not a like-for-like ranking when the year filter is “Latest available per country”, because reporting years may differ. Missing and suppressed values are not zero.</p>
+        <p className="gfi-table-note">{isUnodcLayer
+          ? "Values are not a like-for-like ranking when the year filter is “Latest available per country”, because reporting years may differ. Missing and suppressed values are not zero."
+          : isEcbLayer
+            ? "ECB values are reported in EUR millions and are not counts or per-capita rates. Reference areas without an observation are not zero."
+            : "IC3 tables show only published leading countries/destinations. Absence from the top-country lists does not mean zero."}</p>
       </section>
 
       <section className="gfi-evidence-grid">
@@ -899,7 +940,7 @@ export default function GlobalFraudIntelligencePage() {
           <span className="gfi-section-kicker">EUROPEAN CENTRAL BANK · PAY</span>
           <h3>Payment-fraud statistics</h3>
           <p>The ECB PAY dataset contains fraudulent and total payment-transaction statistics collected through EU national central banks. It covers annual data since 2000 and quarterly / half-yearly series since 2022.</p>
-          <p>These are payment-system indicators for European reference areas, not the same measure as UNODC-recorded criminal offences. Currency, transaction type and reporting period must be preserved.</p>
+          <p>The map layer connects one specific series: half-yearly reported value of fraudulent credit transfers sent by the payer's PSP, in EUR millions. It covers European reference areas only and is not a global fraud total.</p>
           <a href={ECB_PAY_URL} target="_blank" rel="noreferrer">Explore ECB PAY data <ExternalLink size={11} /></a>
         </article>
 

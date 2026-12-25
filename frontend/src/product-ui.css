@@ -511,6 +511,18 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   .metric-card { padding:15px; }
 }
 @media (max-width: 900px) {
+  .fs-sidebar.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    height: 100dvh;
+    transform: translateX(-105%);
+    transition: transform 200ms ease;
+    z-index: 30;
+  }
+  .fs-sidebar.sidebar.sidebar-open { transform: translateX(0); }
+  .fs-sidebar .mobile-close, .fs-topbar .mobile-menu { display: grid; }
   .dashboard-provenance { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .dashboard-hero { grid-template-columns:minmax(0,1fr) 260px; }
   .graph-workspace { grid-template-columns:minmax(0,1fr); }

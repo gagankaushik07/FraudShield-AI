@@ -1,151 +1,90 @@
-# FraudShield AI
+<p align="center">
+  <img src="https://img.shields.io/badge/Project-FraudShield%20AI-26327a?style=for-the-badge" alt="FraudShield AI" />
+  <img src="https://img.shields.io/badge/Focus-Financial%20Fraud%20Detection-167c80?style=for-the-badge" alt="Financial Fraud Detection" />
+  <img src="https://img.shields.io/badge/Research-PaySim%20%7C%20Graph%20ML-7654a8?style=for-the-badge" alt="PaySim and Graph ML research" />
+</p>
 
-### Global Financial Fraud Intelligence & Protection Platform
+<h1 align="center">FraudShield AI</h1>
 
-FraudShield AI is an AI-driven research and engineering project for
-financial transaction fraud detection, graph intelligence,
-explainable machine learning, and fraud victim assistance.
+<p align="center">
+  <strong>AI-Powered Financial Fraud Detection, Graph Intelligence & Explainable Machine Learning</strong>
+  <br />
+  A research-oriented platform for exploring transaction risk, account relationships and model behaviour.
+</p>
 
-The objective is to investigate how machine learning and graph-based
-approaches can support financial fraud analysis and help make
-investigation workflows more understandable.
+<p align="center">
+  <a href="https://fraudshield-ai-dq52.onrender.com/"><strong>Live Demo</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://fraudshield-ai-dq52.onrender.com/docs"><strong>API Documentation</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://fraudshield-ai-dq52.onrender.com/api/health"><strong>API Health</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/gagankaushik07/FraudShield-AI"><strong>Source Code</strong></a>
+</p>
 
-> Project status: Research prototype under active development.
-> The current system uses synthetic PaySim data. Independent
-> evaluation on additional datasets is still in progress.
-> It is not a production banking service.
+<p align="center">
+  <a href="https://github.com/gagankaushik07/FraudShield-AI/actions/workflows/frontend-validation.yml">
+    <img src="https://github.com/gagankaushik07/FraudShield-AI/actions/workflows/frontend-validation.yml/badge.svg?branch=feat/premium-frontend-redesign" alt="Frontend validation workflow" />
+  </a>
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19" />
+  <img src="https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Docker-Containerized-2496ED?logo=docker&logoColor=white" alt="Docker" />
+</p>
 
 ---
 
-## 1. Project Objectives
+## Overview
 
-- Detect potentially fraudulent financial transactions.
-- Investigate relationships between transaction accounts.
-- Explore tabular machine learning and temporal graph learning.
-- Explain model predictions using explainable AI.
-- Evaluate model calibration and performance under distribution shift.
-- Develop accessible fraud-awareness and victim-assistance workflows.
-- Build an integrated web-based fraud intelligence application.
+**FraudShield AI** is an academic AI and Data Science research project that brings together:
 
-## 2. Technology Stack
+- **Transaction-level fraud-risk modelling** with XGBoost.
+- **Graph machine learning research** with GraphSAGE-based transaction-network analysis.
+- **Explainable AI** using global and local TreeSHAP feature contributions.
+- **Model evaluation and governance**, including calibration, a validation-selected operating threshold and held-out test reporting.
+- **Global financial intelligence** through public-source country statistics and financial-sector reporting.
+- **An interactive web application** for exploring model outputs, transaction records, graph relationships and intelligence sources.
 
-### Machine Learning and Data Engineering
+The platform is designed for research, experimentation, technical demonstration and education. It is not connected to a bank, card network, payment processor or live customer account.
 
-- Python
-- NumPy and Pandas
-- DuckDB
-- PyArrow and Parquet
-- Scikit-learn
-- XGBoost
-- PyTorch
-- PyTorch Geometric
-- Native XGBoost TreeSHAP
+> [!IMPORTANT]
+> **Research-use notice:** The transaction detection research uses synthetic PaySim data and retrospective model outputs. Model scores are not confirmed fraud findings. Global intelligence layers contain public-source statistics and reporting, not live transaction feeds. FraudShield AI is not a production fraud-prevention service and must not be used as the sole basis for blocking accounts, accusing individuals or making financial decisions.
 
-### Backend
+## Explore the live platform
 
-- FastAPI
-- Uvicorn
-- DuckDB
-- Pydantic
+| Workspace | What it provides |
+|---|---|
+| **Risk Intelligence** | Held-out evaluation metrics, calibration information, class composition and the frozen operating policy. |
+| **Transaction Explorer** | Filtering and inspection of risk-ranked test prediction records. |
+| **Investigation Studio** | A bounded review queue for model-flagged records. Review notes and statuses are temporary browser-side state. |
+| **Explainable AI** | Global and local TreeSHAP explanations for the selected XGBoost model. |
+| **Network Graph** | A bounded validation transaction graph with pseudonymized entities and stored XGBoost / GraphSAGE scores. |
+| **Model Governance** | Model configuration, calibration, threshold policy, evaluation integrity and limitations. |
+| **Global Intelligence & Infrastructure** | An interactive globe with country profiles, public-source intelligence layers, deployment health and browser-measured API response time. |
 
-### Frontend
+The guest profile is informational. The current demo does not provide user authentication, personal bank-account connections or persistent case management.
 
-- React
-- Vite
-- Tailwind CSS
-- Framer Motion
-- Apache ECharts
-- Cytoscape.js
-- Lucide React
+## Research methodology
 
-### Development Environment
+### Dataset: PaySim
 
-- Ubuntu 24.04 on WSL2
-- Python 3.12
-- Node.js LTS
-- Git and GitHub
-- VS Code
+The primary transaction research dataset is **PaySim**, a synthetic mobile-money transaction simulator. The project uses chronological training, validation and test partitions to reduce temporal leakage and evaluates model behaviour on later simulation periods.
 
-## 3. Project Architecture
+| Research data item | Current project value |
+|---|---:|
+| Processed transaction population | 6,362,620 |
+| Fraud cases in the processed population | 8,213 |
+| Held-out test prediction rows | 955,744 |
+| Fraud cases in the held-out test report | 4,010 |
+| Validation graph edges exposed by the graph explorer | 943,289 |
 
-    FraudShield-AI/
-    |
-    |-- backend/
-    |   |-- api/
-    |       |-- main.py
-    |
-    |-- configs/
-    |
-    |-- dataset/
-    |   |-- raw/
-    |   |-- processed/
-    |   |-- external/
-    |
-    |-- frontend/
-    |   |-- src/
-    |       |-- App.jsx
-    |       |-- App.css
-    |       |-- index.css
-    |
-    |-- artifacts/
-    |
-    |-- research/
-    |   |-- literature/
-    |   |-- experiments/
-    |   |-- proposal/
-    |
-    |-- scripts/
-    |
-    |-- src/
-    |
-    |-- logs/
-    |
-    |-- requirements.txt
-    |-- README.md
+The full raw and processed research datasets are not included in the public deployment bundle. Selected model, calibration, explanation and prediction artefacts are packaged for the demo. Individual ground-truth labels are not exposed in public transaction and graph responses. Public graph identifiers are pseudonymized.
 
-## 4. Current Research Dataset
+### XGBoost transaction-risk model
 
-Primary dataset: PaySim synthetic mobile-money transactions.
+The selected tabular model is **XGBoost with eta = 0.05**. The deployed prediction workflow uses Platt probability calibration. Its operating threshold was selected using validation data from simulation steps 351–377 and frozen before final held-out test evaluation.
 
-Original dataset:
-- Transactions: 6,362,620
-- Fraud cases: 8,213
-- Account identifiers: mapped to internal graph node IDs.
-
-The dataset is used for chronological model evaluation and
-temporal transaction graph research.
-
-Secondary dataset validation is planned using IEEE-CIS Fraud
-Detection. Elliptic++ is a planned graph research extension.
-
-## 5. Model Development
-
-### Tabular Models
-
-- Logistic Regression
-- Random Forest
-- XGBoost
-
-### Graph Model
-
-- Temporal GraphSAGE
-
-### Explainability
-
-- Native XGBoost TreeSHAP
-- Global feature importance
-- Local transaction explanations
-
-### Calibration
-
-- Platt scaling
-- Frozen validation-derived operating threshold
-
-## 6. Current Final Test Results
-
-Selected model: XGBoost eta 0.05.
-
-Dataset: PaySim chronological held-out test split.
+**Reported held-out test results**
 
 | Metric | Result |
 |---|---:|
@@ -154,133 +93,281 @@ Dataset: PaySim chronological held-out test split.
 | Fraud prevalence | 0.4196% |
 | PR-AUC | 0.34047 |
 | ROC-AUC | 0.97659 |
-| Precision | 44.91% |
-| Recall | 42.62% |
-| F1-score | 0.43736 |
-| Frozen threshold | 0.393731 |
+| Precision at frozen threshold | 44.91% |
+| Recall at frozen threshold | 42.62% |
+| F1 at frozen threshold | 0.43736 |
+| Frozen operating threshold | 0.393731 |
 
-The test threshold was selected using validation data and frozen
-before final test evaluation.
+These figures describe the project's synthetic held-out experiment only. They are not a claim of performance on real financial institution data. Results can change under distribution shift, and evaluation metrics must be interpreted in the context of class imbalance and the selected operating threshold.
 
-The test fraud prevalence differs substantially from validation.
-Calibration and decision performance may change under distribution
-shift. These results must not be interpreted as guaranteed real-world
-fraud detection performance.
+### Graph machine learning: GraphSAGE
 
-## 7. Graph Intelligence
+FraudShield AI represents transaction relationships as a graph:
 
-The graph research uses sender and receiver account nodes connected
-by transaction edges.
+- Nodes represent pseudonymized account-like entities.
+- Edges represent transaction relationships.
+- Graph exploration is bounded to the validation subgraph returned by the application.
+- The graph workspace supports risk-ranked edge exploration, simulation-step filters and node/edge inspection.
 
-Completed research components include:
-- Account node mapping
-- Temporal graph edge construction
-- Historical context sampling
-- Temporal GraphSAGE training
-- Validation evaluation
-- XGBoost and GraphSAGE comparison
-- Bounded Cytoscape.js graph exploration
+The graph view can display XGBoost calibrated validation probabilities and stored Temporal GraphSAGE validation predictions. **GraphSAGE values in the public explorer are stored predictions, not live GraphSAGE inference.** They should not be assumed to be calibrated probabilities or directly compared with calibrated XGBoost probabilities.
 
-Graph predictions are research outputs, not live banking inference.
+A connection or flagged edge is not proof of fraud. The graph explorer does not expose individual ground-truth fraud labels.
 
-## 8. Explainable AI
+### Explainable AI: TreeSHAP
 
-TreeSHAP explanations were calculated for 943,289 validation
-transactions using 26 XGBoost features.
+The explainability workspace presents global and local TreeSHAP feature contributions for the selected XGBoost model.
 
-The implementation verifies prediction reproduction and SHAP
-additivity.
+- Global explanations summarise feature contributions across a set of predictions.
+- Local explanations help inspect feature contributions for selected examples.
+- SHAP values describe model behaviour under the chosen model and data setup.
 
-SHAP values describe model behaviour and do not establish causality.
+SHAP attribution is not causal evidence. A feature contribution does not prove why a transaction occurred or establish fraudulent intent.
 
-## 9. Running the Application
+### Global financial intelligence
 
-### Backend
+The Global Intelligence workspace displays public-source information in distinct layers. These sources retain their own definitions, geographic coverage and reporting periods; they are **not combined into a single fraud score**.
 
-Create and activate the main Python environment, install the
-requirements, and make sure the required model and prediction
-artifacts have been generated.
+| Source | What the platform displays | Interpretation |
+|---|---|---|
+| **UNODC** | Recorded fraud and cyber-related fraud statistics, country counts, rates per 100,000 population and historical series where available. | Recorded offences reported by national authorities are not a complete count of all fraud events and are not real-time transactions. Missing or suppressed observations are not treated as zero. |
+| **FBI IC3 (2025 report)** | Published top foreign complainant countries and reported international wire destinations included in the report. | A complainant's country does not necessarily identify where the crime occurred. Destination tables are limited to the countries reported. |
+| **ECB PAY** | Available half-yearly payment-fraud series for the value of fraudulent credit transfers sent by the payer's PSP, in EUR millions. | This is a payment-system value measure, not an offence count or a per-capita fraud rate. |
+| **INTERPOL** | Global financial-fraud threat-assessment context. | Qualitative global threat context, not a standardized country-level incident dataset. |
 
-    python -m venv .venv
-    source .venv/bin/activate
-    pip install -r requirements.txt
+The same workspace shows the actual Render hosting region, API health, required model-asset status and browser-measured API response time. Singapore refers to the Render hosting region, not the location of a fraud event.
 
-Start the API:
+Public country-level intelligence data is separate from the synthetic PaySim transaction-model dataset. It does not contain the 21 model-ready transaction features required by the scoring endpoint and is not substituted into the transaction-level model workflow.
+
+## Technology stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React, Vite, Tailwind CSS, Framer Motion, Lucide React |
+| Charts and visualisation | Apache ECharts, Cytoscape.js, globe.gl |
+| Backend API | Python, FastAPI, Uvicorn, Pydantic |
+| Data and storage | DuckDB, Parquet-based research and prediction artefacts |
+| Machine learning | XGBoost, scikit-learn, NumPy, SciPy, TreeSHAP |
+| Graph research | GraphSAGE, temporal transaction-network modelling |
+| Deployment | Docker multi-stage build, Render |
+| CI | GitHub Actions: backend compilation, frontend build, lint and Docker image build |
+
+## Architecture
+
+The production application is delivered as a single Docker web service:
+
+    FraudShield-AI/
+    ├── backend/
+    │   └── api/
+    │       ├── main.py
+    │       ├── public_intelligence.py
+    │       └── ecb_intelligence.py
+    ├── frontend/
+    │   ├── src/
+    │   │   ├── App.jsx
+    │   │   └── GlobalFraudIntelligencePage.jsx
+    │   └── public/
+    │       ├── data/
+    │       ├── financial-fraud-detection/
+    │       ├── graph-fraud-detection/
+    │       ├── explainable-fraud-detection/
+    │       └── paysim-research-methodology/
+    ├── deployment/
+    │   ├── assets/
+    │   └── assets-manifest.json
+    ├── Dockerfile
+    ├── render.yaml
+    └── README.md
+
+**Request flow**
+
+    Browser
+       |
+       v
+    React + Vite frontend
+       |
+       | same-origin HTTP requests
+       v
+    FastAPI application
+       |
+       +--> Model and calibration assets
+       +--> Prediction / evaluation artefacts
+       +--> Graph and explainability artefacts
+       +--> Public intelligence data services
+
+The Dockerfile builds the React frontend in a Node.js stage and copies the resulting static assets into the Python runtime image. FastAPI serves the frontend and API from the same public web service.
+
+## Run locally
+
+### Prerequisites
+
+- Python 3.12
+- Node.js 22 or compatible current LTS release
+- npm
+- Git
+
+Docker is optional for local development. The production deployment uses the repository's Dockerfile.
+
+### 1. Clone the repository
+
+    git clone https://github.com/gagankaushik07/FraudShield-AI.git
+    cd FraudShield-AI
+
+The deployment bundle includes selected model and demo assets under **deployment/assets/**. The full raw and processed research datasets are not included.
+
+### 2. Create the Python environment
+
+Linux / WSL:
+
+    python3.12 -m venv .venv-render
+    source .venv-render/bin/activate
+    python -m pip install --upgrade pip
+    pip install -r backend/requirements-render.lock
+
+### 3. Configure and start the backend
+
+    export FRAUDSHIELD_ENV=development
+    export FRAUDSHIELD_GRAPH_ID_SECRET="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
+    export FRAUDSHIELD_DUCKDB_MEMORY_LIMIT=128MB
+    export FRAUDSHIELD_DUCKDB_THREADS=1
 
     uvicorn backend.api.main:app --host 0.0.0.0 --port 8000
 
-API documentation:
+Backend endpoints:
 
-    http://localhost:8000/docs
+- Health: http://localhost:8000/api/health
+- Interactive API documentation: http://localhost:8000/docs
 
-### Frontend
+### 4. Install and start the frontend
 
-Use a Linux-native Node.js LTS installation.
+Open a second terminal:
 
-    cd frontend
-    npm install
+    cd FraudShield-AI/frontend
+    npm ci
     npm run dev -- --host 0.0.0.0
 
-Frontend:
+Open http://localhost:5173 in your browser. The Vite development server proxies **/api** requests to the FastAPI service on port 8000.
 
-    http://localhost:5173
+### 5. Build and lint
 
-Production build:
-
+    cd frontend
     npm run build
+    npm run lint
 
-## 10. Required Artifacts
+The frontend lint command may report existing warnings; review the output and distinguish warnings from errors.
 
-The backend expects generated model and research artifacts,
-including:
+## API reference
 
-- XGBoost model checkpoint
-- Platt calibration artifact
-- Final evaluation report
-- Validation and test prediction files
-- Global and local SHAP outputs
-- Validation graph edge stores
-- GraphSAGE validation predictions
+The complete interactive schema is available at the live [Swagger UI](https://fraudshield-ai-dq52.onrender.com/docs).
 
-Large datasets, generated predictions and model artifacts are
-intentionally excluded from the source repository.
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | /api/health | Backend and required-asset health |
+| GET | /api/v1/overview | Held-out evaluation overview |
+| GET | /api/v1/model | Selected model metadata and policy |
+| GET | /api/v1/metrics | Aggregate evaluation metrics |
+| GET | /api/v1/transactions | Bounded, filterable test prediction records |
+| GET | /api/v1/transactions/{test_row_index} | One test prediction record |
+| POST | /api/v1/score | Score a supplied model-ready feature vector |
+| GET | /api/v1/explainability/global | Global TreeSHAP summary |
+| GET | /api/v1/explainability/local | Bounded local TreeSHAP examples |
+| GET | /api/v1/graph/summary | Graph asset and model summary |
+| GET | /api/v1/graph/network | Bounded, risk-ranked graph response |
+| GET | /api/v1/intelligence/coverage | Public intelligence country/year coverage |
+| GET | /api/v1/intelligence/countries | Country-level intelligence data |
+| GET | /api/v1/intelligence/countries/{iso3} | Country profile and historical indicators |
+| GET | /api/v1/intelligence/ecb/payment-fraud | ECB payment-fraud series |
 
-They must be generated or obtained through the documented
-research workflow before running all application features.
+The scoring endpoint expects the complete set of **21 numeric, model-ready features plus a transaction type**. It does not derive account history or temporal features from raw banking events. Use the API documentation for the request schema and validation rules.
 
-## 11. Research Roadmap
+## SEO and public research pages
 
-1. Complete repository and experiment documentation.
-2. Integrate IEEE-CIS as an independent benchmark.
-3. Extend graph research using Elliptic++.
-4. Develop fraud victim-assistance workflows.
-5. Improve graph investigation and suspicious-path exploration.
-6. Improve API security and input validation.
-7. Add model monitoring and deployment automation.
-8. Publish the research demonstration.
-9. Prepare a conference manuscript and capstone presentation.
+The current development build includes static, independently addressable research pages:
 
-## 12. Responsible Use
+- Financial fraud detection: /financial-fraud-detection/
+- GraphSAGE fraud detection: /graph-fraud-detection/
+- Explainable AI: /explainable-fraud-detection/
+- PaySim methodology: /paysim-research-methodology/
 
-FraudShield AI is an academic research prototype.
+The pages are served as static HTML and have individual titles, descriptions, canonical URLs, WebPage structured data and crawlable links between related topics. They are included in the published sitemap:
 
-It must not be used as the sole basis for financial decisions,
-account blocking, fraud accusations, or recovery promises.
+- [AI Financial Fraud Detection](https://fraudshield-ai-dq52.onrender.com/financial-fraud-detection/)
+- [GraphSAGE Fraud Detection](https://fraudshield-ai-dq52.onrender.com/graph-fraud-detection/)
+- [Explainable AI for Fraud Detection](https://fraudshield-ai-dq52.onrender.com/explainable-fraud-detection/)
+- [PaySim Research Methodology](https://fraudshield-ai-dq52.onrender.com/paysim-research-methodology/)
 
-The project does not currently integrate with real financial
-institutions or payment networks.
+The website's crawler files are:
 
-Do not submit actual banking passwords, PINs, OTPs, or other
-sensitive financial credentials.
+- Robots rules: https://fraudshield-ai-dq52.onrender.com/robots.txt
+- XML sitemap: https://fraudshield-ai-dq52.onrender.com/sitemap.xml
 
-## 13. License
+## Deployment
 
-A project license will be added after reviewing the licensing
-and redistribution conditions of the included code, datasets,
-and third-party components.
+The repository includes a Render Blueprint and a multi-stage Dockerfile.
+
+Current Render configuration:
+
+- Service type: Docker web service
+- Plan: Free
+- Region: Singapore
+- Health check: /api/health
+- Automatic deployment: disabled
+- Graph identifier secret: generated by Render
+- DuckDB memory limit: 128 MB
+- DuckDB threads: 1
+
+To build the image locally:
+
+    docker build -t fraudshield-ai .
+
+To deploy a release, use the Render dashboard and deploy the approved Git commit. Automatic deployment is disabled in the Blueprint, so a Git push alone does not publish a new version.
+
+The Render free service may spin down after inactivity, so the first request after a period without traffic can be delayed. The application assets are included in the Docker image; do not rely on the container filesystem for persistent user-generated data.
+
+## Responsible use and limitations
+
+- This is a research and educational demonstration, not a production banking or payment security product.
+- The core transaction model uses synthetic PaySim data, not live customer transactions.
+- Public-source country statistics are separate from the synthetic transaction model.
+- Model scores are estimates and must not be described as confirmed fraud.
+- Graph relationships and model flags do not establish a person's intent or wrongdoing.
+- GraphSAGE outputs in the public graph explorer are stored validation predictions, not live inference.
+- Graph model scores are not necessarily calibrated probabilities.
+- SHAP contributions describe model behaviour; they do not prove causation.
+- Public transaction and graph responses withhold individual ground-truth labels.
+- Graph node and edge identifiers are pseudonymized for the public demo.
+- Investigation notes and statuses are temporary browser-side state, not persistent case records.
+- The current demo has no user login, personal account dashboard or live bank/payment-provider connection.
+- Do not enter passwords, PINs, OTPs, card numbers, bank credentials or other sensitive financial information.
+- Do not use this research demo alone to block accounts, accuse people or make financial decisions.
+
+For an actual cyber-financial fraud incident in India, contact the bank through its official channel and use the Government of India's [National Cyber Crime Reporting Portal](https://cybercrime.gov.in/). The portal lists **1930** for reporting financial cyber fraud.
+
+## Contributing and research use
+
+This repository is an evolving academic and engineering project. Contributions should preserve reproducibility, avoid data leakage between temporal partitions, document dataset provenance and keep model limitations explicit.
+
+Before submitting a change:
+
+1. Explain the research or engineering motivation.
+2. Identify data, model, API or frontend components affected.
+3. Keep secrets and sensitive data out of commits.
+4. Run the relevant tests, frontend build and lint checks.
+5. Document changes to evaluation methodology and public API behaviour.
+
+## Project links
+
+- **Live application:** https://fraudshield-ai-dq52.onrender.com/
+- **GitHub repository:** https://github.com/gagankaushik07/FraudShield-AI
+- **API documentation:** https://fraudshield-ai-dq52.onrender.com/docs
+- **API health:** https://fraudshield-ai-dq52.onrender.com/api/health
+- **Google sitemap:** https://fraudshield-ai-dq52.onrender.com/sitemap.xml
 
 ---
 
-Developed as an academic AI and Data Science research project.
-
-**FraudShield AI — Detect. Investigate. Protect.**
+<p align="center">
+  <strong>FraudShield AI</strong>
+  <br />
+  Detect · Investigate · Explain
+  <br />
+  <sub>Academic AI and Data Science research project.</sub>
+</p>

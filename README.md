@@ -209,7 +209,7 @@ To publish a new version, push the approved changes to the configured branch and
 - No bank, payment processor or live account is connected.
 - The public transaction and graph explorers withhold individual ground-truth labels.
 - Graph IDs are pseudonymized for the public demo; this is not a substitute for a production privacy architecture.
-- Investigation statuses and notes are temporary browser-session state and are not saved to a backend.
+- Investigation statuses and notes are temporary in-memory page state; they are cleared when leaving the page or reloading and are not saved to a backend.
 - The scoring endpoint requires model-ready engineered features; it does not transform raw transaction histories.
 - Model scores are estimates, not confirmed fraud outcomes.
 - Do not submit passwords, PINs, OTPs, card numbers or other sensitive financial credentials.

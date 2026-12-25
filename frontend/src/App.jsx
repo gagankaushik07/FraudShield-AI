@@ -32,6 +32,7 @@ import {
 import "./App.css";
 import "./design-system.css";
 import "./premium-redesign.css";
+import "./product-ui.css";
 
 const api = axios.create({ baseURL: "/" });
 
@@ -159,6 +160,10 @@ function OverviewPage({ overview, model, shap, navigate }) {
   const calibrated = metrics.platt_calibrated || {};
   const prevalence = metrics.fraud_prevalence;
   const bins = calibrated.reliability_bins || [];
+  const threshold = operating.threshold ?? model?.threshold_policy?.threshold;
+  const thresholdLabel = Number.isFinite(Number(threshold))
+    ? Number(threshold).toFixed(6)
+    : "Not available";
 
   const reliabilityOption = useMemo(() => ({
     backgroundColor: "transparent",
@@ -166,26 +171,26 @@ function OverviewPage({ overview, model, shap, navigate }) {
     legend: {
       top: 0,
       right: 4,
-      textStyle: { color: "#94a3b8", fontSize: 11 },
+      textStyle: { color: "#61747e", fontSize: 11 },
     },
-    grid: { left: 48, right: 18, top: 38, bottom: 36 },
+    grid: { left: 48, right: 18, top: 42, bottom: 36 },
     xAxis: {
       type: "category",
-      data: bins.map((_, index) => `Bin ${index + 1}`),
-      axisLine: { lineStyle: { color: "#263449" } },
-      axisLabel: { color: "#8190a7", fontSize: 10 },
+      data: bins.map((_, index) => "Bin " + (index + 1)),
+      axisLine: { lineStyle: { color: "#dce5e8" } },
+      axisLabel: { color: "#71848d", fontSize: 10 },
       axisTick: { show: false },
     },
     yAxis: {
       type: "value",
       name: "Fraud rate (%)",
-      nameTextStyle: { color: "#8190a7", fontSize: 10 },
+      nameTextStyle: { color: "#71848d", fontSize: 10 },
       axisLabel: {
-        color: "#8190a7",
+        color: "#71848d",
         fontSize: 10,
         formatter: "{value}%",
       },
-      splitLine: { lineStyle: { color: "#1b293b", type: "dashed" } },
+      splitLine: { lineStyle: { color: "#e7edef", type: "dashed" } },
     },
     series: [
       {
@@ -193,20 +198,20 @@ function OverviewPage({ overview, model, shap, navigate }) {
         type: "line",
         smooth: true,
         symbol: "circle",
-        symbolSize: 5,
+        symbolSize: 6,
         data: bins.map((bin) => Number(bin.mean_prediction || 0) * 100),
-        lineStyle: { width: 2, color: "#27c7e7" },
-        itemStyle: { color: "#27c7e7" },
+        lineStyle: { width: 3, color: "#087f76" },
+        itemStyle: { color: "#087f76" },
       },
       {
         name: "Observed fraud rate",
         type: "line",
         smooth: true,
         symbol: "circle",
-        symbolSize: 5,
+        symbolSize: 6,
         data: bins.map((bin) => Number(bin.observed_fraud_rate || 0) * 100),
-        lineStyle: { width: 2, color: "#a78bfa" },
-        itemStyle: { color: "#a78bfa" },
+        lineStyle: { width: 3, color: "#8876d8" },
+        itemStyle: { color: "#8876d8" },
       },
     ],
   }), [bins]);
@@ -217,81 +222,143 @@ function OverviewPage({ overview, model, shap, navigate }) {
     legend: {
       bottom: 0,
       left: "center",
-      textStyle: { color: "#94a3b8", fontSize: 11 },
+      textStyle: { color: "#61747e", fontSize: 11 },
       itemWidth: 9,
       itemHeight: 9,
     },
     series: [{
       type: "pie",
-      radius: ["59%", "78%"],
+      radius: ["62%", "82%"],
       center: ["50%", "43%"],
       avoidLabelOverlap: true,
       label: { show: false },
       data: [
-        { value: metrics.fraud_cases || 0, name: "Fraud", itemStyle: { color: "#f05d76" } },
-        { value: metrics.legitimate_cases || 0, name: "Legitimate", itemStyle: { color: "#26c6a3" } },
+        { value: metrics.fraud_cases || 0, name: "Fraud", itemStyle: { color: "#d65b70" } },
+        { value: metrics.legitimate_cases || 0, name: "Legitimate", itemStyle: { color: "#0b987e" } },
       ],
     }],
   }), [metrics.fraud_cases, metrics.legitimate_cases]);
 
   return (
-    <div className="page-content">
-      <div className="page-intro">
-        <div>
-          <div className="eyebrow"><span className="eyebrow-dot" /> FINAL HELD-OUT TEST</div>
-          <h2>Detection control center</h2>
-          <p>Monitoring results from the selected XGBoost model and frozen decision policy.</p>
+    <div className="page-content dashboard-page">
+      <section className="dashboard-hero">
+        <div className="dashboard-hero-copy">
+          <div className="dashboard-eyebrow">
+            <span className="dashboard-eyebrow-dot" />
+            FINANCIAL CRIME INTELLIGENCE
+            <span className="dashboard-eyebrow-separator">/</span>
+            PAYSIM RESEARCH SANDBOX
+          </div>
+          <h2>See the risk.<br /><span>Understand the signal.</span></h2>
+          <p>
+            A research workspace for retrospective transaction-risk analysis,
+            model explainability and financial network investigation.
+          </p>
+          <div className="dashboard-hero-actions">
+            <button className="dashboard-action-primary" onClick={() => navigate("transactions")}>
+              Explore transactions <ArrowLeftRight size={16} />
+            </button>
+            <button className="dashboard-action-secondary" onClick={() => navigate("graph")}>
+              Open network graph <Network size={16} />
+            </button>
+          </div>
         </div>
-        <button className="button-secondary" onClick={() => navigate("model")}>
-          Model details <ChevronRight size={15} />
-        </button>
+        <aside className="dashboard-model-card">
+          <div className="dashboard-model-card-top">
+            <span className="dashboard-model-icon"><ShieldCheck size={19} /></span>
+            <span className="dashboard-model-status"><i /> MODEL SELECTED</span>
+          </div>
+          <span className="dashboard-model-label">PRIMARY DETECTION MODEL</span>
+          <strong className="dashboard-model-name">XGBoost <span>η = 0.05</span></strong>
+          <div className="dashboard-model-divider" />
+          <div className="dashboard-model-stat">
+            <span>Frozen threshold</span>
+            <strong>{thresholdLabel}</strong>
+          </div>
+          <div className="dashboard-model-stat">
+            <span>Calibration</span>
+            <strong>Platt scaling</strong>
+          </div>
+          <div className="dashboard-model-foot">
+            <CheckCircle2 size={14} /> Threshold selected on validation data
+          </div>
+        </aside>
+      </section>
+
+      <section className="dashboard-provenance" aria-label="Dataset provenance">
+        <div>
+          <span className="provenance-icon"><Database size={16} /></span>
+          <div><small>DATA SOURCE</small><strong>PaySim synthetic transactions</strong></div>
+        </div>
+        <div>
+          <span className="provenance-icon"><Target size={16} /></span>
+          <div><small>EVALUATION</small><strong>Chronological held-out test</strong></div>
+        </div>
+        <div>
+          <span className="provenance-icon"><Network size={16} /></span>
+          <div><small>GRAPH RESEARCH</small><strong>Temporal GraphSAGE predictions</strong></div>
+        </div>
+        <div>
+          <span className="provenance-icon"><LockKeyhole size={16} /></span>
+          <div><small>PUBLIC VIEW</small><strong>Individual labels withheld</strong></div>
+        </div>
+      </section>
+
+      <div className="dashboard-section-heading">
+        <div>
+          <span className="section-overline">HELD-OUT EVALUATION</span>
+          <h3>Model performance at a glance</h3>
+          <p>Aggregate test metrics from the frozen evaluation policy.</p>
+        </div>
+        <span className="dataset-size-chip">{number(metrics.test_rows)} TEST TRANSACTIONS</span>
       </div>
 
-      <div className="metric-grid">
+      <div className="metric-grid dashboard-metric-grid">
         <MetricCard
           icon={Database}
           label="Transactions evaluated"
           value={number(metrics.test_rows)}
-          detail="Final test dataset"
+          detail="Final chronological test split"
           accent="cyan"
         />
         <MetricCard
           icon={ShieldAlert}
-          label="Known fraud cases"
+          label="Fraud cases in test set"
           value={number(metrics.fraud_cases)}
-          detail={`Prevalence ${percent(prevalence)}`}
+          detail={"Aggregate prevalence " + percent(prevalence, 4)}
           accent="rose"
         />
         <MetricCard
           icon={Target}
           label="Precision"
           value={percent(operating.precision)}
-          detail={`${number(operating.true_positives)} true alerts`}
+          detail={number(operating.true_positives) + " true alerts at frozen threshold"}
           accent="violet"
         />
         <MetricCard
           icon={Activity}
           label="Recall"
           value={percent(operating.recall)}
-          detail={`${number(operating.false_negatives)} missed fraud cases`}
+          detail={number(operating.false_negatives) + " missed cases in held-out evaluation"}
           accent="amber"
         />
       </div>
 
-      <div className="content-grid content-grid-main">
+      <div className="content-grid content-grid-main dashboard-chart-grid">
         <Panel
           title="Calibration reliability"
-          subtitle="Predicted probability versus observed fraud rate across 15 test-set bins."
-          action={<span className="panel-tag">15 BINS</span>}
+          subtitle="Mean predicted probability compared with observed fraud rate across 15 test-set bins."
+          action={<span className="panel-tag">15 CALIBRATION BINS</span>}
+          className="dashboard-chart-panel"
         >
           {bins.length > 0 ? (
             <ReactECharts
               option={reliabilityOption}
-              style={{ height: 285, width: "100%" }}
+              style={{ height: 310, width: "100%" }}
               notMerge
             />
           ) : (
-            <EmptyState title="No reliability data" detail="The API did not return calibration bins." />
+            <EmptyState title="No reliability data" detail="The evaluation API did not return calibration bins." />
           )}
           <div className="chart-footnote">
             <span><i className="legend-dot cyan" /> Mean prediction</span>
@@ -301,15 +368,16 @@ function OverviewPage({ overview, model, shap, navigate }) {
 
         <Panel
           title="Test-set composition"
-          subtitle="Ground-truth class distribution."
-          action={<span className="panel-tag">955,744 ROWS</span>}
+          subtitle="Aggregate evaluation labels; individual labels are not exposed in the public explorer."
+          action={<span className="panel-tag">CLASS BALANCE</span>}
+          className="dashboard-chart-panel composition-panel"
         >
           <div className="donut-wrap">
             {metrics.test_rows ? (
               <>
-                <ReactECharts option={classOption} style={{ height: 235, width: "100%" }} notMerge />
+                <ReactECharts option={classOption} style={{ height: 250, width: "100%" }} notMerge />
                 <div className="donut-center">
-                  <strong>{percent(prevalence)}</strong>
+                  <strong>{percent(prevalence, 3)}</strong>
                   <span>fraud prevalence</span>
                 </div>
               </>
@@ -318,20 +386,24 @@ function OverviewPage({ overview, model, shap, navigate }) {
             )}
           </div>
           <div className="class-legend">
-            <div><span className="legend-dot rose" /> Fraud <strong>{number(metrics.fraud_cases)}</strong></div>
+            <div><span className="legend-dot rose" /> Fraud cases <strong>{number(metrics.fraud_cases)}</strong></div>
             <div><span className="legend-dot green" /> Legitimate <strong>{number(metrics.legitimate_cases)}</strong></div>
           </div>
         </Panel>
       </div>
 
-      <div className="content-grid content-grid-lower">
-        <Panel title="Frozen operating point" subtitle="Threshold selected on validation steps 351–377, before test evaluation.">
-          <div className="threshold-row">
+      <div className="content-grid content-grid-lower dashboard-lower-grid">
+        <Panel
+          title="Frozen decision policy"
+          subtitle="The operating threshold was selected on validation steps 351–377 and frozen before test evaluation."
+          action={<span className="status-chip status-frozen"><CheckCircle2 size={13} /> FROZEN</span>}
+        >
+          <div className="threshold-row dashboard-threshold-row">
             <div>
-              <span className="small-label">Decision threshold</span>
-              <strong className="threshold-value">{Number(operating.threshold ?? model?.threshold_policy?.threshold).toFixed(6)}</strong>
+              <span className="small-label">Platt-calibrated threshold</span>
+              <strong className="threshold-value">{thresholdLabel}</strong>
             </div>
-            <span className="status-chip status-frozen"><CheckCircle2 size={13} /> FROZEN</span>
+            <span className="policy-lock"><LockKeyhole size={17} /></span>
           </div>
           <div className="operating-grid">
             <div><span>F1 score</span><strong>{percent(operating.f1)}</strong></div>
@@ -339,39 +411,47 @@ function OverviewPage({ overview, model, shap, navigate }) {
             <div><span>False positives</span><strong>{number(operating.false_positives)}</strong></div>
             <div><span>True negatives</span><strong>{number(operating.true_negatives)}</strong></div>
             <div><span>False negatives</span><strong>{number(operating.false_negatives)}</strong></div>
-            <div><span>PR-AUC</span><strong>{Number(calibrated.average_precision_pr_auc || 0).toFixed(4)}</strong></div>
+            <div><span>PR-AUC</span><strong>{Number(calibrated.average_precision_pr_auc || 0).toFixed(5)}</strong></div>
           </div>
         </Panel>
 
-        <Panel title="Model performance" subtitle="Final test metrics for the selected model.">
+        <Panel
+          title="Detection model quality"
+          subtitle="Ranking and probability-quality metrics on the final held-out test split."
+          action={<span className="panel-tag">XGBOOST + PLATT</span>}
+        >
           <div className="performance-item">
             <div><span>ROC-AUC</span><strong>{Number(calibrated.roc_auc || 0).toFixed(5)}</strong></div>
-            <div className="performance-track"><i style={{ width: `${(calibrated.roc_auc || 0) * 100}%` }} /></div>
+            <div className="performance-track"><i style={{ width: (Number(calibrated.roc_auc || 0) * 100) + "%" }} /></div>
           </div>
           <div className="performance-item">
             <div><span>PR-AUC</span><strong>{Number(calibrated.average_precision_pr_auc || 0).toFixed(5)}</strong></div>
-            <div className="performance-track"><i className="violet-fill" style={{ width: `${(calibrated.average_precision_pr_auc || 0) * 100}%` }} /></div>
+            <div className="performance-track"><i className="violet-fill" style={{ width: (Number(calibrated.average_precision_pr_auc || 0) * 100) + "%" }} /></div>
           </div>
           <div className="performance-item">
             <div><span>Brier score</span><strong>{Number(calibrated.brier_score || 0).toFixed(6)}</strong></div>
-            <div className="performance-track"><i className="green-fill" style={{ width: `${Math.min((1 - (calibrated.brier_score || 0)) * 100, 100)}%` }} /></div>
+            <div className="performance-track"><i className="green-fill" style={{ width: (Math.min((1 - Number(calibrated.brier_score || 0)) * 100, 100)) + "%" }} /></div>
           </div>
           <div className="model-mini-footer">
             <span><Cpu size={14} /> XGBoost eta 0.05</span>
-            <span>{model?.boosted_rounds || 175} boosted rounds</span>
+            <span>{model?.boosted_rounds || 175} boosting rounds</span>
           </div>
         </Panel>
       </div>
 
-      <div className="notice-bar">
-        <AlertTriangle size={17} />
+      <div className="research-disclaimer">
+        <span className="research-disclaimer-icon"><AlertTriangle size={18} /></span>
         <div>
-          <strong>Distribution shift detected</strong>
-          <span>
-            Test fraud prevalence is {percent(prevalence)}, substantially higher than the validation prevalence.
-            Calibration and operating performance may change under prevalence or concept drift.
-          </span>
+          <strong>Research results — not a live banking risk feed</strong>
+          <p>
+            FraudShield AI uses synthetic PaySim data and retrospective test predictions.
+            Individual ground-truth labels are withheld from this public interface.
+            Metrics describe this held-out experiment and are not a guarantee of real-world performance.
+          </p>
         </div>
+        <button className="research-disclaimer-link" onClick={() => navigate("model")}>
+          Evaluation policy <ChevronRight size={15} />
+        </button>
       </div>
     </div>
   );
@@ -441,7 +521,7 @@ function TransactionsPage({ rows, loading, filters, setFilters, onApply, onSelec
 
       <Panel
         title="Transaction records"
-        subtitle="Select a row to inspect its prediction and known dataset label."
+        subtitle="Select a record to inspect its model score and decision. Individual ground-truth labels are withheld from this public explorer."
         action={<span className="panel-tag">{number(rows.length)} RESULTS</span>}
       >
         {loading ? (
@@ -1116,8 +1196,7 @@ function GraphPage() {
           </div>
           <h2>Graph intelligence explorer</h2>
           <p>
-            Explore actual validation transactions, account relationships
-            and stored model-risk predictions.
+            Explore the validation transaction network through pseudonymized account nodes and stored model-risk predictions.
           </p>
         </div>
         <span className="status-chip status-research">
@@ -1846,9 +1925,7 @@ function InvestigationWorkbenchPage({ threshold }) {
         <div>
           <strong>Retrospective research environment</strong>
           <span>
-            These are synthetic held-out test records, not live banking
-            transactions. Ground-truth labels are available for evaluation
-            only and would not be available for a new transaction.
+            These are synthetic held-out test records, not live banking transactions. Individual ground-truth labels are withheld from this public workspace.
           </span>
         </div>
       </div>
@@ -2168,9 +2245,7 @@ function InvestigationWorkbenchPage({ threshold }) {
                 </div>
 
                 <p>
-                  Ground-truth labels are shown for evaluation. They are not
-                  inputs to the model decision and are unavailable for a new
-                  transaction.
+                  Individual ground-truth labels are withheld from the public interface. Review status and notes are temporary browser-session annotations.
                 </p>
               </section>
             </div>
@@ -2260,10 +2335,10 @@ export default function App() {
   const apiHealthy = health?.status === "healthy";
 
   return (
-    <div className="app-shell">
+    <div className="app-shell fs-app-shell">
       {sidebarOpen && <button className="mobile-backdrop" onClick={() => setSidebarOpen(false)} aria-label="Close menu" />}
 
-      <aside className={`sidebar ${sidebarOpen ? "sidebar-open" : ""}`}>
+      <aside className={`sidebar fs-sidebar ${sidebarOpen ? "sidebar-open" : ""}`}>
         <div className="brand">
           <div className="brand-mark"><Shield size={22} /></div>
           <div className="brand-copy">
@@ -2288,7 +2363,7 @@ export default function App() {
               return (
                 <button
                   key={item.id}
-                  className={`nav-item ${page === item.id ? "active" : ""}`}
+                  className={`nav-item ${page === item.id ? "active" : ""}`} aria-current={page === item.id ? "page" : undefined}
                   onClick={() => {
                     setPage(item.id);
                     setSidebarOpen(false);
@@ -2313,8 +2388,8 @@ export default function App() {
         </div>
       </aside>
 
-      <div className="main-shell">
-        <header className="topbar">
+      <div className="main-shell fs-main-shell">
+        <header className="topbar fs-topbar">
           <div className="topbar-left">
             <button className="mobile-menu icon-button" onClick={() => setSidebarOpen(true)}><Menu size={20} /></button>
             <div className="breadcrumb">Workspace <ChevronRight size={13} /> <strong>{currentMeta.title}</strong></div>
@@ -2332,8 +2407,8 @@ export default function App() {
           </div>
         </header>
 
-        <main className="main-content">
-          <div className="page-heading">
+        <main className="main-content fs-main-content">
+          <div className="page-heading fs-page-heading">
             <div>
               <span className="heading-kicker">RISK INTELLIGENCE / RETROSPECTIVE SANDBOX</span>
               <h1>{currentMeta.title}</h1>
@@ -2381,7 +2456,7 @@ export default function App() {
           {page === "model" && <ModelPage model={model} overview={overview} />}
         </main>
 
-        <footer className="app-footer">
+        <footer className="app-footer fs-footer">
           <span><Shield size={13} /> FRAUDSHIELD AI</span>
           <span>Retrospective analytics <i /> API-powered intelligence workspace</span>
         </footer>

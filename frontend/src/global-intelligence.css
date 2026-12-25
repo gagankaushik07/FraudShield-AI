@@ -243,3 +243,65 @@
   .gfi-ic3-columns { grid-template-columns:minmax(0,1fr); }
   .gfi-interpol-stat-grid { grid-template-columns:1fr; }
 }
+
+
+
+/* Consolidated country selector, infrastructure status and source profiles */
+.gfi-select-wrap {
+  display:flex; align-items:center; gap:8px; min-width:0; min-height:35px; padding:0 9px;
+  color:#71baff; background:#0a1830; border:1px solid #263e66; border-radius:7px;
+}
+.gfi-select-wrap:focus-within { border-color:#579fe9; box-shadow:0 0 0 2px rgba(87,159,233,.13); }
+.gfi-select-wrap svg { flex:0 0 auto; }
+.gfi-select-wrap select {
+  width:100%; min-width:0; height:33px; padding:0; color:#dceaff; background:transparent;
+  border:0; outline:0; font-size:8px;
+}
+.gfi-select-wrap select option, .gfi-control-group select option { color:#e4efff; background:#0b1730; }
+.gfi-control-group select:disabled { opacity:.5; cursor:not-allowed; }
+.gfi-infrastructure-strip {
+  padding:12px 14px; background:linear-gradient(135deg,#0b182e,#0a1427);
+  border:1px solid #2b4268; border-radius:10px;
+}
+.gfi-infrastructure-header { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; }
+.gfi-infrastructure-header h3 { margin:5px 0 3px; color:#e4efff; font-size:12px; font-weight:850; }
+.gfi-infrastructure-header p { margin:0; color:#8199bc; font-size:7px; line-height:1.6; }
+.gfi-infrastructure-header button {
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; padding:7px 9px;
+  color:#a8d7ff; background:rgba(51,110,180,.14); border:1px solid rgba(87,149,213,.28);
+  border-radius:6px; font-size:7px; font-weight:850; cursor:pointer;
+}
+.gfi-infrastructure-header button:disabled { opacity:.6; cursor:wait; }
+.gfi-infrastructure-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:12px; }
+.gfi-infrastructure-metrics > div {
+  min-width:0; display:flex; flex-direction:column; gap:4px; padding:9px;
+  background:rgba(40,78,133,.12); border:1px solid rgba(84,130,191,.18); border-radius:7px;
+}
+.gfi-infrastructure-metrics span { color:#7894bc; font-size:6px; font-weight:900; letter-spacing:.09em; }
+.gfi-infrastructure-metrics strong { color:#c9e4ff; font-size:13px; font-weight:900; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.gfi-infrastructure-metrics strong.healthy { color:#93d7ff; }
+.gfi-infrastructure-metrics strong.degraded { color:#e8c18d; }
+.gfi-infrastructure-metrics strong.unreachable { color:#e8a1ad; }
+.gfi-infrastructure-metrics small { color:#778eaf; font-size:6px; line-height:1.45; }
+.gfi-infrastructure-foot { display:flex; flex-wrap:wrap; gap:7px 15px; margin-top:9px; }
+.gfi-infrastructure-foot span { display:inline-flex; align-items:center; gap:5px; color:#849dbc; font-size:6px; }
+.gfi-infrastructure-foot svg { color:#70bfff; }
+.gfi-infrastructure-error { margin:8px 0 0; color:#e5b69d; font-size:7px; }
+.gfi-country-source-section { margin-top:10px; padding:9px; background:rgba(44,88,148,.09); border:1px solid rgba(83,131,197,.19); border-radius:8px; }
+.gfi-country-source-head { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.gfi-country-source-head a { display:inline-flex; align-items:center; gap:4px; color:#85c8ff; font-size:6px; font-weight:850; text-decoration:none; white-space:nowrap; }
+.gfi-country-source-metrics { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:9px; }
+.gfi-country-source-metrics > div { min-width:0; display:flex; flex-direction:column; gap:4px; }
+.gfi-country-source-metrics strong { color:#d8eaff; font-size:12px; font-weight:850; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+.gfi-country-source-metrics span { color:#8199bc; font-size:6px; line-height:1.5; }
+.gfi-country-source-section p { margin:8px 0 0; color:#778fb3; font-size:6px; line-height:1.6; }
+.gfi-country-table-wrap { max-height:460px; }
+@media (max-width:900px) {
+  .gfi-infrastructure-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:620px) {
+  .gfi-infrastructure-header { flex-direction:column; }
+  .gfi-infrastructure-header button { align-self:flex-start; }
+  .gfi-infrastructure-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .gfi-country-source-head { align-items:flex-start; flex-direction:column; }
+}

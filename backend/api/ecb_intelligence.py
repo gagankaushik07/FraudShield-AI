@@ -18,10 +18,14 @@ from urllib.request import Request, urlopen
 from urllib.parse import urlencode
 
 
-ECB_SERIES_URL = (
-    "https://data-api.ecb.europa.eu/service/data/PAY/"
-    "H.*.W0.CT0.1.F.N.EUR"
-)
+ECB_SERIES_BASE_URL = "https://data-api.ecb.europa.eu/service/data/PAY"
+
+# ECB PAY's SDMX dimensions are:
+# FREQ.REF_AREA.COUNT_AREA.TYP_TRNSCTN.RL_TRNSCTN.FRD_TYP.TRANSFORMATION.UNIT_MEASURE
+# The country series use explicit ISO-2 reference-area codes. The SDMX OR
+# operator (+) requests these country series together in one valid query.
+ECB_FREQUENCY = "H"
+ECB_SERIES_SUFFIX = "W0.CT0.1.F.N.EUR"
 ECB_DATASET_URL = "https://data.ecb.europa.eu/data/datasets/PAY"
 ECB_API_DOCS = "https://data.ecb.europa.eu/help/api/overview"
 CACHE_TTL_SECONDS = 6 * 60 * 60
@@ -60,12 +64,14 @@ def get_ecb_payment_fraud() -> dict:
         if _cache and now - _cache[0] < CACHE_TTL_SECONDS:
             return _cache[1]
 
+    reference_areas = "+".join(sorted(REF_AREA))
+    series_key = f"{ECB_FREQUENCY}.{reference_areas}.{ECB_SERIES_SUFFIX}"
     query = urlencode({
         "format": "csvdata",
         "lastNObservations": "1",
         "detail": "dataonly",
     })
-    url = ECB_SERIES_URL + "?" + query
+    url = f"{ECB_SERIES_BASE_URL}/{series_key}?{query}"
     request = Request(
         url,
         headers={

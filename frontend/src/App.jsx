@@ -2696,11 +2696,11 @@ export default function App() {
         </div>
 
         <div className="workspace-label">WORKSPACE</div>
-        <div className="workspace-selector">
+        <button type="button" className="workspace-selector soc-workspace-trigger" onClick={() => setGuideOpen(true)} aria-label="About the Fraud Operations research sandbox" title="About this research workspace">
           <div className="workspace-avatar">FS</div>
           <div><strong>Fraud Operations</strong><small>Retrospective sandbox</small></div>
           <ChevronDown size={15} />
-        </div>
+        </button>
 
         {["MONITOR", "INTELLIGENCE", "SYSTEM"].map((group) => (
           <div className="nav-group" key={group}>

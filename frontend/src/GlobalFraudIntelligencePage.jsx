@@ -211,17 +211,20 @@ export default function GlobalFraudIntelligencePage() {
 
   useEffect(() => {
     if (!countryFeatures.length || !mountRef.current) return undefined;
-    if (typeof window.Globe !== "function") {
-      setGlobeStatus("unavailable");
-      return undefined;
-    }
-
     let globe;
     let resizeObserver;
+    let script;
+    let active = true;
     const container = mountRef.current;
 
-    try {
-      globe = new window.Globe(container)
+    const createGlobe = () => {
+      if (!active) return;
+      if (typeof window.Globe !== "function") {
+        setGlobeStatus("unavailable");
+        return;
+      }
+      try {
+        globe = new window.Globe(container)
         .backgroundColor("#050817")
         .globeImageUrl(GLOBE_TEXTURE_URL)
         .backgroundImageUrl(SKY_TEXTURE_URL)
@@ -324,12 +327,34 @@ export default function GlobalFraudIntelligencePage() {
         resizeObserver = { disconnect: () => window.removeEventListener("resize", handleResize) };
       }
       setGlobeStatus("loading");
-    } catch (error) {
-      setGlobeStatus("unavailable");
-      setMapError(error.message || "The 3D globe could not be initialized.");
+      } catch (error) {
+        setGlobeStatus("unavailable");
+        setMapError(error.message || "The 3D globe could not be initialized.");
+      }
+    };
+
+    if (typeof window.Globe === "function") {
+      createGlobe();
+    } else {
+      script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js";
+      script.async = true;
+      script.onload = createGlobe;
+      script.onerror = () => {
+        if (active) {
+          setGlobeStatus("unavailable");
+          setMapError("The 3D globe renderer could not be downloaded from its CDN.");
+        }
+      };
+      document.head.appendChild(script);
     }
 
     return () => {
+      active = false;
+      if (script) {
+        script.onload = null;
+        script.onerror = null;
+      }
       resizeObserver?.disconnect();
       if (globe) {
         globe.pauseAnimation();

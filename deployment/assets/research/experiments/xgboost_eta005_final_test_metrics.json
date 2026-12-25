@@ -1,0 +1,150 @@
+{
+  "project": "FraudShield AI",
+  "experiment": "Final XGBoost held-out test evaluation",
+  "selected_model": "XGBoost eta 0.05",
+  "model_checkpoint": "artifacts/checkpoints/xgboost_eta_005.json",
+  "calibrator": "artifacts/calibration/xgboost_eta005_platt.joblib",
+  "boosted_rounds": 175,
+  "calibration_parameters": {
+    "method": "Platt scaling",
+    "coefficient": 1.213619111665793,
+    "intercept": -2.551708098155127
+  },
+  "threshold_policy": {
+    "threshold": 0.3937314150659141,
+    "source": "Validation steps 351-377",
+    "validation_threshold_selection_f1": 0.5720823798627003,
+    "frozen_before_test_evaluation": true,
+    "test_labels_used_for_threshold_selection": false
+  },
+  "test_metrics": {
+    "test_rows": 955744,
+    "fraud_cases": 4010,
+    "legitimate_cases": 951734,
+    "fraud_prevalence": 0.004195684199953125,
+    "raw_xgboost": {
+      "average_precision_pr_auc": 0.34046684093851765,
+      "roc_auc": 0.9765900988324412
+    },
+    "platt_calibrated": {
+      "average_precision_pr_auc": 0.34046684093851765,
+      "roc_auc": 0.9765900988324412,
+      "brier_score": 0.0038902796804904938,
+      "log_loss": 0.017040560021996498,
+      "expected_calibration_error_15_bins": 0.00048426375424027914,
+      "reliability_bins": [
+        {
+          "rows": 63717,
+          "mean_prediction": 2.0260532096472161e-07,
+          "observed_fraud_rate": 0.0
+        },
+        {
+          "rows": 63717,
+          "mean_prediction": 2.2000197930083232e-07,
+          "observed_fraud_rate": 0.0
+        },
+        {
+          "rows": 63717,
+          "mean_prediction": 2.2748128003513557e-07,
+          "observed_fraud_rate": 0.0
+        },
+        {
+          "rows": 63717,
+          "mean_prediction": 2.4510686102985346e-07,
+          "observed_fraud_rate": 0.0
+        },
+        {
+          "rows": 63716,
+          "mean_prediction": 2.8220938474987634e-07,
+          "observed_fraud_rate": 0.0
+        },
+        {
+          "rows": 63716,
+          "mean_prediction": 3.4073210031237977e-07,
+          "observed_fraud_rate": 0.0
+        },
+        {
+          "rows": 63716,
+          "mean_prediction": 4.5835236051061656e-07,
+          "observed_fraud_rate": 0.0
+        },
+        {
+          "rows": 63716,
+          "mean_prediction": 7.200092682069226e-07,
+          "observed_fraud_rate": 0.0
+        },
+        {
+          "rows": 63716,
+          "mean_prediction": 4.269949386070948e-06,
+          "observed_fraud_rate": 0.0
+        },
+        {
+          "rows": 63716,
+          "mean_prediction": 3.445991751505062e-05,
+          "observed_fraud_rate": 0.00021972502981982547
+        },
+        {
+          "rows": 63716,
+          "mean_prediction": 9.122332994593307e-05,
+          "observed_fraud_rate": 0.0005963965095109548
+        },
+        {
+          "rows": 63716,
+          "mean_prediction": 0.0001509943831479177,
+          "observed_fraud_rate": 0.0014282126938288656
+        },
+        {
+          "rows": 63716,
+          "mean_prediction": 0.0002303355431649834,
+          "observed_fraud_rate": 0.0021972502981982547
+        },
+        {
+          "rows": 63716,
+          "mean_prediction": 0.00035801794729195535,
+          "observed_fraud_rate": 0.002369891393056689
+        },
+        {
+          "rows": 63716,
+          "mean_prediction": 0.057434625923633575,
+          "observed_fraud_rate": 0.05612405047397828
+        }
+      ]
+    },
+    "primary_frozen_operating_point": {
+      "threshold": 0.3937314150659141,
+      "true_positives": 1709,
+      "false_positives": 2096,
+      "true_negatives": 949638,
+      "false_negatives": 2301,
+      "precision": 0.4491458607095926,
+      "recall": 0.4261845386533666,
+      "f1": 0.43736404350607805
+    },
+    "reference_0_5_threshold": {
+      "threshold": 0.5,
+      "true_positives": 1605,
+      "false_positives": 1916,
+      "true_negatives": 949818,
+      "false_negatives": 2405,
+      "precision": 0.455836410110764,
+      "recall": 0.4002493765586035,
+      "f1": 0.426238215376444
+    }
+  },
+  "prediction_artifact": "artifacts/predictions/xgboost_eta005_final_test_predictions.parquet",
+  "prediction_rows": 955744,
+  "inference_seconds": 2.037528207001742,
+  "test_data_policy": {
+    "test_used_for_training": false,
+    "test_used_for_calibration": false,
+    "test_used_for_threshold_selection": false,
+    "test_used_for_model_selection": false,
+    "threshold_changed_after_test": false
+  },
+  "limitations": [
+    "Test fraud prevalence differs substantially from validation prevalence.",
+    "Calibration performance may shift under prevalence or concept drift.",
+    "The test metrics are the final held-out assessment for this selected model and threshold.",
+    "Do not retune on test labels and continue reporting the same test set as an independent estimate."
+  ]
+}

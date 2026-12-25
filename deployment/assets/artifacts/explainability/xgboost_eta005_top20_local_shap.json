@@ -1,0 +1,1030 @@
+{
+  "project": "FraudShield AI",
+  "model": "XGBoost eta 0.05",
+  "method": "Native XGBoost TreeSHAP",
+  "example_selection": "Twenty highest predicted-risk validation transactions.",
+  "examples": [
+    {
+      "edge_id": 322051,
+      "step": 340,
+      "predicted_probability": 0.9968799352645874,
+      "raw_model_margin": 5.76676607131958,
+      "mean_baseline_value": -4.001964092254639,
+      "top_positive_contributions": [
+        {
+          "feature": "hour_of_day",
+          "shap_value": 3.667712926864624
+        },
+        {
+          "feature": "amount_log1p",
+          "shap_value": 2.999967575073242
+        },
+        {
+          "feature": "type_CASH_OUT",
+          "shap_value": 1.079068660736084
+        },
+        {
+          "feature": "type_PAYMENT",
+          "shap_value": 0.623161256313324
+        },
+        {
+          "feature": "hour_cos",
+          "shap_value": 0.4804297685623169
+        }
+      ],
+      "top_negative_contributions": [
+        {
+          "feature": "receiver_steps_since_last_activity",
+          "shap_value": -0.0359412282705307
+        },
+        {
+          "feature": "hour_sin",
+          "shap_value": -0.012839177623391151
+        },
+        {
+          "feature": "sender_steps_since_last_activity",
+          "shap_value": -0.0007115780026651919
+        },
+        {
+          "feature": "sender_prev_out_amount",
+          "shap_value": -5.685570795321837e-05
+        },
+        {
+          "feature": "sender_prev_avg_out_amount",
+          "shap_value": -3.436629049247131e-05
+        }
+      ]
+    },
+    {
+      "edge_id": 322053,
+      "step": 340,
+      "predicted_probability": 0.995731770992279,
+      "raw_model_margin": 5.45227575302124,
+      "mean_baseline_value": -4.001964092254639,
+      "top_positive_contributions": [
+        {
+          "feature": "hour_of_day",
+          "shap_value": 3.7322990894317627
+        },
+        {
+          "feature": "amount_log1p",
+          "shap_value": 2.7130939960479736
+        },
+        {
+          "feature": "type_CASH_OUT",
+          "shap_value": 2.014352798461914
+        },
+        {
+          "feature": "type_PAYMENT",
+          "shap_value": 0.6070406436920166
+        },
+        {
+          "feature": "hour_cos",
+          "shap_value": 0.35529792308807373
+        }
+      ],
+      "top_negative_contributions": [
+        {
+          "feature": "receiver_prev_in_count",
+          "shap_value": -0.45336711406707764
+        },
+        {
+          "feature": "receiver_prev_avg_in_amount",
+          "shap_value": -0.13090623915195465
+        },
+        {
+          "feature": "receiver_has_prior_activity",
+          "shap_value": -0.07086071372032166
+        },
+        {
+          "feature": "receiver_prev_in_amount",
+          "shap_value": -0.04312717169523239
+        },
+        {
+          "feature": "hour_sin",
+          "shap_value": -0.016168825328350067
+        }
+      ]
+    },
+    {
+      "edge_id": 322069,
+      "step": 342,
+      "predicted_probability": 0.9949905276298523,
+      "raw_model_margin": 5.291393756866455,
+      "mean_baseline_value": -4.001964092254639,
+      "top_positive_contributions": [
+        {
+          "feature": "hour_of_day",
+          "shap_value": 3.4187166690826416
+        },
+        {
+          "feature": "type_TRANSFER",
+          "shap_value": 1.7837594747543335
+        },
+        {
+          "feature": "hour_sin",
+          "shap_value": 1.7366901636123657
+        },
+        {
+          "feature": "type_PAYMENT",
+          "shap_value": 0.6560507416725159
+        },
+        {
+          "feature": "receiver_prev_in_amount",
+          "shap_value": 0.5247499346733093
+        }
+      ],
+      "top_negative_contributions": [
+        {
+          "feature": "type_CASH_OUT",
+          "shap_value": -0.5369865894317627
+        },
+        {
+          "feature": "receiver_steps_since_last_activity",
+          "shap_value": -0.006385927554219961
+        },
+        {
+          "feature": "sender_steps_since_last_activity",
+          "shap_value": -0.0007277490803971887
+        },
+        {
+          "feature": "sender_prev_out_amount",
+          "shap_value": -2.524816954974085e-05
+        },
+        {
+          "feature": "sender_prev_avg_out_amount",
+          "shap_value": -8.717181117390282e-06
+        }
+      ]
+    },
+    {
+      "edge_id": 322084,
+      "step": 343,
+      "predicted_probability": 0.9970236420631409,
+      "raw_model_margin": 5.814088344573975,
+      "mean_baseline_value": -4.001964092254639,
+      "top_positive_contributions": [
+        {
+          "feature": "hour_of_day",
+          "shap_value": 3.064418315887451
+        },
+        {
+          "feature": "amount_log1p",
+          "shap_value": 2.0388636589050293
+        },
+        {
+          "feature": "hour_sin",
+          "shap_value": 1.5252879858016968
+        },
+        {
+          "feature": "type_CASH_OUT",
+          "shap_value": 1.0475159883499146
+        },
+        {
+          "feature": "simulation_day",
+          "shap_value": 0.5306988954544067
+        }
+      ],
+      "top_negative_contributions": [
+        {
+          "feature": "receiver_steps_since_last_activity",
+          "shap_value": -0.043768975883722305
+        },
+        {
+          "feature": "type_TRANSFER",
+          "shap_value": -0.019212987273931503
+        },
+        {
+          "feature": "sender_steps_since_last_activity",
+          "shap_value": -0.0008151723304763436
+        },
+        {
+          "feature": "sender_prev_out_amount",
+          "shap_value": -1.9202223484171554e-05
+        },
+        {
+          "feature": "sender_prev_avg_out_amount",
+          "shap_value": -6.293371370702516e-06
+        }
+      ]
+    },
+    {
+      "edge_id": 322095,
+      "step": 344,
+      "predicted_probability": 0.9953976273536682,
+      "raw_model_margin": 5.376577854156494,
+      "mean_baseline_value": -4.001964092254639,
+      "top_positive_contributions": [
+        {
+          "feature": "hour_of_day",
+          "shap_value": 2.9083473682403564
+        },
+        {
+          "feature": "amount_log1p",
+          "shap_value": 2.437185049057007
+        },
+        {
+          "feature": "type_CASH_OUT",
+          "shap_value": 2.428844690322876
+        },
+        {
+          "feature": "hour_sin",
+          "shap_value": 1.2612570524215698
+        },
+        {
+          "feature": "receiver_steps_since_last_activity",
+          "shap_value": 0.7132278680801392
+        }
+      ],
+      "top_negative_contributions": [
+        {
+          "feature": "receiver_prev_in_amount",
+          "shap_value": -0.5971094369888306
+        },
+        {
+          "feature": "receiver_prev_in_count",
+          "shap_value": -0.4107302725315094
+        },
+        {
+          "feature": "receiver_prev_avg_in_amount",
+          "shap_value": -0.31802788376808167
+        },
+        {
+          "feature": "receiver_has_prior_activity",
+          "shap_value": -0.061461057513952255
+        },
+        {
+          "feature": "sender_steps_since_last_activity",
+          "shap_value": -0.0002570572542026639
+        }
+      ]
+    },
+    {
+      "edge_id": 724424,
+      "step": 363,
+      "predicted_probability": 0.9946891069412231,
+      "raw_model_margin": 5.232658863067627,
+      "mean_baseline_value": -4.001964092254639,
+      "top_positive_contributions": [
+        {
+          "feature": "hour_of_day",
+          "shap_value": 3.460861921310425
+        },
+        {
+          "feature": "amount_log1p",
+          "shap_value": 2.8503952026367188
+        },
+        {
+          "feature": "type_CASH_OUT",
+          "shap_value": 1.9932429790496826
+        },
+        {
+          "feature": "type_PAYMENT",
+          "shap_value": 0.6075670123100281
+        },
+        {
+          "feature": "hour_cos",
+          "shap_value": 0.3980875015258789
+        }
+      ],
+      "top_negative_contributions": [
+        {
+          "feature": "receiver_prev_in_count",
+          "shap_value": -0.42513471841812134
+        },
+        {
+          "feature": "hour_sin",
+          "shap_value": -0.16017691791057587
+        },
+        {
+          "feature": "receiver_prev_avg_in_amount",
+          "shap_value": -0.08014437556266785
+        },
+        {
+          "feature": "receiver_has_prior_activity",
+          "shap_value": -0.0714602917432785
+        },
+        {
+          "feature": "simulation_day",
+          "shap_value": -0.04140886291861534
+        }
+      ]
+    },
+    {
+      "edge_id": 724425,
+      "step": 363,
+      "predicted_probability": 0.9952231049537659,
+      "raw_model_margin": 5.339174747467041,
+      "mean_baseline_value": -4.001964092254639,
+      "top_positive_contributions": [
+        {
+          "feature": "hour_of_day",
+          "shap_value": 3.4253008365631104
+        },
+        {
+          "feature": "amount_log1p",
+          "shap_value": 2.8094518184661865
+        },
+        {
+          "feature": "type_CASH_OUT",
+          "shap_value": 1.9866793155670166
+        },
+        {
+          "feature": "type_PAYMENT",
+          "shap_value": 0.6092128753662109
+        },
+        {
+          "feature": "hour_cos",
+          "shap_value": 0.40193960070610046
+        }
+      ],
+      "top_negative_contributions": [
+        {
+          "feature": "receiver_prev_in_count",
+          "shap_value": -0.4169776737689972
+        },
+        {
+          "feature": "hour_sin",
+          "shap_value": -0.15297645330429077
+        },
+        {
+          "feature": "receiver_has_prior_activity",
+          "shap_value": -0.07148239761590958
+        },
+        {
+          "feature": "simulation_day",
+          "shap_value": -0.04527083784341812
+        },
+        {
+          "feature": "sender_steps_since_last_activity",
+          "shap_value": -0.00037217733915895224
+        }
+      ]
+    },
+    {
+      "edge_id": 724426,
+      "step": 363,
+      "predicted_probability": 0.9956069588661194,
+      "raw_model_margin": 5.4233174324035645,
+      "mean_baseline_value": -4.001964092254639,
+      "top_positive_contributions": [
+        {
+          "feature": "hour_of_day",
+          "shap_value": 3.443754196166992
+        },
+        {
+          "feature": "amount_log1p",
+          "shap_value": 2.764263391494751
+        },
+        {
+          "feature": "type_CASH_OUT",
+          "shap_value": 1.9830031394958496
+        },
+        {
+          "feature": "type_PAYMENT",
+          "shap_value": 0.6092981696128845
+        },
+        {
+          "feature": "hour_cos",
+          "shap_value": 0.4105931520462036
+        }
+      ],
+      "top_negative_contributions": [
+        {
+          "feature": "receiver_prev_in_count",
+          "shap_value": -0.4175931215286255
+        },
+        {
+          "feature": "hour_sin",
+          "shap_value": -0.14831697940826416
+        },
+        {
+          "feature": "receiver_has_prior_activity",
+          "shap_value": -0.07148239761590958
+        },
+        {
+          "feature": "simulation_day",
+          "shap_value": -0.054252129048109055
+        },
+        {
+          "feature": "sender_steps_since_last_activity",
+          "shap_value": -0.00037217733915895224
+        }
+      ]
+    },
+    {
+      "edge_id": 724430,
+      "step": 364,
+      "predicted_probability": 0.9965243935585022,
+      "raw_model_margin": 5.6585259437561035,
+      "mean_baseline_value": -4.001964092254639,
+      "top_positive_contributions": [
+        {
+          "feature": "hour_of_day",
+          "shap_value": 3.753058433532715
+        },
+        {
+          "feature": "amount_log1p",
+          "shap_value": 2.8206217288970947
+        },
+        {
+          "feature": "type_CASH_OUT",
+          "shap_value": 2.019188165664673
+        },
+        {
+          "feature": "type_PAYMENT",
+          "shap_value": 0.6066524386405945
+        },
+        {
+          "feature": "hour_cos",
+          "shap_value": 0.36842262744903564
+        }
+      ],
+      "top_negative_contributions": [
+        {
+          "feature": "receiver_prev_in_count",
+          "shap_value": -0.44913047552108765
+        },
+        {
+          "feature": "receiver_has_prior_activity",
+          "shap_value": -0.07092715799808502
+        },
+        {
+          "feature": "receiver_prev_avg_in_amount",
+          "shap_value": -0.045305658131837845
+        },
+        {
+          "feature": "receiver_prev_in_amount",
+          "shap_value": -0.044769346714019775
+        },
+        {
+          "feature": "hour_sin",
+          "shap_value": -0.01175025012344122
+        }
+      ]
+    },
+    {
+      "edge_id": 724435,
+      "step": 365,
+      "predicted_probability": 0.9967948794364929,
+      "raw_model_margin": 5.739777088165283,
+      "mean_baseline_value": -4.001964092254639,
+      "top_positive_contributions": [
+        {
+          "feature": "hour_of_day",
+          "shap_value": 3.733279228210449
+        },
+        {
+          "feature": "amount_log1p",
+          "shap_value": 2.7207510471343994
+        },
+        {
+          "feature": "type_CASH_OUT",
+          "shap_value": 2.007023334503174
+        },
+        {
+          "feature": "type_PAYMENT",
+          "shap_value": 0.6118674874305725
+        },
+        {
+          "feature": "hour_cos",
+          "shap_value": 0.36924728751182556
+        }
+      ],
+      "top_negative_contributions": [
+        {
+          "feature": "receiver_prev_in_count",
+          "shap_value": -0.4510737359523773
+        },
+        {
+          "feature": "receiver_has_prior_activity",
+          "shap_value": -0.07088282704353333
+        },
+        {
+          "feature": "receiver_prev_avg_in_amount",
+          "shap_value": -0.02347278781235218
+        },
+        {
+          "feature": "sender_steps_since_last_activity",
+          "shap_value": -0.00036025288864038885
+        },
+        {
+          "feature": "sender_prev_out_amount",
+          "shap_value": -5.620995580102317e-05
+        }
+      ]
+    },
+    {
+      "edge_id": 724441,
+      "step": 365,
+      "predicted_probability": 0.9957541227340698,
+      "raw_model_margin": 5.45754861831665,
+      "mean_baseline_value": -4.001964092254639,
+      "top_positive_contributions": [
+        {
+          "feature": "hour_of_day",
+          "shap_value": 3.747994899749756
+        },
+        {
+          "feature": "amount_log1p",
+          "shap_value": 2.5213210582733154
+        },
+        {
+          "feature": "type_CASH_OUT",
+          "shap_value": 2.062100410461426
+        },
+        {
+          "feature": "type_PAYMENT",
+          "shap_value": 0.6057546138763428
+        },
+        {
+          "feature": "receiver_steps_since_last_activity",
+          "shap_value": 0.39793363213539124
+        }
+      ],
+      "top_negative_contributions": [
+        {
+          "feature": "receiver_prev_in_count",
+          "shap_value": -0.45478057861328125
+        },
+        {
+          "feature": "receiver_prev_in_amount",
+          "shap_value": -0.3600713014602661
+        },
+        {
+          "feature": "receiver_prev_avg_in_amount",
+          "shap_value": -0.10654719918966293
+        },
+        {
+          "feature": "receiver_has_prior_activity",
+          "shap_value": -0.07087303698062897
+        },
+        {
+          "feature": "sender_steps_since_last_activity",
+          "shap_value": -0.00027473154477775097
+        }
+      ]
+    },
+    {
+      "edge_id": 724449,
+      "step": 366,
+      "predicted_probability": 0.99928879737854,
+      "raw_model_margin": 7.247899532318115,
+      "mean_baseline_value": -4.001964092254639,
+      "top_positive_contributions": [
+        {
+          "feature": "hour_of_day",
+          "shap_value": 3.7498557567596436
+        },
+        {
+          "feature": "amount_log1p",
+          "shap_value": 2.5691404342651367
+        },
+        {
+          "feature": "type_CASH_OUT",
+          "shap_value": 2.0526320934295654
+        },
+        {
+          "feature": "hour_sin",
+          "shap_value": 1.2131215333938599
+        },
+        {
+          "feature": "type_PAYMENT",
+          "shap_value": 0.6130606532096863
+        }
+      ],
+      "top_negative_contributions": [
+        {
+          "feature": "receiver_prev_in_count",
+          "shap_value": -0.43596458435058594
+        },
+        {
+          "feature": "receiver_has_prior_activity",
+          "shap_value": -0.07104033976793289
+        },
+        {
+          "feature": "sender_steps_since_last_activity",
+          "shap_value": -0.0003838951524812728
+        },
+        {
+          "feature": "sender_prev_out_amount",
+          "shap_value": -5.620995580102317e-05
+        },
+        {
+          "feature": "sender_prev_avg_out_amount",
+          "shap_value": -3.436629049247131e-05
+        }
+      ]
+    },
+    {
+      "edge_id": 724450,
+      "step": 366,
+      "predicted_probability": 0.998748779296875,
+      "raw_model_margin": 6.682443141937256,
+      "mean_baseline_value": -4.001964092254639,
+      "top_positive_contributions": [
+        {
+          "feature": "hour_of_day",
+          "shap_value": 3.780789852142334
+        },
+        {
+          "feature": "amount_log1p",
+          "shap_value": 2.725966453552246
+        },
+        {
+          "feature": "type_CASH_OUT",
+          "shap_value": 2.0535433292388916
+        },
+        {
+          "feature": "hour_sin",
+          "shap_value": 1.2020211219787598
+        },
+        {
+          "feature": "type_PAYMENT",
+          "shap_value": 0.6085436344146729
+        }
+      ],
+      "top_negative_contributions": [
+        {
+          "feature": "receiver_prev_in_count",
+          "shap_value": -0.4346981346607208
+        },
+        {
+          "feature": "receiver_prev_in_amount",
+          "shap_value": -0.23739132285118103
+        },
+        {
+          "feature": "receiver_has_prior_activity",
+          "shap_value": -0.07104033976793289
+        },
+        {
+          "feature": "receiver_prev_avg_in_amount",
+          "shap_value": -0.05816199630498886
+        },
+        {
+          "feature": "sender_steps_since_last_activity",
+          "shap_value": -0.0002862200781237334
+        }
+      ]
+    },
+    {
+      "edge_id": 724451,
+      "step": 366,
+      "predicted_probability": 0.9948791265487671,
+      "raw_model_margin": 5.2693047523498535,
+      "mean_baseline_value": -4.001964092254639,
+      "top_positive_contributions": [
+        {
+          "feature": "hour_of_day",
+          "shap_value": 3.128323793411255
+        },
+        {
+          "feature": "amount_log1p",
+          "shap_value": 1.5383381843566895
+        },
+        {
+          "feature": "hour_sin",
+          "shap_value": 1.3330638408660889
+        },
+        {
+          "feature": "type_TRANSFER",
+          "shap_value": 1.004955768585205
+        },
+        {
+          "feature": "receiver_prev_in_count",
+          "shap_value": 0.7036584615707397
+        }
+      ],
+      "top_negative_contributions": [
+        {
+          "feature": "type_CASH_OUT",
+          "shap_value": -0.7235870957374573
+        },
+        {
+          "feature": "receiver_steps_since_last_activity",
+          "shap_value": -0.008515800349414349
+        },
+        {
+          "feature": "sender_steps_since_last_activity",
+          "shap_value": -0.0007830688264220953
+        },
+        {
+          "feature": "sender_prev_out_amount",
+          "shap_value": -0.00011843530228361487
+        },
+        {
+          "feature": "sender_prev_avg_out_amount",
+          "shap_value": -6.922583997948095e-05
+        }
+      ]
+    },
+    {
+      "edge_id": 724453,
+      "step": 366,
+      "predicted_probability": 0.9948791265487671,
+      "raw_model_margin": 5.2693047523498535,
+      "mean_baseline_value": -4.001964092254639,
+      "top_positive_contributions": [
+        {
+          "feature": "hour_of_day",
+          "shap_value": 3.128323793411255
+        },
+        {
+          "feature": "amount_log1p",
+          "shap_value": 1.5383381843566895
+        },
+        {
+          "feature": "hour_sin",
+          "shap_value": 1.3330638408660889
+        },
+        {
+          "feature": "type_TRANSFER",
+          "shap_value": 1.004955768585205
+        },
+        {
+          "feature": "receiver_prev_in_count",
+          "shap_value": 0.7036584615707397
+        }
+      ],
+      "top_negative_contributions": [
+        {
+          "feature": "type_CASH_OUT",
+          "shap_value": -0.7235870957374573
+        },
+        {
+          "feature": "receiver_steps_since_last_activity",
+          "shap_value": -0.008515800349414349
+        },
+        {
+          "feature": "sender_steps_since_last_activity",
+          "shap_value": -0.0007830688264220953
+        },
+        {
+          "feature": "sender_prev_out_amount",
+          "shap_value": -0.00011843530228361487
+        },
+        {
+          "feature": "sender_prev_avg_out_amount",
+          "shap_value": -6.922583997948095e-05
+        }
+      ]
+    },
+    {
+      "edge_id": 724455,
+      "step": 366,
+      "predicted_probability": 0.9990353584289551,
+      "raw_model_margin": 6.942774295806885,
+      "mean_baseline_value": -4.001964092254639,
+      "top_positive_contributions": [
+        {
+          "feature": "hour_of_day",
+          "shap_value": 3.6769216060638428
+        },
+        {
+          "feature": "amount_log1p",
+          "shap_value": 2.8238205909729004
+        },
+        {
+          "feature": "hour_sin",
+          "shap_value": 1.2405905723571777
+        },
+        {
+          "feature": "type_CASH_OUT",
+          "shap_value": 1.1171445846557617
+        },
+        {
+          "feature": "type_PAYMENT",
+          "shap_value": 0.6259489059448242
+        }
+      ],
+      "top_negative_contributions": [
+        {
+          "feature": "receiver_steps_since_last_activity",
+          "shap_value": -0.03661327809095383
+        },
+        {
+          "feature": "sender_steps_since_last_activity",
+          "shap_value": -0.0007115780026651919
+        },
+        {
+          "feature": "sender_prev_out_amount",
+          "shap_value": -5.685570795321837e-05
+        },
+        {
+          "feature": "sender_prev_avg_out_amount",
+          "shap_value": -3.436629049247131e-05
+        },
+        {
+          "feature": "receiver_prev_out_amount",
+          "shap_value": -1.9479966795188375e-06
+        }
+      ]
+    },
+    {
+      "edge_id": 724457,
+      "step": 366,
+      "predicted_probability": 0.9942527413368225,
+      "raw_model_margin": 5.1532769203186035,
+      "mean_baseline_value": -4.001964092254639,
+      "top_positive_contributions": [
+        {
+          "feature": "hour_of_day",
+          "shap_value": 3.8995776176452637
+        },
+        {
+          "feature": "hour_sin",
+          "shap_value": 1.4606807231903076
+        },
+        {
+          "feature": "type_CASH_OUT",
+          "shap_value": 1.4411498308181763
+        },
+        {
+          "feature": "amount_log1p",
+          "shap_value": 1.074034333229065
+        },
+        {
+          "feature": "type_PAYMENT",
+          "shap_value": 0.5964658260345459
+        }
+      ],
+      "top_negative_contributions": [
+        {
+          "feature": "receiver_prev_in_count",
+          "shap_value": -0.3563149571418762
+        },
+        {
+          "feature": "receiver_prev_avg_in_amount",
+          "shap_value": -0.16770243644714355
+        },
+        {
+          "feature": "receiver_has_prior_activity",
+          "shap_value": -0.06940899044275284
+        },
+        {
+          "feature": "receiver_prev_in_amount",
+          "shap_value": -0.022145342081785202
+        },
+        {
+          "feature": "sender_steps_since_last_activity",
+          "shap_value": -0.00033595249988138676
+        }
+      ]
+    },
+    {
+      "edge_id": 724458,
+      "step": 366,
+      "predicted_probability": 0.9948791265487671,
+      "raw_model_margin": 5.2693047523498535,
+      "mean_baseline_value": -4.001964092254639,
+      "top_positive_contributions": [
+        {
+          "feature": "hour_of_day",
+          "shap_value": 3.128323793411255
+        },
+        {
+          "feature": "amount_log1p",
+          "shap_value": 1.5383381843566895
+        },
+        {
+          "feature": "hour_sin",
+          "shap_value": 1.3330638408660889
+        },
+        {
+          "feature": "type_TRANSFER",
+          "shap_value": 1.004955768585205
+        },
+        {
+          "feature": "receiver_prev_in_count",
+          "shap_value": 0.7036584615707397
+        }
+      ],
+      "top_negative_contributions": [
+        {
+          "feature": "type_CASH_OUT",
+          "shap_value": -0.7235870957374573
+        },
+        {
+          "feature": "receiver_steps_since_last_activity",
+          "shap_value": -0.008515800349414349
+        },
+        {
+          "feature": "sender_steps_since_last_activity",
+          "shap_value": -0.0007830688264220953
+        },
+        {
+          "feature": "sender_prev_out_amount",
+          "shap_value": -0.00011843530228361487
+        },
+        {
+          "feature": "sender_prev_avg_out_amount",
+          "shap_value": -6.922583997948095e-05
+        }
+      ]
+    },
+    {
+      "edge_id": 724472,
+      "step": 367,
+      "predicted_probability": 0.9958010315895081,
+      "raw_model_margin": 5.468714237213135,
+      "mean_baseline_value": -4.001964092254639,
+      "top_positive_contributions": [
+        {
+          "feature": "hour_of_day",
+          "shap_value": 3.224794864654541
+        },
+        {
+          "feature": "amount_log1p",
+          "shap_value": 1.9683011770248413
+        },
+        {
+          "feature": "type_CASH_OUT",
+          "shap_value": 1.7933756113052368
+        },
+        {
+          "feature": "hour_sin",
+          "shap_value": 1.489564061164856
+        },
+        {
+          "feature": "type_PAYMENT",
+          "shap_value": 0.5040060877799988
+        }
+      ],
+      "top_negative_contributions": [
+        {
+          "feature": "receiver_prev_in_count",
+          "shap_value": -0.3779909312725067
+        },
+        {
+          "feature": "receiver_prev_in_amount",
+          "shap_value": -0.2470996230840683
+        },
+        {
+          "feature": "receiver_has_prior_activity",
+          "shap_value": -0.06945332139730453
+        },
+        {
+          "feature": "receiver_prev_avg_in_amount",
+          "shap_value": -0.057787664234638214
+        },
+        {
+          "feature": "sender_steps_since_last_activity",
+          "shap_value": -0.0004183804558124393
+        }
+      ]
+    },
+    {
+      "edge_id": 724478,
+      "step": 368,
+      "predicted_probability": 0.9975583553314209,
+      "raw_model_margin": 6.012659549713135,
+      "mean_baseline_value": -4.001964092254639,
+      "top_positive_contributions": [
+        {
+          "feature": "hour_of_day",
+          "shap_value": 2.9963691234588623
+        },
+        {
+          "feature": "type_CASH_OUT",
+          "shap_value": 2.3874869346618652
+        },
+        {
+          "feature": "amount_log1p",
+          "shap_value": 1.963765025138855
+        },
+        {
+          "feature": "hour_sin",
+          "shap_value": 1.4581999778747559
+        },
+        {
+          "feature": "receiver_steps_since_last_activity",
+          "shap_value": 0.7620147466659546
+        }
+      ],
+      "top_negative_contributions": [
+        {
+          "feature": "receiver_prev_in_count",
+          "shap_value": -0.37353840470314026
+        },
+        {
+          "feature": "receiver_prev_in_amount",
+          "shap_value": -0.21348808705806732
+        },
+        {
+          "feature": "receiver_has_prior_activity",
+          "shap_value": -0.06127574294805527
+        },
+        {
+          "feature": "receiver_prev_avg_in_amount",
+          "shap_value": -0.005415124353021383
+        },
+        {
+          "feature": "sender_steps_since_last_activity",
+          "shap_value": -0.00038073083851486444
+        }
+      ]
+    }
+  ],
+  "test_data_used": false,
+  "interpretation": "Positive SHAP values increase the model's raw fraud score; negative values decrease it. These are model explanations, not causal explanations."
+}

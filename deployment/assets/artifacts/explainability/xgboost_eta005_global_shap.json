@@ -1,0 +1,170 @@
+{
+  "project": "FraudShield AI",
+  "model": "XGBoost eta 0.05",
+  "method": "Native XGBoost TreeSHAP",
+  "explanation_dataset": "Validation",
+  "rows_explained": 943289,
+  "feature_count": 26,
+  "feature_importance": [
+    {
+      "feature": "type_PAYMENT",
+      "mean_absolute_shap": 1.8119591593872348,
+      "mean_signed_shap": -1.5569831398360034,
+      "shap_standard_deviation": 2.4650155419687416
+    },
+    {
+      "feature": "type_CASH_IN",
+      "mean_absolute_shap": 0.8485716655202891,
+      "mean_signed_shap": -0.7070581629658683,
+      "shap_standard_deviation": 1.4955187961245249
+    },
+    {
+      "feature": "type_CASH_OUT",
+      "mean_absolute_shap": 0.7539466630211755,
+      "mean_signed_shap": -0.36465729020614845,
+      "shap_standard_deviation": 0.7173109411036822
+    },
+    {
+      "feature": "amount_log1p",
+      "mean_absolute_shap": 0.5007467328873951,
+      "mean_signed_shap": -0.37133224483986454,
+      "shap_standard_deviation": 0.4168256739818286
+    },
+    {
+      "feature": "receiver_prev_in_amount",
+      "mean_absolute_shap": 0.33782330867925575,
+      "mean_signed_shap": -0.09743587885974432,
+      "shap_standard_deviation": 0.3902487087886185
+    },
+    {
+      "feature": "simulation_day",
+      "mean_absolute_shap": 0.29581499660176647,
+      "mean_signed_shap": -0.2956265951830562,
+      "shap_standard_deviation": 0.11206821356471405
+    },
+    {
+      "feature": "receiver_prev_in_count",
+      "mean_absolute_shap": 0.2777482386414638,
+      "mean_signed_shap": -0.1734550585078385,
+      "shap_standard_deviation": 0.39862759685040194
+    },
+    {
+      "feature": "type_TRANSFER",
+      "mean_absolute_shap": 0.2585251032376084,
+      "mean_signed_shap": -0.15054012593906246,
+      "shap_standard_deviation": 0.32848819886235653
+    },
+    {
+      "feature": "hour_of_day",
+      "mean_absolute_shap": 0.2209818625335197,
+      "mean_signed_shap": -0.1838236567004076,
+      "shap_standard_deviation": 0.1795192738882525
+    },
+    {
+      "feature": "receiver_prev_avg_in_amount",
+      "mean_absolute_shap": 0.10795333687538809,
+      "mean_signed_shap": -0.029746857241234975,
+      "shap_standard_deviation": 0.13231393503668243
+    },
+    {
+      "feature": "hour_sin",
+      "mean_absolute_shap": 0.10710251337995724,
+      "mean_signed_shap": -0.07636759241834835,
+      "shap_standard_deviation": 0.10636765816743003
+    },
+    {
+      "feature": "receiver_has_prior_activity",
+      "mean_absolute_shap": 0.07927576736927125,
+      "mean_signed_shap": -0.061014246559442195,
+      "shap_standard_deviation": 0.11035740130650969
+    },
+    {
+      "feature": "hour_cos",
+      "mean_absolute_shap": 0.07094490041169356,
+      "mean_signed_shap": -0.01331773950149645,
+      "shap_standard_deviation": 0.09566032591382642
+    },
+    {
+      "feature": "receiver_steps_since_last_activity",
+      "mean_absolute_shap": 0.05108114630669444,
+      "mean_signed_shap": 0.007560196274429359,
+      "shap_standard_deviation": 0.08222459447087441
+    },
+    {
+      "feature": "type_DEBIT",
+      "mean_absolute_shap": 0.012141155383890004,
+      "mean_signed_shap": -0.00460853182978449,
+      "shap_standard_deviation": 0.09825608704385352
+    },
+    {
+      "feature": "sender_steps_since_last_activity",
+      "mean_absolute_shap": 0.0012979898148741459,
+      "mean_signed_shap": 0.00019956443093633892,
+      "shap_standard_deviation": 0.01778948028044965
+    },
+    {
+      "feature": "sender_prev_out_amount",
+      "mean_absolute_shap": 4.2706056617993965e-05,
+      "mean_signed_shap": -1.2148086275285296e-05,
+      "shap_standard_deviation": 0.0006341559870681868
+    },
+    {
+      "feature": "sender_prev_avg_out_amount",
+      "mean_absolute_shap": 1.8332872469405712e-05,
+      "mean_signed_shap": -7.73717867416344e-06,
+      "shap_standard_deviation": 0.0002564569389863835
+    },
+    {
+      "feature": "receiver_prev_out_amount",
+      "mean_absolute_shap": 3.0938994914947427e-06,
+      "mean_signed_shap": -1.5372522191343054e-06,
+      "shap_standard_deviation": 3.64199179526949e-05
+    },
+    {
+      "feature": "sender_prev_out_count",
+      "mean_absolute_shap": 0.0,
+      "mean_signed_shap": 0.0,
+      "shap_standard_deviation": 0.0
+    },
+    {
+      "feature": "sender_prev_in_count",
+      "mean_absolute_shap": 0.0,
+      "mean_signed_shap": 0.0,
+      "shap_standard_deviation": 0.0
+    },
+    {
+      "feature": "sender_prev_in_amount",
+      "mean_absolute_shap": 0.0,
+      "mean_signed_shap": 0.0,
+      "shap_standard_deviation": 0.0
+    },
+    {
+      "feature": "sender_prev_avg_in_amount",
+      "mean_absolute_shap": 0.0,
+      "mean_signed_shap": 0.0,
+      "shap_standard_deviation": 0.0
+    },
+    {
+      "feature": "sender_has_prior_activity",
+      "mean_absolute_shap": 0.0,
+      "mean_signed_shap": 0.0,
+      "shap_standard_deviation": 0.0
+    },
+    {
+      "feature": "receiver_prev_out_count",
+      "mean_absolute_shap": 0.0,
+      "mean_signed_shap": 0.0,
+      "shap_standard_deviation": 0.0
+    },
+    {
+      "feature": "receiver_prev_avg_out_amount",
+      "mean_absolute_shap": 0.0,
+      "mean_signed_shap": 0.0,
+      "shap_standard_deviation": 0.0
+    }
+  ],
+  "prediction_reproduction_max_difference": 0.0,
+  "shap_additivity_max_error": 6.67572021484375e-06,
+  "test_data_used": false,
+  "interpretation": "Mean absolute SHAP measures average contribution magnitude. Mean signed SHAP shows the average direction in raw model-margin space."
+}

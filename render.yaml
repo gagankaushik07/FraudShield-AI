@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: fraudshield-ai
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: off
+    envVars:
+      - key: FRAUDSHIELD_ENV
+        value: production
+
+      - key: FRAUDSHIELD_GRAPH_ID_SECRET
+        generateValue: true
+
+      - key: PYTHONUNBUFFERED
+        value: "1"
+
+      - key: OMP_NUM_THREADS
+        value: "1"
+
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+
+      - key: MKL_NUM_THREADS
+        value: "1"
+
+      - key: NUMEXPR_NUM_THREADS
+        value: "1"
+
+      - key: FRAUDSHIELD_DUCKDB_MEMORY_LIMIT
+        value: 128MB
+
+      - key: FRAUDSHIELD_DUCKDB_THREADS
+        value: "1"

@@ -56,3 +56,4 @@ Thumbs.db
 
 # Local source backups
 *.graph-backup
+.venv-render/

@@ -1,0 +1,49 @@
+{
+  "artifacts/checkpoints/xgboost_eta_005.json": {
+    "bytes": 428277,
+    "type": "file"
+  },
+  "artifacts/calibration/xgboost_eta005_platt.joblib": {
+    "bytes": 864,
+    "type": "file"
+  },
+  "research/experiments/xgboost_eta005_final_test_metrics.json": {
+    "bytes": 4816,
+    "type": "file"
+  },
+  "artifacts/explainability/xgboost_eta005_global_shap.json": {
+    "bytes": 5471,
+    "type": "file"
+  },
+  "artifacts/explainability/xgboost_eta005_top20_local_shap.json": {
+    "bytes": 28004,
+    "type": "file"
+  },
+  "artifacts/predictions/xgboost_eta005_final_test_predictions.parquet": {
+    "bytes": 8815361,
+    "rows": 955744,
+    "columns": [
+      "test_row_index",
+      "step",
+      "xgb_eta005_probability",
+      "calibrated_probability",
+      "frozen_threshold_prediction"
+    ]
+  },
+  "graph/validation_graph_joined.parquet": {
+    "bytes": 38665844,
+    "rows": 943289,
+    "columns": [
+      "edge_id",
+      "src_node",
+      "dst_node",
+      "step",
+      "edge_time",
+      "type_code",
+      "amount_log1p",
+      "xgb_eta005_probability",
+      "xgb_eta005_calibrated_probability",
+      "fraud_probability"
+    ]
+  }
+}

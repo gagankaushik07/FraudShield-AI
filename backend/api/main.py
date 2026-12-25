@@ -1,8 +1,14 @@
 from __future__ import annotations
 
 import json
+from collections import OrderedDict, deque
+from time import monotonic
 import math
 from functools import lru_cache
+import os
+import hashlib
+import hmac
+import secrets
 from pathlib import Path
 from typing import Literal
 
@@ -10,16 +16,43 @@ import duckdb
 import joblib
 import numpy as np
 import xgboost as xgb
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+
+# Public graph identifiers: HMAC pseudonyms, never raw account IDs.
+_GRAPH_ID_SECRET = os.getenv("FRAUDSHIELD_GRAPH_ID_SECRET")
+
+if not _GRAPH_ID_SECRET:
+    if os.getenv("FRAUDSHIELD_ENV", "").lower() in {"production", "prod"}:
+        raise RuntimeError("FRAUDSHIELD_GRAPH_ID_SECRET is required in production.")
+    _GRAPH_ID_SECRET = secrets.token_urlsafe(32)
+
+_GRAPH_ID_KEY = _GRAPH_ID_SECRET.encode("utf-8")
+
+
+def public_graph_id(kind: str, value: int) -> str:
+    message = f"{kind}:{value}".encode("utf-8")
+    digest = hmac.new(
+        _GRAPH_ID_KEY, message, hashlib.sha256
+    ).hexdigest()[:24]
+    return f"{kind}_{digest}"
+
 
 
 # ============================================================
 # PROJECT PATHS
 # ============================================================
 
-ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(os.getenv(
+    "FRAUDSHIELD_ASSET_ROOT",
+    str(PROJECT_ROOT / "deployment" / "assets"),
+)).resolve()
+FRONTEND_DIST = PROJECT_ROOT / "frontend" / "dist"
 
 MODEL_PATH = ROOT / "artifacts/checkpoints/xgboost_eta_005.json"
 CALIBRATOR_PATH = ROOT / "artifacts/calibration/xgboost_eta005_platt.joblib"
@@ -97,17 +130,79 @@ app = FastAPI(
     version="1.0.0",
 )
 
+
+
+# Lightweight single-worker request limits for the public research demo.
+_RATE_LIMIT_RULES = {
+    ("POST", "/api/v1/score"): (8, 60),
+    ("GET", "/api/v1/graph/network"): (20, 60),
+    ("GET", "/api/v1/transactions"): (60, 60),
+}
+
+_RATE_LIMIT_BUCKETS = OrderedDict()
+_RATE_LIMIT_MAX_KEYS = 4096
+
+
+@app.middleware("http")
+async def public_api_rate_limit(request: Request, call_next):
+    method = request.method.upper()
+    path = request.url.path
+
+    rule = _RATE_LIMIT_RULES.get((method, path))
+
+    if rule is None and method == "GET" and path.startswith(
+        "/api/v1/transactions/"
+    ):
+        rule = (60, 60)
+        path = "/api/v1/transactions"
+
+    if rule is None:
+        return await call_next(request)
+
+    limit, window = rule
+    client_ip = request.client.host if request.client else "unknown"
+    key = (client_ip, path)
+    now = monotonic()
+
+    bucket = _RATE_LIMIT_BUCKETS.setdefault(key, deque())
+
+    while bucket and now - bucket[0] >= window:
+        bucket.popleft()
+
+    if len(bucket) >= limit:
+        retry = max(1, int(window - (now - bucket[0]) + 0.999))
+        return JSONResponse(
+            status_code=429,
+            content={"detail": "Request limit reached. Please retry later."},
+            headers={"Retry-After": str(retry)},
+        )
+
+    bucket.append(now)
+    _RATE_LIMIT_BUCKETS.move_to_end(key)
+
+    while len(_RATE_LIMIT_BUCKETS) > _RATE_LIMIT_MAX_KEYS:
+        _RATE_LIMIT_BUCKETS.popitem(last=False)
+
+    return await call_next(request)
+
+
+CORS_ORIGINS = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv(
+        "FRAUDSHIELD_CORS_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173,"
+        "http://localhost:4173,http://127.0.0.1:4173",
+    ).split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:4173",
-        "http://127.0.0.1:4173",
-    ],
+    allow_origins=CORS_ORIGINS,
     allow_credentials=False,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type", "Authorization"],
+    max_age=600,
 )
 
 
@@ -200,7 +295,16 @@ def query_test_predictions(
 ) -> tuple[list[str], list[tuple]]:
     require_file(TEST_PREDICTIONS_PATH)
 
-    connection = duckdb.connect(database=":memory:")
+    connection = duckdb.connect(
+        database=":memory:",
+        config={
+            "memory_limit": os.getenv(
+                "FRAUDSHIELD_DUCKDB_MEMORY_LIMIT", "128MB"
+            ),
+            "threads": os.getenv("FRAUDSHIELD_DUCKDB_THREADS", "1"),
+            "preserve_insertion_order": "false",
+        },
+    )
     try:
         cursor = connection.execute(sql, parameters)
         column_names = [column[0] for column in cursor.description]
@@ -266,6 +370,11 @@ class TransactionScoreRequest(BaseModel):
 
 @app.get("/", tags=["System"])
 def root():
+    index_file = FRONTEND_DIST / "index.html"
+
+    if index_file.is_file():
+        return FileResponse(index_file)
+
     return {
         "project": "FraudShield AI",
         "service": "FraudShield AI API",
@@ -285,6 +394,7 @@ def health_check():
         "final_test_report": FINAL_TEST_REPORT_PATH,
         "global_shap": GLOBAL_SHAP_PATH,
         "local_shap": LOCAL_SHAP_PATH,
+        "prejoined_graph": GRAPH_JOINED_PATH,
     }
 
     asset_status = {
@@ -430,7 +540,7 @@ def list_test_transactions(
         SELECT
             test_row_index,
             step,
-            isFraud AS actual_label,
+            CAST(NULL AS INTEGER) AS actual_label,
             xgb_eta005_probability AS raw_probability,
             calibrated_probability,
             frozen_threshold_prediction AS flagged
@@ -454,10 +564,7 @@ def list_test_transactions(
             "flagged_only": flagged_only,
         },
         "records": records,
-        "label_note": (
-            "actual_label is the known synthetic dataset label for retrospective "
-            "evaluation. It is not available for a genuinely new transaction."
-        ),
+        "label_note": "Individual ground-truth labels are withheld from public responses.",
     }
 
 
@@ -467,7 +574,7 @@ def get_test_transaction(test_row_index: int):
         SELECT
             test_row_index,
             step,
-            isFraud AS actual_label,
+            CAST(NULL AS INTEGER) AS actual_label,
             xgb_eta005_probability AS raw_probability,
             calibrated_probability,
             frozen_threshold_prediction AS flagged
@@ -595,21 +702,7 @@ def score_transaction(request: TransactionScoreRequest):
 # Prediction artifacts are aligned using exact edge_id joins.
 # ============================================================
 
-GRAPH_EDGE_PATH = (
-    ROOT / "dataset/processed/graph/edges/validation_edges.parquet"
-)
-
-GRAPH_XGB_PATH = (
-    ROOT / "artifacts/predictions/xgboost_validation_predictions.parquet"
-)
-
-GRAPH_CALIBRATED_PATH = (
-    ROOT / "artifacts/predictions/xgboost_eta005_calibrated_validation.parquet"
-)
-
-GRAPH_SAGE_PATH = (
-    ROOT / "artifacts/predictions/temporal_graphsage_validation_predictions.parquet"
-)
+GRAPH_JOINED_PATH = ROOT / "graph/validation_graph_joined.parquet"
 
 GRAPH_XGB_THRESHOLD = 0.3937314150659141
 GRAPH_SAGE_THRESHOLD = 0.97526294
@@ -618,10 +711,7 @@ GRAPH_SAGE_THRESHOLD = 0.97526294
 @app.get("/api/v1/graph/summary", tags=["Graph Intelligence"])
 def graph_summary():
     required_files = {
-        "validation_edges": GRAPH_EDGE_PATH,
-        "xgboost_predictions": GRAPH_XGB_PATH,
-        "calibrated_predictions": GRAPH_CALIBRATED_PATH,
-        "graphsage_predictions": GRAPH_SAGE_PATH,
+        "prejoined_validation_graph": GRAPH_JOINED_PATH,
     }
 
     assets = {
@@ -632,16 +722,16 @@ def graph_summary():
     return {
         "dataset": "PaySim validation transaction graph",
         "validation_rows": 943289,
-        "validation_fraud_cases": 560,
-        "global_account_nodes": 9073900,
+        "validation_fraud_cases": None,
+        "global_account_nodes": None,
         "node_id_note": (
-            "Node IDs are internal integer identifiers from the project node mapping."
+            "Public graph identifiers are pseudonymized; internal account identifiers are withheld."
         ),
         "prediction_alignment": {
-            "join_key": "edge_id",
-            "xgboost": "Verified against the validation graph edge store",
-            "graphsage": "Verified against the validation graph edge store",
-            "calibrated_xgboost": "Aligned validation prediction artifact",
+            "join_key": "precomputed edge_id alignment",
+            "xgboost": "Prejoined validation predictions",
+            "graphsage": "Prejoined validation predictions",
+            "calibrated_xgboost": "Prejoined calibrated validation predictions",
         },
         "models": {
             "xgboost": {
@@ -667,7 +757,7 @@ def graph_summary():
         "limitations": [
             "The explorer uses validation graph transactions, not live banking data.",
             "GraphSAGE values are stored validation predictions, not live inference.",
-            "A displayed edge's actual fraud label is retrospective ground truth.",
+            "Individual ground-truth labels are withheld from public responses.",
             "A requested network is a bounded risk-ranked subgraph, not the entire graph.",
         ],
     }
@@ -680,7 +770,6 @@ def graph_network(
     min_score: float = Query(default=0.0, ge=0.0, le=1.0),
     step_min: int | None = Query(default=None, ge=1),
     step_max: int | None = Query(default=None, ge=1),
-    center_node: int | None = Query(default=None, ge=0),
 ):
     """
     Return a bounded transaction subgraph.
@@ -689,13 +778,7 @@ def graph_network(
     GraphSAGE sorting/filtering uses its stored validation probabilities.
     """
 
-    for path in (
-        GRAPH_EDGE_PATH,
-        GRAPH_XGB_PATH,
-        GRAPH_CALIBRATED_PATH,
-        GRAPH_SAGE_PATH,
-    ):
-        require_file(path)
+    require_file(GRAPH_JOINED_PATH)
 
     if step_min is not None and step_max is not None:
         if step_min > step_max:
@@ -705,9 +788,9 @@ def graph_network(
             )
 
     selected_score_sql = (
-        "c.xgb_eta005_calibrated_probability"
+        "e.xgb_eta005_calibrated_probability"
         if model == "xgboost"
-        else "g.fraud_probability"
+        else "e.fraud_probability"
     )
 
     selected_threshold = (
@@ -717,24 +800,11 @@ def graph_network(
     )
 
     conditions = [
-        "e.src_node = x.src_node",
-        "e.dst_node = x.dst_node",
-        "e.step = x.step",
-        "e.isFraud = x.isFraud",
-        "e.step = c.step",
-        "e.isFraud = c.isFraud",
-        "e.src_node = g.src_node",
-        "e.dst_node = g.dst_node",
-        "e.step = g.step",
-        "e.isFraud = g.isFraud",
         f"{selected_score_sql} >= ?",
     ]
 
     parameters = [
-        str(GRAPH_EDGE_PATH),
-        str(GRAPH_XGB_PATH),
-        str(GRAPH_CALIBRATED_PATH),
-        str(GRAPH_SAGE_PATH),
+        str(GRAPH_JOINED_PATH),
         min_score,
     ]
 
@@ -745,10 +815,6 @@ def graph_network(
     if step_max is not None:
         conditions.append("e.step <= ?")
         parameters.append(step_max)
-
-    if center_node is not None:
-        conditions.append("(e.src_node = ? OR e.dst_node = ?)")
-        parameters.extend([center_node, center_node])
 
     parameters.append(limit)
 
@@ -761,20 +827,25 @@ def graph_network(
             e.edge_time,
             e.type_code,
             e.amount_log1p,
-            e.isFraud,
-            x.xgb_eta005_probability,
-            c.xgb_eta005_calibrated_probability,
-            g.fraud_probability
+            e.xgb_eta005_probability,
+            e.xgb_eta005_calibrated_probability,
+            e.fraud_probability
         FROM read_parquet(?) AS e
-        INNER JOIN read_parquet(?) AS x USING (edge_id)
-        INNER JOIN read_parquet(?) AS c USING (edge_id)
-        INNER JOIN read_parquet(?) AS g USING (edge_id)
         WHERE {" AND ".join(conditions)}
         ORDER BY {selected_score_sql} DESC, e.edge_id ASC
         LIMIT ?
     """
 
-    connection = duckdb.connect(database=":memory:")
+    connection = duckdb.connect(
+        database=":memory:",
+        config={
+            "memory_limit": os.getenv(
+                "FRAUDSHIELD_DUCKDB_MEMORY_LIMIT", "128MB"
+            ),
+            "threads": os.getenv("FRAUDSHIELD_DUCKDB_THREADS", "1"),
+            "preserve_insertion_order": "false",
+        },
+    )
 
     try:
         rows = connection.execute(sql, parameters).fetchall()
@@ -789,7 +860,6 @@ def graph_network(
     nodes_by_id = {}
     edge_records = []
 
-    actual_fraud_edges = 0
     flagged_edges = 0
 
     for row in rows:
@@ -801,16 +871,14 @@ def graph_network(
             edge_time,
             type_code,
             amount_log1p,
-            is_fraud,
             xgb_raw,
             xgb_calibrated,
             graphsage_probability,
         ) = row
 
-        src_id = str(int(src_node))
-        dst_id = str(int(dst_node))
+        src_id = public_graph_id("node", int(src_node))
+        dst_id = public_graph_id("node", int(dst_node))
 
-        actual_fraud = int(is_fraud)
         xgb_raw = float(xgb_raw)
         xgb_calibrated = float(xgb_calibrated)
         graphsage_probability = float(graphsage_probability)
@@ -823,9 +891,6 @@ def graph_network(
 
         flagged = selected_score >= selected_threshold
 
-        if actual_fraud == 1:
-            actual_fraud_edges += 1
-
         if flagged:
             flagged_edges += 1
 
@@ -833,7 +898,7 @@ def graph_network(
             if node_id not in nodes_by_id:
                 nodes_by_id[node_id] = {
                     "id": node_id,
-                    "label": f"Node {node_id}",
+                    "label": f"Entity {node_id[-6:]}",
                     "degree": 0,
                     "flagged_incident_edges": 0,
                 }
@@ -845,14 +910,14 @@ def graph_network(
 
         edge_records.append({
             "data": {
-                "id": str(int(edge_id)),
+                "id": public_graph_id("edge", int(edge_id)),
                 "source": src_id,
                 "target": dst_id,
                 "step": int(step),
                 "edge_time": int(edge_time),
                 "type_code": int(type_code),
                 "amount_log1p": float(amount_log1p),
-                "actual_label": actual_fraud,
+                "actual_label": None,
                 "xgb_raw_probability": xgb_raw,
                 "xgb_calibrated_probability": xgb_calibrated,
                 "graphsage_probability": graphsage_probability,
@@ -873,12 +938,12 @@ def graph_network(
         "selected_model": model,
         "selected_model_threshold": selected_threshold,
         "min_score": min_score,
-        "center_node": center_node,
+        "center_node": None,
         "count": {
             "nodes": len(node_records),
             "edges": len(edge_records),
             "flagged_edges": flagged_edges,
-            "known_fraud_edges": actual_fraud_edges,
+            "known_fraud_edges": None,
         },
         "step_range": {
             "minimum_returned": min(returned_steps) if returned_steps else None,
@@ -886,9 +951,14 @@ def graph_network(
         },
         "nodes": node_records,
         "edges": edge_records,
-        "interpretation": (
-            "Edges are selected from stored validation predictions, joined by "
-            "edge_id and ranked by the chosen model score. Actual labels are "
-            "retrospective validation ground truth."
-        ),
+        "interpretation": "Graph identifiers are pseudonymized and ground-truth labels are withheld.",
     }
+
+
+# Serve the Vite production build from the same public web service.
+if FRONTEND_DIST.is_dir():
+    app.mount(
+        "/",
+        StaticFiles(directory=str(FRONTEND_DIST), html=True),
+        name="frontend",
+    )

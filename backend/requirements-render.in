@@ -1,0 +1,9 @@
+fastapi==0.168.4
+uvicorn[standard]==0.58.0
+duckdb==2.0.1
+numpy==2.5.5
+joblib==1.6.0
+xgboost-cpu==3.5.0
+scikit-learn==1.10.0
+pydantic==2.14.4
+scipy==1.18.1

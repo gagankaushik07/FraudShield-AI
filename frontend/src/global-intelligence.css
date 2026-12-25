@@ -187,3 +187,59 @@
 @media (prefers-reduced-motion:reduce) {
   .gfi-globe-loading svg { filter:none; }
 }
+
+
+/* Multi-country observations and independently sourced public evidence */
+.gfi-country-observations, .gfi-evidence-card {
+  min-width:0; padding:14px; background:linear-gradient(145deg,#0c172b,#091326);
+  border:1px solid #263e63; border-radius:11px; box-shadow:0 12px 30px rgba(0,0,0,.14);
+}
+.gfi-data-section-head { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; margin-bottom:11px; }
+.gfi-data-section-head h3, .gfi-evidence-card h3 { margin:5px 0 4px; color:#eaf3ff; font-size:13px; font-weight:820; letter-spacing:-.025em; }
+.gfi-data-section-head p, .gfi-evidence-card p { margin:0; color:#8199bc; font-size:8px; line-height:1.7; }
+.gfi-data-count { flex:0 0 auto; padding:7px 9px; color:#a6d7ff; background:rgba(53,121,194,.13); border:1px solid rgba(97,160,225,.2); border-radius:7px; font-size:7px; font-weight:800; }
+.gfi-country-table-wrap, .gfi-ic3-table-wrap { max-height:430px; overflow:auto; border:1px solid rgba(86,129,190,.2); border-radius:8px; }
+.gfi-country-table { width:100%; border-collapse:collapse; min-width:610px; text-align:left; }
+.gfi-country-table th { position:sticky; top:0; z-index:1; padding:9px 10px; color:#8eafd8; background:#101f3b; border-bottom:1px solid #2b456e; font-size:7px; font-weight:900; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; }
+.gfi-country-table td { padding:8px 10px; color:#9ab0d1; border-bottom:1px solid rgba(75,111,166,.13); font-size:8px; font-variant-numeric:tabular-nums; }
+.gfi-country-table tbody tr { cursor:pointer; transition:background .15s ease; }
+.gfi-country-table tbody tr:hover, .gfi-country-table tbody tr.selected { background:rgba(48,111,184,.17); }
+.gfi-country-table tbody tr.selected td { color:#d4e8ff; }
+.gfi-country-table tbody tr:last-child td { border-bottom:0; }
+.gfi-country-table .gfi-table-country { color:#dceaff; font-weight:750; }
+.gfi-table-value { color:#cce8ff !important; font-weight:850; }
+.gfi-country-table td button { padding:5px 8px; color:#9bd4ff; background:rgba(49,116,188,.15); border:1px solid rgba(92,157,225,.24); border-radius:5px; font-size:7px; font-weight:800; cursor:pointer; white-space:nowrap; }
+.gfi-country-table td button:hover { background:rgba(49,116,188,.3); }
+.gfi-status-pill { display:inline-flex; padding:4px 6px; border-radius:5px; font-size:6px; font-weight:850; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap; }
+.gfi-status-pill.reported { color:#9edaff; background:rgba(49,143,204,.14); border:1px solid rgba(90,169,222,.24); }
+.gfi-status-pill.missing { color:#c5b6e8; background:rgba(127,103,177,.12); border:1px solid rgba(151,127,194,.2); }
+.gfi-empty-row { padding:25px !important; text-align:center; }
+.gfi-table-note { margin:9px 0 0 !important; color:#7088ad !important; font-size:7px !important; line-height:1.6; }
+.gfi-evidence-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+.gfi-evidence-card-wide { grid-column:1 / -1; }
+.gfi-evidence-card > .gfi-section-kicker { display:block; }
+.gfi-evidence-card h3 { margin-bottom:7px; }
+.gfi-evidence-card > p + p { margin-top:8px; }
+.gfi-evidence-card > a, .gfi-source-links a, .gfi-data-section-head > a { display:inline-flex; align-items:center; gap:6px; margin-top:11px; color:#8bcaff; font-size:8px; font-weight:850; text-decoration:none; }
+.gfi-evidence-card a:hover { color:#d0ecff; text-decoration:underline; }
+.gfi-ic3-columns { display:grid; grid-template-columns:1.1fr .9fr; gap:12px; margin-top:12px; }
+.gfi-ic3-columns h4 { margin:0 0 7px; color:#b9d7fb; font-size:8px; font-weight:850; }
+.gfi-ic3-table-wrap { max-height:350px; }
+.gfi-compact-table { min-width:0; }
+.gfi-compact-table th, .gfi-compact-table td { padding:7px 8px; }
+.gfi-ic3-rank { display:inline-grid; place-items:center; width:17px; height:17px; margin-right:7px; color:#91cfff; background:rgba(66,137,210,.14); border-radius:5px; font-size:6px; font-weight:900; }
+.gfi-interpol-stat-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin:12px 0; }
+.gfi-interpol-stat-grid > div { min-width:0; padding:9px; background:rgba(63,112,178,.1); border:1px solid rgba(88,139,205,.2); border-radius:7px; }
+.gfi-interpol-stat-grid strong { display:block; color:#c9e7ff; font-size:16px; font-weight:900; letter-spacing:-.04em; }
+.gfi-interpol-stat-grid span { display:block; margin-top:5px; color:#849dc2; font-size:7px; line-height:1.55; }
+.gfi-source-links { display:flex; flex-wrap:wrap; gap:12px; }
+.gfi-source-links a { margin-top:10px; }
+@media (max-width:850px) {
+  .gfi-evidence-grid { grid-template-columns:minmax(0,1fr); }
+  .gfi-evidence-card-wide { grid-column:auto; }
+}
+@media (max-width:620px) {
+  .gfi-data-section-head { flex-direction:column; }
+  .gfi-ic3-columns { grid-template-columns:minmax(0,1fr); }
+  .gfi-interpol-stat-grid { grid-template-columns:1fr; }
+}

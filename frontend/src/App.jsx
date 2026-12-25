@@ -203,18 +203,18 @@ function OverviewPage({ overview, model, shap, health, graphPreview, topTransact
       max: 100,
       radius: "94%",
       center: ["50%", "61%"],
-      pointer: { show: true, length: "60%", width: 4, itemStyle: { color: "#63ddc3" } },
+      pointer: { show: true, length: "60%", width: 4, itemStyle: { color: "#79baff" } },
       progress: {
         show: true,
         width: 9,
         roundCap: true,
-        itemStyle: { color: "#25c9aa", shadowBlur: 10, shadowColor: "rgba(37,201,170,.3)" },
+        itemStyle: { color: "#4f9dff", shadowBlur: 10, shadowColor: "rgba(37,201,170,.3)" },
       },
       axisLine: { lineStyle: { width: 9, color: [[1, "#263a40"]] } },
       axisTick: { show: false },
       splitLine: { show: false },
       axisLabel: { show: false },
-      anchor: { show: true, size: 8, itemStyle: { color: "#d6fff4", borderColor: "#25c9aa", borderWidth: 2 } },
+      anchor: { show: true, size: 8, itemStyle: { color: "#d6fff4", borderColor: "#4f9dff", borderWidth: 2 } },
       title: { show: true, offsetCenter: [0, "47%"], color: "#91aeb0", fontSize: 10 },
       detail: {
         valueAnimation: true,
@@ -238,8 +238,8 @@ function OverviewPage({ overview, model, shap, health, graphPreview, topTransact
         value: Number(node.degree || 1),
         symbolSize: Math.max(9, Math.min(22, 7 + Math.sqrt(Number(node.degree || 1)) * 3)),
         itemStyle: {
-          color: flagged ? "#ef6578" : "#26cbb0",
-          borderColor: flagged ? "#ff9ca9" : "#8bf4df",
+          color: flagged ? "#ef6578" : "#579fff",
+          borderColor: flagged ? "#ff9ca9" : "#c2d8ff",
           borderWidth: 1.3,
           shadowBlur: flagged ? 9 : 7,
           shadowColor: flagged ? "rgba(239,101,120,.45)" : "rgba(38,203,176,.38)",
@@ -319,7 +319,7 @@ function OverviewPage({ overview, model, shap, health, graphPreview, topTransact
       itemStyle: { borderColor: "#101b20", borderWidth: 3 },
       data: [
         { value: metrics.fraud_cases || 0, name: "Fraud cases", itemStyle: { color: "#ef6578" } },
-        { value: metrics.legitimate_cases || 0, name: "Legitimate", itemStyle: { color: "#26cbb0" } },
+        { value: metrics.legitimate_cases || 0, name: "Legitimate", itemStyle: { color: "#579fff" } },
       ],
     }],
   }), [metrics.fraud_cases, metrics.legitimate_cases]);
@@ -1346,9 +1346,9 @@ function GraphPage() {
         {
           selector: "node.context-neighbor",
           style: {
-            "border-color": "#72f0d5",
+            "border-color": "#91baff",
             "border-width": 3,
-            "overlay-color": "#43d6bb",
+            "overlay-color": "#739dff",
             "overlay-opacity": 0.10,
             "overlay-padding": 10,
             "z-index": 900,
@@ -1357,8 +1357,8 @@ function GraphPage() {
         {
           selector: "edge.hovered-edge, edge.context-edge",
           style: {
-            "line-color": "#9bffe8",
-            "target-arrow-color": "#9bffe8",
+            "line-color": "#c6d8ff",
+            "target-arrow-color": "#c6d8ff",
             width: 4,
             opacity: 1,
             "z-index": 1000,

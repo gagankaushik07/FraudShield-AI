@@ -31,42 +31,43 @@ import {
 } from "lucide-react";
 import "./App.css";
 import "./design-system.css";
+import "./premium-redesign.css";
 
 const api = axios.create({ baseURL: "/" });
 
 const NAVIGATION = [
   { id: "overview", label: "Overview", icon: LayoutDashboard, group: "MONITOR" },
-  { id: "transactions", label: "Transactions", icon: ArrowLeftRight, group: "MONITOR" },
-  { id: "workbench", label: "Investigation Workbench", icon: ShieldAlert, group: "MONITOR" },
-  { id: "explainability", label: "Explainability", icon: Brain, group: "INTELLIGENCE" },
-  { id: "graph", label: "Graph intelligence", icon: Network, group: "INTELLIGENCE" },
-  { id: "model", label: "Model & evaluation", icon: Cpu, group: "SYSTEM" },
+  { id: "transactions", label: "Transaction explorer", icon: ArrowLeftRight, group: "MONITOR" },
+  { id: "workbench", label: "Investigation studio", icon: ShieldAlert, group: "MONITOR" },
+  { id: "explainability", label: "Explainable AI", icon: Brain, group: "INTELLIGENCE" },
+  { id: "graph", label: "Network graph", icon: Network, group: "INTELLIGENCE" },
+  { id: "model", label: "Model governance", icon: Cpu, group: "SYSTEM" },
 ];
 
 const PAGE_META = {
   overview: {
-    title: "Fraud intelligence overview",
-    subtitle: "A consolidated view of the final held-out evaluation.",
+    title: "Risk intelligence",
+    subtitle: "Command center for fraud-risk monitoring and held-out evaluation.",
   },
   transactions: {
-    title: "Transaction monitoring",
-    subtitle: "Inspect model predictions from the held-out test dataset.",
+    title: "Transaction explorer",
+    subtitle: "Search, segment and inspect risk-ranked transaction records.",
   },
   workbench: {
-    title: "Investigation Workbench",
-    subtitle: "Review and prioritize risk-ranked retrospective transaction records.",
+    title: "Investigation studio",
+    subtitle: "Triage flagged events with prediction evidence and review context.",
   },
   explainability: {
-    title: "Model explainability",
-    subtitle: "Understand the features influencing XGBoost fraud scores.",
+    title: "Explainable AI",
+    subtitle: "Understand the signals influencing model risk scores.",
   },
   graph: {
-    title: "Graph intelligence",
-    subtitle: "Temporal transaction-network research and model status.",
+    title: "Network intelligence",
+    subtitle: "Explore pseudonymized transaction relationships and risk signals.",
   },
   model: {
-    title: "Model & evaluation",
-    subtitle: "Model configuration, calibration and final evaluation policy.",
+    title: "Model governance",
+    subtitle: "Model configuration, calibration quality and evaluation policy.",
   },
 };
 
@@ -456,7 +457,7 @@ function TransactionsPage({ rows, loading, filters, setFilters, onApply, onSelec
                   <th>Step</th>
                   <th>Calibrated risk</th>
                   <th>Raw probability</th>
-                  <th>Actual label</th>
+                  <th>Ground truth</th>
                   <th>Model decision</th>
                   <th />
                 </tr>
@@ -469,9 +470,13 @@ function TransactionsPage({ rows, loading, filters, setFilters, onApply, onSelec
                     <td><span className={`risk-pill ${riskClass(row.calibrated_probability)}`}>{probability(row.calibrated_probability)}</span></td>
                     <td className="mono">{probability(row.raw_probability)}</td>
                     <td>
-                      <span className={`label-pill ${row.actual_label === 1 ? "label-fraud" : "label-legit"}`}>
-                        {row.actual_label === 1 ? "Fraud" : "Legitimate"}
-                      </span>
+                      {row.actual_label === null || row.actual_label === undefined ? (
+                        <span className="label-pill label-withheld">Withheld</span>
+                      ) : (
+                        <span className={`label-pill ${row.actual_label === 1 ? "label-fraud" : "label-legit"}`}>
+                          {row.actual_label === 1 ? "Fraud" : "Legitimate"}
+                        </span>
+                      )}
                     </td>
                     <td>
                       <span className={`decision-pill ${row.flagged ? "decision-flagged" : "decision-clear"}`}>
@@ -490,10 +495,10 @@ function TransactionsPage({ rows, loading, filters, setFilters, onApply, onSelec
       <div className="notice-bar notice-neutral">
         <AlertTriangle size={17} />
         <div>
-          <strong>Ground-truth label visibility</strong>
+          <strong>Ground-truth labels are withheld</strong>
           <span>
-            Actual labels are available here because these are retrospective synthetic test records.
-            A genuinely new transaction does not arrive with its fraud label.
+            This public workspace shows model predictions only. Individual outcome labels are not exposed;
+            aggregate evaluation metrics remain available in Model governance.
           </span>
         </div>
       </div>
@@ -529,11 +534,15 @@ function TransactionModal({ transaction, onClose }) {
         <div className="modal-grid">
           <div><span>Simulation step</span><strong>{number(transaction.step)}</strong></div>
           <div><span>Raw probability</span><strong>{probability(transaction.raw_probability)}</strong></div>
-          <div><span>Actual dataset label</span><strong>{transaction.actual_label === 1 ? "Fraud" : "Legitimate"}</strong></div>
+          <div>
+            <span>Ground-truth label</span>
+            <strong>{transaction.actual_label === null || transaction.actual_label === undefined ? "Withheld" : transaction.actual_label === 1 ? "Fraud" : "Legitimate"}</strong>
+          </div>
           <div><span>Model decision</span><strong>{transaction.flagged ? "Flagged" : "Not flagged"}</strong></div>
         </div>
         <p className="modal-note">
-          This record is from the held-out test evaluation. Its actual label is shown for analysis only.
+          This is a retrospective synthetic test record. Individual ground-truth labels are withheld
+          from the public interface; the displayed probability is model output, not a confirmed outcome.
         </p>
       </motion.div>
     </div>
@@ -1353,9 +1362,9 @@ function GraphPage() {
         />
         <MetricCard
           icon={Target}
-          label="Known fraud labels"
-          value={number(count.known_fraud_edges)}
-          detail="Retrospective validation labels"
+          label="Ground-truth access"
+          value="Restricted"
+          detail="Individual labels withheld"
           accent="amber"
         />
       </div>
@@ -1609,18 +1618,15 @@ function GraphPage() {
 
                 <div className="edge-evidence-row">
                   <div>
-                    <strong>Actual dataset label</strong>
-                    <span>Known validation ground truth</span>
+                    <strong>Ground-truth status</strong>
+                    <span>Not exposed in the public graph</span>
                   </div>
-                  <span className={`label-pill ${selected.data.actual_label === 1 ? "label-fraud" : "label-legit"}`}>
-                    {selected.data.actual_label === 1 ? "Fraud" : "Legitimate"}
-                  </span>
+                  <span className="label-pill label-withheld">Withheld</span>
                 </div>
 
                 <p>
-                  This label is available because the selected transaction
-                  belongs to the retrospective validation dataset. It would not
-                  be available when scoring a new transaction.
+                  Model scores are available for investigation. Individual validation outcomes
+                  remain private to the research evaluation artifacts.
                 </p>
               </section>
             </div>
@@ -1868,7 +1874,7 @@ function InvestigationWorkbenchPage({ threshold }) {
     }));
   };
 
-  let retrospectiveOutcome = "Unavailable";
+  let retrospectiveOutcome = "Withheld";
 
   if (selected && selected.actual_label !== null && selected.actual_label !== undefined) {
     const actualFraud = Number(selected.actual_label) === 1;
@@ -2223,10 +2229,8 @@ function InvestigationWorkbenchPage({ threshold }) {
                 <span className="edge-section-label">RETROSPECTIVE VALIDATION EVIDENCE</span>
 
                 <div className="workbench-evidence-row">
-                  <span>Actual dataset label</span>
-                  <span className={`label-pill ${Number(selected.actual_label) === 1 ? "label-fraud" : "label-legit"}`}>
-                    {Number(selected.actual_label) === 1 ? "Fraud" : "Legitimate"}
-                  </span>
+                  <span>Ground-truth label</span>
+                  <span className="label-pill label-withheld">Withheld</span>
                 </div>
 
                 <div className="workbench-evidence-row">
@@ -2335,7 +2339,7 @@ export default function App() {
           <div className="brand-mark"><Shield size={22} /></div>
           <div className="brand-copy">
             <strong>FRAUD<span>SHIELD</span></strong>
-            <small>AI INTELLIGENCE PLATFORM</small>
+            <small>FINANCIAL CRIME INTELLIGENCE</small>
           </div>
           <button className="mobile-close icon-button" onClick={() => setSidebarOpen(false)}><X size={18} /></button>
         </div>
@@ -2343,7 +2347,7 @@ export default function App() {
         <div className="workspace-label">WORKSPACE</div>
         <div className="workspace-selector">
           <div className="workspace-avatar">FS</div>
-          <div><strong>Fraud Operations</strong><small>Research environment</small></div>
+          <div><strong>Fraud Operations</strong><small>Retrospective sandbox</small></div>
           <ChevronDown size={15} />
         </div>
 
@@ -2402,7 +2406,7 @@ export default function App() {
         <main className="main-content">
           <div className="page-heading">
             <div>
-              <span className="heading-kicker">FINANCIAL CRIME INTELLIGENCE</span>
+              <span className="heading-kicker">RISK INTELLIGENCE / RETROSPECTIVE SANDBOX</span>
               <h1>{currentMeta.title}</h1>
               <p>{currentMeta.subtitle}</p>
             </div>
@@ -2450,7 +2454,7 @@ export default function App() {
 
         <footer className="app-footer">
           <span><Shield size={13} /> FRAUDSHIELD AI</span>
-          <span>Research & evaluation environment <i /> API-powered dashboard</span>
+          <span>Retrospective analytics <i /> API-powered intelligence workspace</span>
         </footer>
       </div>
 

@@ -161,7 +161,7 @@ function EmptyState({ title, detail }) {
   );
 }
 
-function OverviewPage({ overview, model, shap, health, graphPreview, topTransactions, navigate, onOpenInsight }) {
+function OverviewPage({ overview, model, shap, health, graphPreview, topTransactions, navigate, onOpenInsight, onSelectTransaction }) {
   const metrics = overview?.test_metrics || {};
   const operating = metrics.primary_frozen_operating_point || {};
   const calibrated = metrics.platt_calibrated || {};
@@ -427,7 +427,7 @@ function OverviewPage({ overview, model, shap, health, graphPreview, topTransact
                 <thead><tr><th>TEST RECORD</th><th>STEP</th><th>CALIBRATED RISK</th><th>MODEL DECISION</th></tr></thead>
                 <tbody>
                   {topTransactions.map((row) => (
-                    <tr key={row.test_row_index}>
+                    <tr key={row.test_row_index} onClick={() => onSelectTransaction(row)} role="button" tabIndex={0} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") onSelectTransaction(row); }}>
                       <td><span className="soc-record-id">#{number(row.test_row_index)}</span></td>
                       <td>{number(row.step)}</td>
                       <td><span className={"soc-risk-value " + (row.flagged ? "high" : "normal")}>{probability(row.calibrated_probability)}</span></td>
@@ -581,7 +581,7 @@ function TransactionsPage({ rows, loading, filters, setFilters, onApply, onSelec
               </thead>
               <tbody>
                 {rows.map((row) => (
-                  <tr key={row.test_row_index} onClick={() => onSelect(row)}>
+                  <tr key={row.test_row_index} onClick={() => onSelect(row)} role="button" tabIndex={0} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") onSelect(row); }}>
                     <td className="mono">#{number(row.test_row_index)}</td>
                     <td>{number(row.step)}</td>
                     <td><span className={`risk-pill ${riskClass(row.calibrated_probability)}`}>{probability(row.calibrated_probability)}</span></td>
@@ -707,6 +707,14 @@ function ProductGuideDialog({ onClose }) {
           <strong>Illustrative workflow</strong>
           <span>Synthetic transaction data → engineered model features → XGBoost score → Platt calibration → frozen threshold → review prediction.</span>
         </div>
+        <div className="soc-guide-section soc-realworld-help">
+          <span className="soc-overline">SUSPECT A REAL FINANCIAL CYBER FRAUD IN INDIA?</span>
+          <p>This website cannot detect or report your personal bank transactions. Contact your bank using its official channel and report suspected cyber-financial fraud through the Government of India's 1930 helpline or National Cyber Crime Reporting Portal.</p>
+          <div className="soc-realworld-actions">
+            <a href="tel:1930">Call 1930</a>
+            <a href="https://cybercrime.gov.in/" target="_blank" rel="noreferrer">Open cybercrime.gov.in <ArrowUpRight size={12}/></a>
+          </div>
+        </div>
         <button className="soc-dialog-close" onClick={onClose}>Got it</button>
       </motion.section>
     </div>
@@ -783,6 +791,7 @@ function TransactionModal({ transaction, onClose }) {
 }
 
 function ExplainabilityPage({ shap, localShap }) {
+  const [activeTab, setActiveTab] = useState("global");
   const [selectedId, setSelectedId] = useState(null);
   const features = shap?.feature_importance || [];
   const examples = localShap?.examples || [];
@@ -845,7 +854,15 @@ function ExplainabilityPage({ shap, localShap }) {
         <MetricCard icon={Target} label="Local examples" value={number(examples.length)} detail="Highest-risk validation records" accent="amber" />
         <MetricCard icon={CheckCircle2} label="Prediction reproduction" value={Number(shap?.prediction_reproduction_max_difference ?? 0).toFixed(8)} detail="Maximum score difference" accent="green" />
       </div>
+      <div className="soc-explain-tabs" role="tablist" aria-label="Explainability views">
+        <button role="tab" aria-selected={activeTab === "global"} className={activeTab === "global" ? "active" : ""} onClick={() => setActiveTab("global")}>Global drivers</button>
+        <button role="tab" aria-selected={activeTab === "local"} className={activeTab === "local" ? "active" : ""} onClick={() => setActiveTab("local")}>Local case study</button>
+        <button role="tab" aria-selected={activeTab === "guide"} className={activeTab === "guide" ? "active" : ""} onClick={() => setActiveTab("guide")}>How to read SHAP</button>
+      </div>
 
+
+      {activeTab === "global" && (
+        <div className="soc-explain-view">
       <Panel title="Global feature importance" subtitle="Mean absolute SHAP contribution magnitude across the validation dataset.">
         {features.length ? (
           <ReactECharts option={shapOption} style={{ height: 390, width: "100%" }} notMerge />
@@ -857,7 +874,10 @@ function ExplainabilityPage({ shap, localShap }) {
           Mean absolute SHAP measures average impact magnitude. Mean signed SHAP describes average direction in raw model-margin space.
         </div>
       </Panel>
-
+        </div>
+      )}
+      {activeTab === "local" && (
+        <div className="soc-explain-view">
       <div className="content-grid content-grid-main local-grid">
         <Panel title="Local transaction explanations" subtitle="Select one of the twenty highest-risk validation examples.">
           <div className="local-example-list">
@@ -916,7 +936,18 @@ function ExplainabilityPage({ shap, localShap }) {
           )}
         </Panel>
       </div>
-
+        </div>
+      )}
+      {activeTab === "guide" && (
+        <div className="soc-shap-guide">
+          <article><strong>Global importance</strong><p>Mean absolute SHAP ranks which features have the largest average influence on the model output across the validation explanation set.</p></article>
+          <article><strong>Positive contribution</strong><p>A positive SHAP contribution pushes the model's raw score upward for the selected example; it is not proof that the feature caused fraud.</p></article>
+          <article><strong>Negative contribution</strong><p>A negative SHAP contribution pushes the model's raw score downward for that example. It does not certify the transaction as legitimate.</p></article>
+          <article><strong>Local explanation</strong><p>Choose one of the supplied validation examples to see its prediction and strongest positive and negative feature contributions.</p></article>
+          <article><strong>Raw margin space</strong><p>Signed SHAP values are contributions in the model's raw output space. They should not be read as direct percentage-point changes in calibrated probability.</p></article>
+          <article><strong>Interpretation limit</strong><p>SHAP explains how the model used its inputs. It does not establish causality, reveal a person's intent or independently confirm a financial crime.</p></article>
+        </div>
+      )}
       <div className="notice-bar notice-neutral">
         <AlertTriangle size={17} />
         <div>
@@ -1417,9 +1448,7 @@ function GraphPage() {
         <div>
           <strong>Research and retrospective network exploration</strong>
           <span>
-            The graph uses stored validation predictions. Account IDs are
-            internal identifiers. GraphSAGE scores are stored research
-            predictions, not live inference.
+            The graph uses stored validation predictions. Account identifiers are pseudonymized in this public view. GraphSAGE scores are stored research predictions, not live inference.
           </span>
         </div>
       </div>
@@ -2722,7 +2751,7 @@ export default function App() {
           )}
 
           {page === "overview" && (
-            <OverviewPage overview={overview} model={model} shap={globalShap} health={health} graphPreview={graphPreview} topTransactions={topTransactions} navigate={setPage} onOpenInsight={setSelectedInsight} />
+            <OverviewPage overview={overview} model={model} shap={globalShap} health={health} graphPreview={graphPreview} topTransactions={topTransactions} navigate={setPage} onOpenInsight={setSelectedInsight} onSelectTransaction={setSelectedTransaction} />
           )}
           {page === "transactions" && (
             <TransactionsPage

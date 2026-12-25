@@ -44,6 +44,7 @@ import "./premium-redesign.css";
 import "./product-ui.css";
 import "./soc-theme.css";
 import "./soc-interactions.css";
+import GlobalFraudIntelligencePage from "./GlobalFraudIntelligencePage.jsx";
 
 const api = axios.create({ baseURL: "/" });
 
@@ -53,6 +54,7 @@ const NAVIGATION = [
   { id: "workbench", label: "Investigation studio", icon: ShieldAlert, group: "MONITOR" },
   { id: "explainability", label: "Explainable AI", icon: Brain, group: "INTELLIGENCE" },
   { id: "graph", label: "Network graph", icon: Network, group: "INTELLIGENCE" },
+  { id: "global-intelligence", label: "Global fraud intelligence", icon: Globe, group: "INTELLIGENCE" },
   { id: "model", label: "Model governance", icon: Cpu, group: "SYSTEM" },
   { id: "infrastructure", label: "Global infrastructure", icon: Globe, group: "SYSTEM" },
 ];
@@ -77,6 +79,10 @@ const PAGE_META = {
   graph: {
     title: "Network intelligence",
     subtitle: "Explore pseudonymized transaction relationships and risk signals.",
+  },
+  "global-intelligence": {
+    title: "Global fraud intelligence",
+    subtitle: "Explore country-level fraud statistics from official public sources.",
   },
   model: {
     title: "Model governance",
@@ -3146,6 +3152,7 @@ export default function App() {
             />
           )}
           {page === "graph" && <GraphPage />}
+          {page === "global-intelligence" && <GlobalFraudIntelligencePage />}
           {page === "model" && <ModelPage model={model} overview={overview} />}
           {page === "infrastructure" && <InfrastructurePage />}
         </main>

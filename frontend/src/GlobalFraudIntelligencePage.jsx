@@ -506,7 +506,7 @@ export default function GlobalFraudIntelligencePage() {
       }
       if (container) container.innerHTML = "";
     };
-  }, [countryFeatures, isUnodcLayer]);
+  }, [countryFeatures, isUnodcLayer, isEcbLayer]);
 
   const chooseCountry = (iso3) => {
     const option = countryOptions.find((item) => item.iso3 === iso3);

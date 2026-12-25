@@ -8,13 +8,13 @@ FraudShield AI is an academic AI and Data Science research project that brings t
 **API health:** [https://fraudshield-ai-dq52.onrender.com/api/health](https://fraudshield-ai-dq52.onrender.com/api/health)  
 **Interactive API docs:** [https://fraudshield-ai-dq52.onrender.com/docs](https://fraudshield-ai-dq52.onrender.com/docs)
 
-> **Research-use notice:** FraudShield AI currently uses synthetic PaySim transaction data and retrospective model outputs. It is not connected to banks, payment networks or live financial accounts. It is not a production fraud-prevention service and must not be used as the sole basis for blocking accounts, accusing customers or making financial decisions.
+> **Research-use notice:** FraudShield AI's transaction model uses synthetic PaySim data and retrospective model outputs. Its Global Fraud Intelligence workspace separately displays published country-level statistics from public sources such as UNODC. Neither workspace is connected to banks, payment networks or live financial accounts. It is not a production fraud-prevention service and must not be used as the sole basis for blocking accounts, accusing customers or making financial decisions.
 
 ---
 
 ## What the application does
 
-The web application provides six research workspaces:
+The web application provides eight workspaces:
 
 | Workspace | Purpose |
 |---|---|
@@ -24,6 +24,8 @@ The web application provides six research workspaces:
 | **Explainable AI** | Global and local XGBoost TreeSHAP explanations |
 | **Network graph** | Explore a bounded validation transaction graph with XGBoost and stored GraphSAGE scores |
 | **Model governance** | Understand the model pipeline, calibration, frozen threshold, test integrity and limitations |
+| **Global fraud intelligence** | Explore official public country-level reported fraud statistics, reporting periods and data provenance |
+| **Global infrastructure** | Inspect the actual Render hosting region and browser-measured API response time |
 
 A public **How to use** guide explains the research workflow and identifies features that are not part of the current demo. The guest profile is informational only; there is no sign-in or personal bank-account connection.
 
@@ -76,6 +78,18 @@ GraphSAGE values are stored validation predictions, not live model inference. Th
 
 Global and local TreeSHAP outputs describe the selected XGBoost model's behaviour. SHAP attribution is explanatory, not causal: a feature contribution does not establish why a real-world event occurred.
 
+### Global public intelligence
+
+The Global Fraud Intelligence workspace uses a 3D globe with Natural Earth 1:110m Admin-0 country boundaries and overlays published UNODC observations for:
+- Fraud offences
+- Fraud: cyber-related offences
+- Counts and rates per 100,000 population
+- Country-level historical reporting years and source footnotes
+
+The backend retrieves data from the read-only UNODC Other Crimes dataset API, which does not require an API key. Responses are cached in memory for six hours. The map's latest-available mode can use a different reference year for each country; the year is shown in the country tooltip and profile. An exact-year filter is also available. Missing and suppressed observations remain unavailable rather than being converted to zero.
+
+**Interpretation:** These are officially recorded offences reported by national authorities, not every fraud event that occurred and not real-time transaction activity. Country definitions, under-reporting and recording practices differ. Fraud and cyber-related fraud remain separate categories and are not added together. The Singapore marker identifies the Render hosting region only; it is not a fraud location. The current PaySim model remains a separate synthetic research experiment.
+
 ---
 
 ## Architecture
@@ -84,10 +98,14 @@ Global and local TreeSHAP outputs describe the selected XGBoost model's behaviou
 FraudShield-AI/
 ├── backend/
 │   ├── api/main.py                 # FastAPI application and API routes
+│   ├── api/public_intelligence.py  # Cached UNODC public-statistics integration
 │   ├── requirements-render.in      # Compact production dependency input
 │   └── requirements-render.lock    # Locked Render runtime dependencies
 ├── frontend/
-│   ├── src/App.jsx                 # Six-page React application and demo guide
+│   ├── src/App.jsx                 # React application and workspace navigation
+│   ├── src/GlobalFraudIntelligencePage.jsx # 3D globe and country intelligence profiles
+│   ├── src/global-intelligence.css # Public intelligence workspace styling
+│   ├── public/data/world-countries-110m.geojson # Natural Earth country boundaries
 │   ├── src/App.css                 # Base component layout
 │   ├── src/design-system.css       # Shared component design tokens
 │   ├── src/premium-redesign.css    # Earlier premium visual layer
@@ -106,7 +124,9 @@ FraudShield-AI/
 
 - **Frontend:** React, Vite, Tailwind CSS, Framer Motion, Lucide React
 - **Interface direction:** Dark SOC-style financial fraud operations workspace with account-network topology, model-signal monitoring and risk-ranked test records
-- **Visualization:** Apache ECharts, Cytoscape.js
+- **Visualization:** Apache ECharts, Cytoscape.js, globe.gl (pinned CDN build)
+- **Geographic data:** Natural Earth 1:110m Admin-0 country boundaries (public domain)
+- **Public intelligence:** UNODC Other Crimes dataset API (read-only, no API key)
 - **API:** FastAPI, Uvicorn, Pydantic
 - **Data/query:** DuckDB, PyArrow/Parquet
 - **ML:** XGBoost, scikit-learn, NumPy, SHAP
@@ -185,6 +205,9 @@ npm run lint
 | \`GET /api/v1/explainability/local\` | Bounded local TreeSHAP examples |
 | \`GET /api/v1/graph/summary\` | Graph asset and model summary |
 | \`GET /api/v1/graph/network\` | Bounded, risk-ranked graph response |
+| \`GET /api/v1/intelligence/coverage\` | Country and year coverage in the UNODC report |
+| \`GET /api/v1/intelligence/countries\` | Country-level fraud or cyber-fraud map data |
+| \`GET /api/v1/intelligence/countries/{iso3}\` | Counts, rates and history for one ISO-3 country |
 
 Full interactive schemas are available in the [Swagger UI](https://fraudshield-ai-dq52.onrender.com/docs).
 

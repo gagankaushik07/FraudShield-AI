@@ -2732,71 +2732,137 @@ function InfrastructurePage() {
         <section className="infra-panel infra-globe-panel">
           <div className="infra-panel-heading">
             <div>
-              <span className="infra-overline">PUBLIC INTERNET → SINGAPORE</span>
-              <h3>Hosting region visualization</h3>
+              <span className="infra-overline">GLOBAL CONNECTIVITY NETWORK</span>
+              <h3>Singapore hosting topology</h3>
             </div>
             <span className="infra-single-node"><i /> ONE DEPLOYED REGION</span>
           </div>
 
-          <div className="infra-globe-stage">
-            <div className="infra-orbit infra-orbit-a"><span /></div>
-            <div className="infra-orbit infra-orbit-b"><span /></div>
-            <svg className="infra-globe-svg" viewBox="0 0 460 460" role="img" aria-label="Stylized globe with the single Render hosting marker located in Singapore">
+          <div className="infra-globe-stage infra-globe-stage-v2">
+            <div className="infra-sky-stars" aria-hidden="true">
+              <i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i />
+            </div>
+            <div className="infra-globe-aura" aria-hidden="true" />
+            <svg className="infra-globe-svg infra-globe-svg-v2" viewBox="0 0 560 500" role="img" aria-label="Luminous global connectivity globe with an identified Render hosting region in Singapore">
               <defs>
-                <radialGradient id="infraOcean" cx="34%" cy="27%" r="78%">
-                  <stop offset="0%" stopColor="#174e55" />
-                  <stop offset="58%" stopColor="#0b303a" />
-                  <stop offset="100%" stopColor="#06171f" />
+                <radialGradient id="infraOceanV2" cx="34%" cy="25%" r="78%">
+                  <stop offset="0%" stopColor="#142d5a" />
+                  <stop offset="48%" stopColor="#0b1c3d" />
+                  <stop offset="82%" stopColor="#071329" />
+                  <stop offset="100%" stopColor="#030817" />
                 </radialGradient>
-                <linearGradient id="infraLand" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#5b9d8c" />
-                  <stop offset="100%" stopColor="#285d5a" />
+                <linearGradient id="infraLandV2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#436eae" />
+                  <stop offset="45%" stopColor="#274c87" />
+                  <stop offset="100%" stopColor="#162b5b" />
                 </linearGradient>
-                <clipPath id="infraGlobeClip">
-                  <circle cx="230" cy="230" r="174" />
+                <radialGradient id="infraRimV2">
+                  <stop offset="80%" stopColor="#72d9ff" stopOpacity="0" />
+                  <stop offset="94%" stopColor="#4aaeff" stopOpacity=".16" />
+                  <stop offset="100%" stopColor="#65cfff" stopOpacity=".56" />
+                </radialGradient>
+                <linearGradient id="infraShadeV2" x1="0" y1="0" x2="1" y2=".2">
+                  <stop offset="0%" stopColor="#030817" stopOpacity=".68" />
+                  <stop offset="55%" stopColor="#030817" stopOpacity="0" />
+                  <stop offset="100%" stopColor="#030817" stopOpacity=".34" />
+                </linearGradient>
+                <pattern id="infraDotsV2" width="8" height="8" patternUnits="userSpaceOnUse">
+                  <circle cx="1.5" cy="1.5" r=".85" fill="#8edbff" opacity=".44" />
+                </pattern>
+                <filter id="infraGlowV2" x="-100%" y="-100%" width="300%" height="300%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+                </filter>
+                <filter id="infraSoftGlowV2" x="-100%" y="-100%" width="300%" height="300%">
+                  <feGaussianBlur stdDeviation="13" />
+                </filter>
+                <clipPath id="infraGlobeClipV2">
+                  <circle cx="278" cy="250" r="196" />
                 </clipPath>
               </defs>
-              <circle cx="230" cy="230" r="180" fill="url(#infraOcean)" stroke="#347c7c" strokeWidth="1.2" />
-              <g clipPath="url(#infraGlobeClip)">
-                <g className="infra-graticule">
-                  <ellipse cx="230" cy="230" rx="169" ry="42" />
-                  <ellipse cx="230" cy="230" rx="169" ry="88" />
-                  <ellipse cx="230" cy="230" rx="169" ry="132" />
-                  <ellipse cx="230" cy="230" rx="54" ry="169" />
-                  <ellipse cx="230" cy="230" rx="108" ry="169" />
-                  <ellipse cx="230" cy="230" rx="145" ry="169" />
-                  <path d="M54 230 H406" />
-                </g>
-                <g className="infra-land">
-                  <path d="M76 128 L92 104 117 91 143 98 158 116 178 124 181 143 163 154 156 173 139 178 128 195 108 187 100 166 82 157Z" />
-                  <path d="M148 197 L165 203 177 223 173 244 187 264 177 291 167 319 157 343 143 327 139 302 128 280 135 256 125 234 132 214Z" />
-                  <path d="M205 137 L220 122 237 125 247 139 239 151 222 153Z" />
-                  <path d="M216 158 L238 151 256 166 263 190 253 216 247 241 230 260 216 242 209 220 198 195 202 174Z" />
-                  <path d="M245 121 L273 106 305 109 325 121 350 126 371 145 365 163 344 169 327 158 310 165 294 154 276 160 261 145Z" />
-                  <path d="M289 171 L307 164 326 173 337 192 326 205 312 197 299 207 284 194Z" />
-                  <path d="M330 271 L351 262 372 272 383 288 370 302 348 300 333 289Z" />
-                  <path d="M390 213 L400 209 406 223 400 239 390 232Z" />
-                </g>
-                <path className="infra-route-line" d="M114 310 Q204 104 322 229" />
-                <circle className="infra-route-pulse" r="4" cx="0" cy="0">
-                  <animateMotion dur="5.5s" repeatCount="indefinite" path="M114 310 Q204 104 322 229" />
-                </circle>
-                <circle className="infra-singapore-halo" cx="322" cy="229" r="15" />
-                <circle className="infra-singapore-core" cx="322" cy="229" r="4.5" />
-              </g>
-              <circle cx="230" cy="230" r="180" fill="none" stroke="rgba(116,225,203,.38)" strokeWidth="1.2" />
-              <path d="M320 229 L350 211 L385 211" fill="none" stroke="#7be5c9" strokeWidth="1.2" strokeDasharray="3 4" />
-              <rect x="344" y="190" width="92" height="39" rx="7" fill="#0a2026" stroke="#347a71" />
-              <text x="352" y="205" fill="#91edcf" fontSize="8" fontWeight="800" letterSpacing="1">SINGAPORE</text>
-              <text x="352" y="218" fill="#83aaa5" fontSize="7">Render region</text>
-            </svg>
-            <div className="infra-globe-caption"><span className="infra-pulse-dot" /> SINGLE PUBLIC WEB-SERVICE REGION</div>
-          </div>
 
+              <ellipse cx="278" cy="456" rx="176" ry="12" fill="#183a79" opacity=".18" filter="url(#infraSoftGlowV2)" />
+              <circle cx="278" cy="250" r="200" fill="#1e4f9b" opacity=".12" filter="url(#infraSoftGlowV2)" />
+              <circle cx="278" cy="250" r="196" fill="url(#infraOceanV2)" stroke="#397dbd" strokeWidth="1.15" />
+              <g clipPath="url(#infraGlobeClipV2)">
+                <circle cx="278" cy="250" r="196" fill="url(#infraRimV2)" />
+                <g className="infra-graticule-v2">
+                  <ellipse cx="278" cy="250" rx="188" ry="52" />
+                  <ellipse cx="278" cy="250" rx="188" ry="103" />
+                  <ellipse cx="278" cy="250" rx="188" ry="151" />
+                  <ellipse cx="278" cy="250" rx="52" ry="190" />
+                  <ellipse cx="278" cy="250" rx="106" ry="190" />
+                  <ellipse cx="278" cy="250" rx="154" ry="190" />
+                  <path d="M82 250 H474 M90 194 Q278 226 466 194 M90 306 Q278 274 466 306" />
+                </g>
+
+                <g className="infra-land-v2">
+                  <path d="M92 133 L110 111 136 103 153 112 168 109 188 126 206 132 218 151 210 168 189 174 181 190 162 197 153 216 130 217 115 202 105 181 91 169Z" />
+                  <path d="M173 215 L194 220 211 236 218 259 211 282 216 302 204 329 193 356 178 381 164 362 159 338 149 315 153 290 143 270 150 246 160 230Z" />
+                  <path d="M244 127 L258 117 276 120 283 132 272 144 255 143Z" />
+                  <path d="M238 157 L259 148 278 157 288 175 284 195 270 204 253 192 240 177Z" />
+                  <path d="M263 202 L282 196 298 204 308 224 305 249 294 268 287 293 276 317 262 307 251 284 246 260 249 236 240 218Z" />
+                  <path d="M285 125 L309 108 336 111 353 124 377 121 398 133 419 132 441 149 456 171 448 189 428 195 412 184 391 190 379 178 355 183 341 171 323 182 307 166 290 158Z" />
+                  <path d="M373 192 L395 184 416 195 431 213 421 230 403 233 390 220 376 222 365 208Z" />
+                  <path d="M399 287 L420 280 442 292 453 311 441 326 418 325 400 312Z" />
+                  <path d="M468 220 L480 217 489 232 481 251 469 245Z" />
+                </g>
+
+                <g className="infra-land-dots-v2">
+                  <path d="M92 133 L110 111 136 103 153 112 168 109 188 126 206 132 218 151 210 168 189 174 181 190 162 197 153 216 130 217 115 202 105 181 91 169Z" />
+                  <path d="M173 215 L194 220 211 236 218 259 211 282 216 302 204 329 193 356 178 381 164 362 159 338 149 315 153 290 143 270 150 246 160 230Z" />
+                  <path d="M285 125 L309 108 336 111 353 124 377 121 398 133 419 132 441 149 456 171 448 189 428 195 412 184 391 190 379 178 355 183 341 171 323 182 307 166 290 158Z" />
+                  <path d="M263 202 L282 196 298 204 308 224 305 249 294 268 287 293 276 317 262 307 251 284 246 260 249 236 240 218Z" />
+                </g>
+
+                <g className="infra-network-arcs-v2">
+                  <path d="M126 178 Q252 57 407 276" />
+                  <path d="M207 153 Q307 89 407 276" />
+                  <path d="M288 189 Q351 148 407 276" />
+                  <path d="M443 187 Q461 236 407 276" />
+                  <path d="M379 345 Q418 320 407 276" />
+                  <path d="M185 278 Q307 184 407 276" />
+                  <path d="M306 326 Q361 339 407 276" />
+                </g>
+                <g className="infra-network-traces-v2">
+                  <path d="M126 178 L207 153 L288 189 L407 276" />
+                  <path d="M185 278 L306 326 L379 345" />
+                  <path d="M443 187 L407 276" />
+                </g>
+                <g className="infra-network-points-v2">
+                  <circle cx="126" cy="178" r="2.4" />
+                  <circle cx="207" cy="153" r="2.2" />
+                  <circle cx="288" cy="189" r="2.2" />
+                  <circle cx="443" cy="187" r="2.4" />
+                  <circle cx="379" cy="345" r="2.2" />
+                  <circle cx="185" cy="278" r="2.1" />
+                  <circle cx="306" cy="326" r="2.1" />
+                </g>
+                <path className="infra-globe-shade-v2" d="M75 54 H481 V446 H75Z" />
+                <path className="infra-route-line-v2" d="M126 178 Q252 57 407 276" />
+                <circle className="infra-route-pulse-v2" r="3.6">
+                  <animateMotion dur="6.4s" repeatCount="indefinite" path="M126 178 Q252 57 407 276" />
+                </circle>
+                <circle className="infra-route-pulse-v2 infra-route-pulse-delay" r="2.6">
+                  <animateMotion dur="8.2s" begin="-4s" repeatCount="indefinite" path="M185 278 Q307 184 407 276" />
+                </circle>
+                <circle className="infra-singapore-halo-v2" cx="407" cy="276" r="18" />
+                <circle className="infra-singapore-core-v2" cx="407" cy="276" r="5.2" filter="url(#infraGlowV2)" />
+                <circle cx="407" cy="276" r="10" fill="none" stroke="#c1eeff" strokeWidth=".7" opacity=".7" />
+              </g>
+
+              <circle cx="278" cy="250" r="196" fill="none" stroke="rgba(101,192,255,.48)" strokeWidth="1.2" />
+              <path d="M407 276 L439 257 L486 257" fill="none" stroke="#8fcfff" strokeWidth="1.3" strokeDasharray="3 4" />
+              <rect x="435" y="237" width="111" height="42" rx="7" fill="#081329" stroke="#426ba8" />
+              <text x="445" y="253" fill="#9bdcff" fontSize="8" fontWeight="900" letterSpacing="1">SINGAPORE</text>
+              <text x="445" y="266" fill="#879cc8" fontSize="7">RENDER REGION</text>
+            </svg>
+            <div className="infra-globe-caption"><span className="infra-pulse-dot" /> SINGAPORE · PRIMARY HOSTING NODE</div>
+          </div>
           <div className="infra-globe-legend">
-            <span><i className="infra-legend-server" /> Verified hosting region</span>
-            <span><i className="infra-legend-path" /> Illustrative animated path</span>
-            <span><i className="infra-legend-grid" /> Geographic reference grid</span>
+            <span><i className="infra-legend-server" /> Confirmed Render region</span>
+            <span><i className="infra-legend-path" /> Illustrative connectivity paths</span>
+            <span><i className="infra-legend-grid" /> Globe latitude / longitude grid</span>
           </div>
         </section>
 

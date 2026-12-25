@@ -720,6 +720,10 @@ function ProductGuideDialog({ onClose }) {
           <b>04</b><div><strong>Understand the model</strong><p>Explainable AI shows global feature influence and local SHAP examples. Model governance explains calibration, test policy and known limitations.</p></div>
         </div>
         <div className="soc-guide-section">
+          <span className="soc-overline">ILLUSTRATIVE RISK PATTERNS TO LEARN ABOUT</span>
+          <p>Research teams may examine unusual outgoing-transfer frequency or value, abrupt changes from an account's historical activity, and network structures where many senders connect to a small set of recipients. These are investigation signals that need context—not proof of fraud, and not claims that these incidents occurred in this synthetic demo.</p>
+        </div>
+        <div className="soc-guide-section">
           <span className="soc-overline">WHO IS THIS FOR?</span>
           <p>Students, researchers, data-science learners and practitioners exploring a reproducible fraud-detection experiment.</p>
         </div>

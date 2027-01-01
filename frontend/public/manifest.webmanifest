@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "FraudShield AI",
+  "short_name": "FraudShield",
+  "description": "AI-powered financial fraud detection, graph intelligence and explainable machine learning research platform.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080d18",
+  "theme_color": "#080d18",
+  "categories": ["finance", "productivity", "education"],
+  "icons": [
+    {
+      "src": "/icons/fraudshield-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
